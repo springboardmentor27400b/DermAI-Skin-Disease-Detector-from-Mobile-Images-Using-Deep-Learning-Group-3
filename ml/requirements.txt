@@ -1,0 +1,7 @@
+-r ../backend/requirements.txt
+torch
+torchvision
+scikit-learn
+pandas
+matplotlib
+mlflow
