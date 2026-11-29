@@ -1,0 +1,141 @@
+{
+  "dataset_split": "val",
+  "sample_count": 327,
+  "class_distribution": {
+    "ACK": 104,
+    "BCC": 124,
+    "MEL": 7,
+    "NEV": 33,
+    "SCC": 26,
+    "SEK": 33
+  },
+  "best_individual": {
+    "model_id": "expA",
+    "macro_f1": 0.622
+  },
+  "best_ensemble": {
+    "ensemble_id": "ens_A_B_weighted",
+    "macro_f1": 0.6407
+  },
+  "individual_summary": {
+    "expA": {
+      "name": "Exp A: Baseline (Weighted CE)",
+      "accuracy": 65.75,
+      "balanced_accuracy": 64.55,
+      "macro_f1": 0.622,
+      "mel_recall": 85.71,
+      "scc_recall": 30.77,
+      "mcc": 0.543
+    },
+    "expB": {
+      "name": "Exp B: Unweighted Focal Loss",
+      "accuracy": 71.56,
+      "balanced_accuracy": 59.42,
+      "macro_f1": 0.6045,
+      "mel_recall": 57.14,
+      "scc_recall": 3.85,
+      "mcc": 0.6005
+    },
+    "expC": {
+      "name": "Exp C: Class-Weighted Focal Loss",
+      "accuracy": 62.69,
+      "balanced_accuracy": 59.36,
+      "macro_f1": 0.589,
+      "mel_recall": 71.43,
+      "scc_recall": 19.23,
+      "mcc": 0.5017
+    },
+    "expD": {
+      "name": "Exp D: Advanced Augmentation (Weighted CE)",
+      "accuracy": 69.11,
+      "balanced_accuracy": 63.69,
+      "macro_f1": 0.5783,
+      "mel_recall": 85.71,
+      "scc_recall": 7.69,
+      "mcc": 0.581
+    },
+    "expE": {
+      "name": "Exp E: Focal + Weights + Advanced Aug",
+      "accuracy": 65.75,
+      "balanced_accuracy": 57.61,
+      "macro_f1": 0.573,
+      "mel_recall": 57.14,
+      "scc_recall": 15.38,
+      "mcc": 0.5361
+    }
+  },
+  "ensemble_summary": {
+    "ens_A_C_equal": {
+      "name": "Ensemble A+C (Equal)",
+      "accuracy": 66.36,
+      "balanced_accuracy": 63.95,
+      "macro_f1": 0.6341,
+      "mel_recall": 71.43,
+      "scc_recall": 30.77,
+      "mcc": 0.5496
+    },
+    "ens_A_E_equal": {
+      "name": "Ensemble A+E (Equal)",
+      "accuracy": 67.58,
+      "balanced_accuracy": 63.13,
+      "macro_f1": 0.6139,
+      "mel_recall": 71.43,
+      "scc_recall": 23.08,
+      "mcc": 0.5615
+    },
+    "ens_A_C_E_equal": {
+      "name": "Ensemble A+C+E (Equal)",
+      "accuracy": 67.58,
+      "balanced_accuracy": 62.14,
+      "macro_f1": 0.6141,
+      "mel_recall": 71.43,
+      "scc_recall": 15.38,
+      "mcc": 0.5601
+    },
+    "ens_all_equal": {
+      "name": "Ensemble A+B+C+D+E (Equal)",
+      "accuracy": 69.42,
+      "balanced_accuracy": 63.34,
+      "macro_f1": 0.6152,
+      "mel_recall": 71.43,
+      "scc_recall": 11.54,
+      "mcc": 0.5798
+    },
+    "ens_A_C_weighted": {
+      "name": "Ensemble A+C (0.6 A / 0.4 C)",
+      "accuracy": 65.75,
+      "balanced_accuracy": 62.25,
+      "macro_f1": 0.6132,
+      "mel_recall": 71.43,
+      "scc_recall": 30.77,
+      "mcc": 0.54
+    },
+    "ens_A_C_E_weighted": {
+      "name": "Ensemble A+C+E (0.5 A / 0.3 C / 0.2 E)",
+      "accuracy": 66.67,
+      "balanced_accuracy": 62.12,
+      "macro_f1": 0.6061,
+      "mel_recall": 71.43,
+      "scc_recall": 26.92,
+      "mcc": 0.5496
+    },
+    "ens_A_B_weighted": {
+      "name": "Ensemble A+B (0.5 A / 0.5 B)",
+      "accuracy": 71.25,
+      "balanced_accuracy": 63.94,
+      "macro_f1": 0.6407,
+      "mel_recall": 71.43,
+      "scc_recall": 23.08,
+      "mcc": 0.6024
+    },
+    "ens_A_C_E_logit": {
+      "name": "Ensemble A+C+E (Logit Averaging)",
+      "accuracy": 67.28,
+      "balanced_accuracy": 61.64,
+      "macro_f1": 0.6037,
+      "mel_recall": 71.43,
+      "scc_recall": 15.38,
+      "mcc": 0.5554
+    }
+  }
+}

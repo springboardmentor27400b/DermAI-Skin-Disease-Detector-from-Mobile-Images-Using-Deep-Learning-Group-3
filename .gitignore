@@ -1,0 +1,71 @@
+# Environment variables and secrets
+.env
+.env.*
+*.env
+!.env.example
+!backend/.env.example
+!**/.env.example
+
+# Patient data and clinical uploads
+/backend/uploads/
+/uploads/
+
+# Datasets and training splits
+/dataset/
+
+# Machine learning model weights and checkpoints
+*.pth
+*.pt
+*.onnx
+*.safetensors
+
+# Databases and raw database dumps
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+
+# Temporary backups and historical file versions
+*.backup*
+*.bak*
+
+# Backup and scratch directories
+/backups/
+/backend/test_backups/
+/test_backups/
+/frontend_backup/
+/scratch/
+
+# Python virtual environments
+/backend/venv/
+**/venv/
+**/.venv/
+venv/
+.venv/
+
+# Python bytecode and test caches
+**/__pycache__/
+__pycache__/
+*.pyc
+*.pyo
+**/.pytest_cache/
+.pytest_cache/
+
+# Frontend dependencies
+**/node_modules/
+node_modules/
+
+# Generated frontend build artifacts
+**/dist/
+dist/
+dist-ssr/
+
+# OneDrive cloud synchronization conflict files
+*-LAPTOP-*
+
+# Operating system and editor metadata
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

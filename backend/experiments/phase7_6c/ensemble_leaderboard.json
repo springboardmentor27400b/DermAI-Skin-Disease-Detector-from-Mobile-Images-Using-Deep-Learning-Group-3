@@ -1,0 +1,2027 @@
+{
+  "phase": "7.6C",
+  "task": "Ensemble Comparison & Leaderboard",
+  "dataset_split": "val",
+  "sample_count": 327,
+  "classes": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SCC",
+    "SEK"
+  ],
+  "leaderboard": [
+    {
+      "id": "ens_A_B_weighted",
+      "name": "Ensemble A+B (0.5 A / 0.5 B)",
+      "category": "Ensemble",
+      "architecture": "ResNet-18 (2-model ensemble)",
+      "accuracy": 71.25,
+      "balanced_accuracy": 63.94,
+      "macro_f1": 0.6407,
+      "weighted_f1": 0.7071,
+      "mcc": 0.6024,
+      "macro_roc_auc": 0.9037,
+      "macro_average_precision": 0.6903,
+      "mel_recall": 71.43,
+      "mel_f1": 0.7143,
+      "scc_recall": 23.08,
+      "scc_f1": 0.2727,
+      "total_parameters": 22359180,
+      "checkpoint_size_mb": 85.44,
+      "latency_mean_ms": 37.0,
+      "throughput_fps": 27.0,
+      "per_class": {
+        "ACK": {
+          "precision": 0.8061,
+          "recall": 0.7596,
+          "sensitivity": 0.7596,
+          "specificity": 0.9148,
+          "f1": 0.7822,
+          "support": 104,
+          "tp": 79,
+          "fp": 19,
+          "fn": 25,
+          "tn": 204
+        },
+        "BCC": {
+          "precision": 0.7279,
+          "recall": 0.7984,
+          "sensitivity": 0.7984,
+          "specificity": 0.8177,
+          "f1": 0.7615,
+          "support": 124,
+          "tp": 99,
+          "fp": 37,
+          "fn": 25,
+          "tn": 166
+        },
+        "MEL": {
+          "precision": 0.7143,
+          "recall": 0.7143,
+          "sensitivity": 0.7143,
+          "specificity": 0.9938,
+          "f1": 0.7143,
+          "support": 7,
+          "tp": 5,
+          "fp": 2,
+          "fn": 2,
+          "tn": 318
+        },
+        "NEV": {
+          "precision": 0.7059,
+          "recall": 0.7273,
+          "sensitivity": 0.7273,
+          "specificity": 0.966,
+          "f1": 0.7164,
+          "support": 33,
+          "tp": 24,
+          "fp": 10,
+          "fn": 9,
+          "tn": 284
+        },
+        "SCC": {
+          "precision": 0.3333,
+          "recall": 0.2308,
+          "sensitivity": 0.2308,
+          "specificity": 0.9601,
+          "f1": 0.2727,
+          "support": 26,
+          "tp": 6,
+          "fp": 12,
+          "fn": 20,
+          "tn": 289
+        },
+        "SEK": {
+          "precision": 0.5882,
+          "recall": 0.6061,
+          "sensitivity": 0.6061,
+          "specificity": 0.9524,
+          "f1": 0.597,
+          "support": 33,
+          "tp": 20,
+          "fp": 14,
+          "fn": 13,
+          "tn": 280
+        }
+      },
+      "confusion_matrix": [
+        [
+          79,
+          17,
+          0,
+          0,
+          4,
+          4
+        ],
+        [
+          13,
+          99,
+          0,
+          3,
+          8,
+          1
+        ],
+        [
+          0,
+          0,
+          5,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          24,
+          0,
+          8
+        ],
+        [
+          2,
+          18,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          4,
+          2,
+          1,
+          6,
+          0,
+          20
+        ]
+      ],
+      "ensemble_details": {
+        "method": "soft_voting",
+        "constituent_models": [
+          "expA",
+          "expB"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "justification": "Combines highest Macro F1 model (A, 0.6220) with highest accuracy model (B, 71.56%)."
+      },
+      "rank": 1
+    },
+    {
+      "id": "ens_A_C_equal",
+      "name": "Ensemble A+C (Equal)",
+      "category": "Ensemble",
+      "architecture": "ResNet-18 (2-model ensemble)",
+      "accuracy": 66.36,
+      "balanced_accuracy": 63.95,
+      "macro_f1": 0.6341,
+      "weighted_f1": 0.6727,
+      "mcc": 0.5496,
+      "macro_roc_auc": 0.9034,
+      "macro_average_precision": 0.6766,
+      "mel_recall": 71.43,
+      "mel_f1": 0.7692,
+      "scc_recall": 30.77,
+      "scc_f1": 0.2581,
+      "total_parameters": 22359180,
+      "checkpoint_size_mb": 85.44,
+      "latency_mean_ms": 37.0,
+      "throughput_fps": 27.0,
+      "per_class": {
+        "ACK": {
+          "precision": 0.8462,
+          "recall": 0.6346,
+          "sensitivity": 0.6346,
+          "specificity": 0.9462,
+          "f1": 0.7253,
+          "support": 104,
+          "tp": 66,
+          "fp": 12,
+          "fn": 38,
+          "tn": 211
+        },
+        "BCC": {
+          "precision": 0.6977,
+          "recall": 0.7258,
+          "sensitivity": 0.7258,
+          "specificity": 0.8079,
+          "f1": 0.7115,
+          "support": 124,
+          "tp": 90,
+          "fp": 39,
+          "fn": 34,
+          "tn": 164
+        },
+        "MEL": {
+          "precision": 0.8333,
+          "recall": 0.7143,
+          "sensitivity": 0.7143,
+          "specificity": 0.9969,
+          "f1": 0.7692,
+          "support": 7,
+          "tp": 5,
+          "fp": 1,
+          "fn": 2,
+          "tn": 319
+        },
+        "NEV": {
+          "precision": 0.7188,
+          "recall": 0.697,
+          "sensitivity": 0.697,
+          "specificity": 0.9694,
+          "f1": 0.7077,
+          "support": 33,
+          "tp": 23,
+          "fp": 9,
+          "fn": 10,
+          "tn": 285
+        },
+        "SCC": {
+          "precision": 0.2222,
+          "recall": 0.3077,
+          "sensitivity": 0.3077,
+          "specificity": 0.907,
+          "f1": 0.2581,
+          "support": 26,
+          "tp": 8,
+          "fp": 28,
+          "fn": 18,
+          "tn": 273
+        },
+        "SEK": {
+          "precision": 0.5435,
+          "recall": 0.7576,
+          "sensitivity": 0.7576,
+          "specificity": 0.9286,
+          "f1": 0.6329,
+          "support": 33,
+          "tp": 25,
+          "fp": 21,
+          "fn": 8,
+          "tn": 273
+        }
+      },
+      "confusion_matrix": [
+        [
+          66,
+          20,
+          0,
+          1,
+          10,
+          7
+        ],
+        [
+          10,
+          90,
+          0,
+          4,
+          17,
+          3
+        ],
+        [
+          0,
+          0,
+          5,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0,
+          10
+        ],
+        [
+          0,
+          18,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          2,
+          1,
+          1,
+          3,
+          1,
+          25
+        ]
+      ],
+      "ensemble_details": {
+        "method": "soft_voting",
+        "constituent_models": [
+          "expA",
+          "expC"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "justification": "Equal weighting of baseline weighted CE (A) and class-weighted focal loss (C)."
+      },
+      "rank": 2
+    },
+    {
+      "id": "expA",
+      "name": "Exp A: Baseline (Weighted CE)",
+      "category": "Individual Model",
+      "architecture": "resnet18",
+      "accuracy": 65.75,
+      "balanced_accuracy": 64.55,
+      "macro_f1": 0.622,
+      "weighted_f1": 0.6714,
+      "mcc": 0.543,
+      "macro_roc_auc": 0.8972,
+      "macro_average_precision": 0.6643,
+      "mel_recall": 85.71,
+      "mel_f1": 0.75,
+      "scc_recall": 30.77,
+      "scc_f1": 0.2319,
+      "total_parameters": 11179590,
+      "checkpoint_size_mb": 42.72,
+      "latency_mean_ms": 18.5,
+      "throughput_fps": 54.1,
+      "per_class": {
+        "ACK": {
+          "precision": 0.8434,
+          "recall": 0.6731,
+          "sensitivity": 0.6731,
+          "specificity": 0.9417,
+          "f1": 0.7487,
+          "support": 104,
+          "tp": 70,
+          "fp": 13,
+          "fn": 34,
+          "tn": 210
+        },
+        "BCC": {
+          "precision": 0.7131,
+          "recall": 0.7016,
+          "sensitivity": 0.7016,
+          "specificity": 0.8276,
+          "f1": 0.7073,
+          "support": 124,
+          "tp": 87,
+          "fp": 35,
+          "fn": 37,
+          "tn": 168
+        },
+        "MEL": {
+          "precision": 0.6667,
+          "recall": 0.8571,
+          "sensitivity": 0.8571,
+          "specificity": 0.9906,
+          "f1": 0.75,
+          "support": 7,
+          "tp": 6,
+          "fp": 3,
+          "fn": 1,
+          "tn": 317
+        },
+        "NEV": {
+          "precision": 0.6571,
+          "recall": 0.697,
+          "sensitivity": 0.697,
+          "specificity": 0.9592,
+          "f1": 0.6765,
+          "support": 33,
+          "tp": 23,
+          "fp": 12,
+          "fn": 10,
+          "tn": 282
+        },
+        "SCC": {
+          "precision": 0.186,
+          "recall": 0.3077,
+          "sensitivity": 0.3077,
+          "specificity": 0.8837,
+          "f1": 0.2319,
+          "support": 26,
+          "tp": 8,
+          "fp": 35,
+          "fn": 18,
+          "tn": 266
+        },
+        "SEK": {
+          "precision": 0.6,
+          "recall": 0.6364,
+          "sensitivity": 0.6364,
+          "specificity": 0.9524,
+          "f1": 0.6176,
+          "support": 33,
+          "tp": 21,
+          "fp": 14,
+          "fn": 12,
+          "tn": 280
+        }
+      },
+      "confusion_matrix": [
+        [
+          70,
+          16,
+          0,
+          1,
+          12,
+          5
+        ],
+        [
+          11,
+          87,
+          0,
+          4,
+          21,
+          1
+        ],
+        [
+          0,
+          0,
+          6,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          23,
+          0,
+          8
+        ],
+        [
+          0,
+          18,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          6,
+          2,
+          21
+        ]
+      ],
+      "ensemble_details": null,
+      "rank": 3
+    },
+    {
+      "id": "ens_all_equal",
+      "name": "Ensemble A+B+C+D+E (Equal)",
+      "category": "Ensemble",
+      "architecture": "ResNet-18 (5-model ensemble)",
+      "accuracy": 69.42,
+      "balanced_accuracy": 63.34,
+      "macro_f1": 0.6152,
+      "weighted_f1": 0.6844,
+      "mcc": 0.5798,
+      "macro_roc_auc": 0.9071,
+      "macro_average_precision": 0.6933,
+      "mel_recall": 71.43,
+      "mel_f1": 0.6667,
+      "scc_recall": 11.54,
+      "scc_f1": 0.15,
+      "total_parameters": 55897950,
+      "checkpoint_size_mb": 213.6,
+      "latency_mean_ms": 92.5,
+      "throughput_fps": 10.8,
+      "per_class": {
+        "ACK": {
+          "precision": 0.8315,
+          "recall": 0.7115,
+          "sensitivity": 0.7115,
+          "specificity": 0.9327,
+          "f1": 0.7668,
+          "support": 104,
+          "tp": 74,
+          "fp": 15,
+          "fn": 30,
+          "tn": 208
+        },
+        "BCC": {
+          "precision": 0.6809,
+          "recall": 0.7742,
+          "sensitivity": 0.7742,
+          "specificity": 0.7783,
+          "f1": 0.7245,
+          "support": 124,
+          "tp": 96,
+          "fp": 45,
+          "fn": 28,
+          "tn": 158
+        },
+        "MEL": {
+          "precision": 0.625,
+          "recall": 0.7143,
+          "sensitivity": 0.7143,
+          "specificity": 0.9906,
+          "f1": 0.6667,
+          "support": 7,
+          "tp": 5,
+          "fp": 3,
+          "fn": 2,
+          "tn": 317
+        },
+        "NEV": {
+          "precision": 0.6512,
+          "recall": 0.8485,
+          "sensitivity": 0.8485,
+          "specificity": 0.949,
+          "f1": 0.7368,
+          "support": 33,
+          "tp": 28,
+          "fp": 15,
+          "fn": 5,
+          "tn": 279
+        },
+        "SCC": {
+          "precision": 0.2143,
+          "recall": 0.1154,
+          "sensitivity": 0.1154,
+          "specificity": 0.9635,
+          "f1": 0.15,
+          "support": 26,
+          "tp": 3,
+          "fp": 11,
+          "fn": 23,
+          "tn": 290
+        },
+        "SEK": {
+          "precision": 0.6562,
+          "recall": 0.6364,
+          "sensitivity": 0.6364,
+          "specificity": 0.9626,
+          "f1": 0.6462,
+          "support": 33,
+          "tp": 21,
+          "fp": 11,
+          "fn": 12,
+          "tn": 283
+        }
+      },
+      "confusion_matrix": [
+        [
+          74,
+          20,
+          0,
+          1,
+          5,
+          4
+        ],
+        [
+          13,
+          96,
+          1,
+          7,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          5,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          28,
+          0,
+          5
+        ],
+        [
+          1,
+          22,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          1,
+          3,
+          2,
+          6,
+          0,
+          21
+        ]
+      ],
+      "ensemble_details": {
+        "method": "soft_voting",
+        "constituent_models": [
+          "expA",
+          "expB",
+          "expC",
+          "expD",
+          "expE"
+        ],
+        "weights": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.2
+        ],
+        "justification": "Uniform average across all 5 loss/augmentation paradigms."
+      },
+      "rank": 4
+    },
+    {
+      "id": "ens_A_C_E_equal",
+      "name": "Ensemble A+C+E (Equal)",
+      "category": "Ensemble",
+      "architecture": "ResNet-18 (3-model ensemble)",
+      "accuracy": 67.58,
+      "balanced_accuracy": 62.14,
+      "macro_f1": 0.6141,
+      "weighted_f1": 0.6784,
+      "mcc": 0.5601,
+      "macro_roc_auc": 0.9057,
+      "macro_average_precision": 0.6742,
+      "mel_recall": 71.43,
+      "mel_f1": 0.7143,
+      "scc_recall": 15.38,
+      "scc_f1": 0.1481,
+      "total_parameters": 33538770,
+      "checkpoint_size_mb": 128.16,
+      "latency_mean_ms": 55.5,
+      "throughput_fps": 18.0,
+      "per_class": {
+        "ACK": {
+          "precision": 0.85,
+          "recall": 0.6538,
+          "sensitivity": 0.6538,
+          "specificity": 0.9462,
+          "f1": 0.7391,
+          "support": 104,
+          "tp": 68,
+          "fp": 12,
+          "fn": 36,
+          "tn": 211
+        },
+        "BCC": {
+          "precision": 0.7029,
+          "recall": 0.7823,
+          "sensitivity": 0.7823,
+          "specificity": 0.798,
+          "f1": 0.7405,
+          "support": 124,
+          "tp": 97,
+          "fp": 41,
+          "fn": 27,
+          "tn": 162
+        },
+        "MEL": {
+          "precision": 0.7143,
+          "recall": 0.7143,
+          "sensitivity": 0.7143,
+          "specificity": 0.9938,
+          "f1": 0.7143,
+          "support": 7,
+          "tp": 5,
+          "fp": 2,
+          "fn": 2,
+          "tn": 318
+        },
+        "NEV": {
+          "precision": 0.6757,
+          "recall": 0.7576,
+          "sensitivity": 0.7576,
+          "specificity": 0.9592,
+          "f1": 0.7143,
+          "support": 33,
+          "tp": 25,
+          "fp": 12,
+          "fn": 8,
+          "tn": 282
+        },
+        "SCC": {
+          "precision": 0.1429,
+          "recall": 0.1538,
+          "sensitivity": 0.1538,
+          "specificity": 0.9203,
+          "f1": 0.1481,
+          "support": 26,
+          "tp": 4,
+          "fp": 24,
+          "fn": 22,
+          "tn": 277
+        },
+        "SEK": {
+          "precision": 0.5946,
+          "recall": 0.6667,
+          "sensitivity": 0.6667,
+          "specificity": 0.949,
+          "f1": 0.6286,
+          "support": 33,
+          "tp": 22,
+          "fp": 15,
+          "fn": 11,
+          "tn": 279
+        }
+      },
+      "confusion_matrix": [
+        [
+          68,
+          20,
+          0,
+          1,
+          9,
+          6
+        ],
+        [
+          9,
+          97,
+          1,
+          4,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          25,
+          0,
+          8
+        ],
+        [
+          1,
+          21,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          6,
+          2,
+          22
+        ]
+      ],
+      "ensemble_details": {
+        "method": "soft_voting",
+        "constituent_models": [
+          "expA",
+          "expC",
+          "expE"
+        ],
+        "weights": [
+          0.3333,
+          0.3333,
+          0.3333
+        ],
+        "justification": "Equal triplet combining baseline, weighted focal loss, and regularized augmentations."
+      },
+      "rank": 5
+    },
+    {
+      "id": "ens_A_E_equal",
+      "name": "Ensemble A+E (Equal)",
+      "category": "Ensemble",
+      "architecture": "ResNet-18 (2-model ensemble)",
+      "accuracy": 67.58,
+      "balanced_accuracy": 63.13,
+      "macro_f1": 0.6139,
+      "weighted_f1": 0.6806,
+      "mcc": 0.5615,
+      "macro_roc_auc": 0.901,
+      "macro_average_precision": 0.666,
+      "mel_recall": 71.43,
+      "mel_f1": 0.625,
+      "scc_recall": 23.08,
+      "scc_f1": 0.2034,
+      "total_parameters": 22359180,
+      "checkpoint_size_mb": 85.44,
+      "latency_mean_ms": 37.0,
+      "throughput_fps": 27.0,
+      "per_class": {
+        "ACK": {
+          "precision": 0.8481,
+          "recall": 0.6442,
+          "sensitivity": 0.6442,
+          "specificity": 0.9462,
+          "f1": 0.7322,
+          "support": 104,
+          "tp": 67,
+          "fp": 12,
+          "fn": 37,
+          "tn": 211
+        },
+        "BCC": {
+          "precision": 0.6957,
+          "recall": 0.7742,
+          "sensitivity": 0.7742,
+          "specificity": 0.7931,
+          "f1": 0.7328,
+          "support": 124,
+          "tp": 96,
+          "fp": 42,
+          "fn": 28,
+          "tn": 161
+        },
+        "MEL": {
+          "precision": 0.5556,
+          "recall": 0.7143,
+          "sensitivity": 0.7143,
+          "specificity": 0.9875,
+          "f1": 0.625,
+          "support": 7,
+          "tp": 5,
+          "fp": 4,
+          "fn": 2,
+          "tn": 316
+        },
+        "NEV": {
+          "precision": 0.7,
+          "recall": 0.8485,
+          "sensitivity": 0.8485,
+          "specificity": 0.9592,
+          "f1": 0.7671,
+          "support": 33,
+          "tp": 28,
+          "fp": 12,
+          "fn": 5,
+          "tn": 282
+        },
+        "SCC": {
+          "precision": 0.1818,
+          "recall": 0.2308,
+          "sensitivity": 0.2308,
+          "specificity": 0.9103,
+          "f1": 0.2034,
+          "support": 26,
+          "tp": 6,
+          "fp": 27,
+          "fn": 20,
+          "tn": 274
+        },
+        "SEK": {
+          "precision": 0.6786,
+          "recall": 0.5758,
+          "sensitivity": 0.5758,
+          "specificity": 0.9694,
+          "f1": 0.623,
+          "support": 33,
+          "tp": 19,
+          "fp": 9,
+          "fn": 14,
+          "tn": 285
+        }
+      },
+      "confusion_matrix": [
+        [
+          67,
+          22,
+          0,
+          1,
+          11,
+          3
+        ],
+        [
+          9,
+          96,
+          1,
+          4,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          28,
+          0,
+          5
+        ],
+        [
+          1,
+          19,
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          2,
+          1,
+          3,
+          6,
+          2,
+          19
+        ]
+      ],
+      "ensemble_details": {
+        "method": "soft_voting",
+        "constituent_models": [
+          "expA",
+          "expE"
+        ],
+        "weights": [
+          0.5,
+          0.5
+        ],
+        "justification": "Equal weighting of baseline (A) and regularized focal + advanced augmentation (E)."
+      },
+      "rank": 6
+    },
+    {
+      "id": "ens_A_C_weighted",
+      "name": "Ensemble A+C (0.6 A / 0.4 C)",
+      "category": "Ensemble",
+      "architecture": "ResNet-18 (2-model ensemble)",
+      "accuracy": 65.75,
+      "balanced_accuracy": 62.25,
+      "macro_f1": 0.6132,
+      "weighted_f1": 0.6674,
+      "mcc": 0.54,
+      "macro_roc_auc": 0.9037,
+      "macro_average_precision": 0.6791,
+      "mel_recall": 71.43,
+      "mel_f1": 0.7143,
+      "scc_recall": 30.77,
+      "scc_f1": 0.254,
+      "total_parameters": 22359180,
+      "checkpoint_size_mb": 85.44,
+      "latency_mean_ms": 37.0,
+      "throughput_fps": 27.0,
+      "per_class": {
+        "ACK": {
+          "precision": 0.8395,
+          "recall": 0.6538,
+          "sensitivity": 0.6538,
+          "specificity": 0.9417,
+          "f1": 0.7351,
+          "support": 104,
+          "tp": 68,
+          "fp": 13,
+          "fn": 36,
+          "tn": 210
+        },
+        "BCC": {
+          "precision": 0.7031,
+          "recall": 0.7258,
+          "sensitivity": 0.7258,
+          "specificity": 0.8128,
+          "f1": 0.7143,
+          "support": 124,
+          "tp": 90,
+          "fp": 38,
+          "fn": 34,
+          "tn": 165
+        },
+        "MEL": {
+          "precision": 0.7143,
+          "recall": 0.7143,
+          "sensitivity": 0.7143,
+          "specificity": 0.9938,
+          "f1": 0.7143,
+          "support": 7,
+          "tp": 5,
+          "fp": 2,
+          "fn": 2,
+          "tn": 318
+        },
+        "NEV": {
+          "precision": 0.6667,
+          "recall": 0.6667,
+          "sensitivity": 0.6667,
+          "specificity": 0.9626,
+          "f1": 0.6667,
+          "support": 33,
+          "tp": 22,
+          "fp": 11,
+          "fn": 11,
+          "tn": 283
+        },
+        "SCC": {
+          "precision": 0.2162,
+          "recall": 0.3077,
+          "sensitivity": 0.3077,
+          "specificity": 0.9037,
+          "f1": 0.254,
+          "support": 26,
+          "tp": 8,
+          "fp": 29,
+          "fn": 18,
+          "tn": 272
+        },
+        "SEK": {
+          "precision": 0.5366,
+          "recall": 0.6667,
+          "sensitivity": 0.6667,
+          "specificity": 0.9354,
+          "f1": 0.5946,
+          "support": 33,
+          "tp": 22,
+          "fp": 19,
+          "fn": 11,
+          "tn": 275
+        }
+      },
+      "confusion_matrix": [
+        [
+          68,
+          19,
+          0,
+          1,
+          9,
+          7
+        ],
+        [
+          11,
+          90,
+          0,
+          4,
+          18,
+          1
+        ],
+        [
+          0,
+          0,
+          5,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          22,
+          0,
+          10
+        ],
+        [
+          0,
+          18,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          5,
+          2,
+          22
+        ]
+      ],
+      "ensemble_details": {
+        "method": "soft_voting",
+        "constituent_models": [
+          "expA",
+          "expC"
+        ],
+        "weights": [
+          0.6,
+          0.4
+        ],
+        "justification": "60% to highest Macro F1 baseline (A), 40% to highest MEL F1 and minority recall (C)."
+      },
+      "rank": 7
+    },
+    {
+      "id": "ens_A_C_E_weighted",
+      "name": "Ensemble A+C+E (0.5 A / 0.3 C / 0.2 E)",
+      "category": "Ensemble",
+      "architecture": "ResNet-18 (3-model ensemble)",
+      "accuracy": 66.67,
+      "balanced_accuracy": 62.12,
+      "macro_f1": 0.6061,
+      "weighted_f1": 0.6718,
+      "mcc": 0.5496,
+      "macro_roc_auc": 0.9054,
+      "macro_average_precision": 0.6787,
+      "mel_recall": 71.43,
+      "mel_f1": 0.6667,
+      "scc_recall": 26.92,
+      "scc_f1": 0.2456,
+      "total_parameters": 33538770,
+      "checkpoint_size_mb": 128.16,
+      "latency_mean_ms": 55.5,
+      "throughput_fps": 18.0,
+      "per_class": {
+        "ACK": {
+          "precision": 0.8375,
+          "recall": 0.6442,
+          "sensitivity": 0.6442,
+          "specificity": 0.9417,
+          "f1": 0.7283,
+          "support": 104,
+          "tp": 67,
+          "fp": 13,
+          "fn": 37,
+          "tn": 210
+        },
+        "BCC": {
+          "precision": 0.709,
+          "recall": 0.7661,
+          "sensitivity": 0.7661,
+          "specificity": 0.8079,
+          "f1": 0.7364,
+          "support": 124,
+          "tp": 95,
+          "fp": 39,
+          "fn": 29,
+          "tn": 164
+        },
+        "MEL": {
+          "precision": 0.625,
+          "recall": 0.7143,
+          "sensitivity": 0.7143,
+          "specificity": 0.9906,
+          "f1": 0.6667,
+          "support": 7,
+          "tp": 5,
+          "fp": 3,
+          "fn": 2,
+          "tn": 317
+        },
+        "NEV": {
+          "precision": 0.6571,
+          "recall": 0.697,
+          "sensitivity": 0.697,
+          "specificity": 0.9592,
+          "f1": 0.6765,
+          "support": 33,
+          "tp": 23,
+          "fp": 12,
+          "fn": 10,
+          "tn": 282
+        },
+        "SCC": {
+          "precision": 0.2258,
+          "recall": 0.2692,
+          "sensitivity": 0.2692,
+          "specificity": 0.9203,
+          "f1": 0.2456,
+          "support": 26,
+          "tp": 7,
+          "fp": 24,
+          "fn": 19,
+          "tn": 277
+        },
+        "SEK": {
+          "precision": 0.5385,
+          "recall": 0.6364,
+          "sensitivity": 0.6364,
+          "specificity": 0.9388,
+          "f1": 0.5833,
+          "support": 33,
+          "tp": 21,
+          "fp": 18,
+          "fn": 12,
+          "tn": 276
+        }
+      },
+      "confusion_matrix": [
+        [
+          67,
+          21,
+          0,
+          1,
+          8,
+          7
+        ],
+        [
+          10,
+          95,
+          1,
+          4,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          23,
+          0,
+          10
+        ],
+        [
+          1,
+          18,
+          0,
+          0,
+          7,
+          0
+        ],
+        [
+          2,
+          0,
+          2,
+          6,
+          2,
+          21
+        ]
+      ],
+      "ensemble_details": {
+        "method": "soft_voting",
+        "constituent_models": [
+          "expA",
+          "expC",
+          "expE"
+        ],
+        "weights": [
+          0.5,
+          0.3,
+          0.2
+        ],
+        "justification": "50% baseline A, 30% focal weighted C, 20% regularized augmented E."
+      },
+      "rank": 8
+    },
+    {
+      "id": "expB",
+      "name": "Exp B: Unweighted Focal Loss",
+      "category": "Individual Model",
+      "architecture": "resnet18",
+      "accuracy": 71.56,
+      "balanced_accuracy": 59.42,
+      "macro_f1": 0.6045,
+      "weighted_f1": 0.691,
+      "mcc": 0.6005,
+      "macro_roc_auc": 0.9002,
+      "macro_average_precision": 0.6786,
+      "mel_recall": 57.14,
+      "mel_f1": 0.6667,
+      "scc_recall": 3.85,
+      "scc_f1": 0.0667,
+      "total_parameters": 11179590,
+      "checkpoint_size_mb": 42.72,
+      "latency_mean_ms": 18.5,
+      "throughput_fps": 54.1,
+      "per_class": {
+        "ACK": {
+          "precision": 0.75,
+          "recall": 0.8077,
+          "sensitivity": 0.8077,
+          "specificity": 0.8744,
+          "f1": 0.7778,
+          "support": 104,
+          "tp": 84,
+          "fp": 28,
+          "fn": 20,
+          "tn": 195
+        },
+        "BCC": {
+          "precision": 0.7063,
+          "recall": 0.8145,
+          "sensitivity": 0.8145,
+          "specificity": 0.7931,
+          "f1": 0.7566,
+          "support": 124,
+          "tp": 101,
+          "fp": 42,
+          "fn": 23,
+          "tn": 161
+        },
+        "MEL": {
+          "precision": 0.8,
+          "recall": 0.5714,
+          "sensitivity": 0.5714,
+          "specificity": 0.9969,
+          "f1": 0.6667,
+          "support": 7,
+          "tp": 4,
+          "fp": 1,
+          "fn": 3,
+          "tn": 319
+        },
+        "NEV": {
+          "precision": 0.7353,
+          "recall": 0.7576,
+          "sensitivity": 0.7576,
+          "specificity": 0.9694,
+          "f1": 0.7463,
+          "support": 33,
+          "tp": 25,
+          "fp": 9,
+          "fn": 8,
+          "tn": 285
+        },
+        "SCC": {
+          "precision": 0.25,
+          "recall": 0.0385,
+          "sensitivity": 0.0385,
+          "specificity": 0.99,
+          "f1": 0.0667,
+          "support": 26,
+          "tp": 1,
+          "fp": 3,
+          "fn": 25,
+          "tn": 298
+        },
+        "SEK": {
+          "precision": 0.6552,
+          "recall": 0.5758,
+          "sensitivity": 0.5758,
+          "specificity": 0.966,
+          "f1": 0.6129,
+          "support": 33,
+          "tp": 19,
+          "fp": 10,
+          "fn": 14,
+          "tn": 284
+        }
+      },
+      "confusion_matrix": [
+        [
+          84,
+          17,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          18,
+          101,
+          0,
+          3,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          4,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          25,
+          0,
+          7
+        ],
+        [
+          4,
+          21,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          6,
+          3,
+          1,
+          4,
+          0,
+          19
+        ]
+      ],
+      "ensemble_details": null,
+      "rank": 9
+    },
+    {
+      "id": "ens_A_C_E_logit",
+      "name": "Ensemble A+C+E (Logit Averaging)",
+      "category": "Ensemble",
+      "architecture": "ResNet-18 (3-model ensemble)",
+      "accuracy": 67.28,
+      "balanced_accuracy": 61.64,
+      "macro_f1": 0.6037,
+      "weighted_f1": 0.6751,
+      "mcc": 0.5554,
+      "macro_roc_auc": 0.9023,
+      "macro_average_precision": 0.6676,
+      "mel_recall": 71.43,
+      "mel_f1": 0.6667,
+      "scc_recall": 15.38,
+      "scc_f1": 0.1481,
+      "total_parameters": 33538770,
+      "checkpoint_size_mb": 128.16,
+      "latency_mean_ms": 55.5,
+      "throughput_fps": 18.0,
+      "per_class": {
+        "ACK": {
+          "precision": 0.8395,
+          "recall": 0.6538,
+          "sensitivity": 0.6538,
+          "specificity": 0.9417,
+          "f1": 0.7351,
+          "support": 104,
+          "tp": 68,
+          "fp": 13,
+          "fn": 36,
+          "tn": 210
+        },
+        "BCC": {
+          "precision": 0.7029,
+          "recall": 0.7823,
+          "sensitivity": 0.7823,
+          "specificity": 0.798,
+          "f1": 0.7405,
+          "support": 124,
+          "tp": 97,
+          "fp": 41,
+          "fn": 27,
+          "tn": 162
+        },
+        "MEL": {
+          "precision": 0.625,
+          "recall": 0.7143,
+          "sensitivity": 0.7143,
+          "specificity": 0.9906,
+          "f1": 0.6667,
+          "support": 7,
+          "tp": 5,
+          "fp": 3,
+          "fn": 2,
+          "tn": 317
+        },
+        "NEV": {
+          "precision": 0.6757,
+          "recall": 0.7576,
+          "sensitivity": 0.7576,
+          "specificity": 0.9592,
+          "f1": 0.7143,
+          "support": 33,
+          "tp": 25,
+          "fp": 12,
+          "fn": 8,
+          "tn": 282
+        },
+        "SCC": {
+          "precision": 0.1429,
+          "recall": 0.1538,
+          "sensitivity": 0.1538,
+          "specificity": 0.9203,
+          "f1": 0.1481,
+          "support": 26,
+          "tp": 4,
+          "fp": 24,
+          "fn": 22,
+          "tn": 277
+        },
+        "SEK": {
+          "precision": 0.6,
+          "recall": 0.6364,
+          "sensitivity": 0.6364,
+          "specificity": 0.9524,
+          "f1": 0.6176,
+          "support": 33,
+          "tp": 21,
+          "fp": 14,
+          "fn": 12,
+          "tn": 280
+        }
+      },
+      "confusion_matrix": [
+        [
+          68,
+          20,
+          0,
+          1,
+          9,
+          6
+        ],
+        [
+          9,
+          97,
+          1,
+          4,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          25,
+          0,
+          7
+        ],
+        [
+          1,
+          21,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          6,
+          2,
+          21
+        ]
+      ],
+      "ensemble_details": {
+        "method": "logit_averaging",
+        "constituent_models": [
+          "expA",
+          "expC",
+          "expE"
+        ],
+        "weights": [
+          0.3333,
+          0.3333,
+          0.3333
+        ],
+        "justification": "Logit averaging triplet A+C+E with temperature 1.0."
+      },
+      "rank": 10
+    },
+    {
+      "id": "expC",
+      "name": "Exp C: Class-Weighted Focal Loss",
+      "category": "Individual Model",
+      "architecture": "resnet18",
+      "accuracy": 62.69,
+      "balanced_accuracy": 59.36,
+      "macro_f1": 0.589,
+      "weighted_f1": 0.6378,
+      "mcc": 0.5017,
+      "macro_roc_auc": 0.895,
+      "macro_average_precision": 0.641,
+      "mel_recall": 71.43,
+      "mel_f1": 0.7692,
+      "scc_recall": 19.23,
+      "scc_f1": 0.1639,
+      "total_parameters": 11179590,
+      "checkpoint_size_mb": 42.72,
+      "latency_mean_ms": 18.5,
+      "throughput_fps": 54.1,
+      "per_class": {
+        "ACK": {
+          "precision": 0.8375,
+          "recall": 0.6442,
+          "sensitivity": 0.6442,
+          "specificity": 0.9417,
+          "f1": 0.7283,
+          "support": 104,
+          "tp": 67,
+          "fp": 13,
+          "fn": 37,
+          "tn": 210
+        },
+        "BCC": {
+          "precision": 0.672,
+          "recall": 0.6774,
+          "sensitivity": 0.6774,
+          "specificity": 0.798,
+          "f1": 0.6747,
+          "support": 124,
+          "tp": 84,
+          "fp": 41,
+          "fn": 40,
+          "tn": 162
+        },
+        "MEL": {
+          "precision": 0.8333,
+          "recall": 0.7143,
+          "sensitivity": 0.7143,
+          "specificity": 0.9969,
+          "f1": 0.7692,
+          "support": 7,
+          "tp": 5,
+          "fp": 1,
+          "fn": 2,
+          "tn": 319
+        },
+        "NEV": {
+          "precision": 0.6667,
+          "recall": 0.5455,
+          "sensitivity": 0.5455,
+          "specificity": 0.9694,
+          "f1": 0.6,
+          "support": 33,
+          "tp": 18,
+          "fp": 9,
+          "fn": 15,
+          "tn": 285
+        },
+        "SCC": {
+          "precision": 0.1429,
+          "recall": 0.1923,
+          "sensitivity": 0.1923,
+          "specificity": 0.9003,
+          "f1": 0.1639,
+          "support": 26,
+          "tp": 5,
+          "fp": 30,
+          "fn": 21,
+          "tn": 271
+        },
+        "SEK": {
+          "precision": 0.4815,
+          "recall": 0.7879,
+          "sensitivity": 0.7879,
+          "specificity": 0.9048,
+          "f1": 0.5977,
+          "support": 33,
+          "tp": 26,
+          "fp": 28,
+          "fn": 7,
+          "tn": 266
+        }
+      },
+      "confusion_matrix": [
+        [
+          67,
+          20,
+          0,
+          1,
+          10,
+          6
+        ],
+        [
+          10,
+          84,
+          0,
+          4,
+          20,
+          6
+        ],
+        [
+          0,
+          0,
+          5,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          18,
+          0,
+          13
+        ],
+        [
+          1,
+          18,
+          0,
+          0,
+          5,
+          2
+        ],
+        [
+          2,
+          2,
+          0,
+          3,
+          0,
+          26
+        ]
+      ],
+      "ensemble_details": null,
+      "rank": 11
+    },
+    {
+      "id": "expD",
+      "name": "Exp D: Advanced Augmentation (Weighted CE)",
+      "category": "Individual Model",
+      "architecture": "resnet18",
+      "accuracy": 69.11,
+      "balanced_accuracy": 63.69,
+      "macro_f1": 0.5783,
+      "weighted_f1": 0.6815,
+      "mcc": 0.581,
+      "macro_roc_auc": 0.8978,
+      "macro_average_precision": 0.6479,
+      "mel_recall": 85.71,
+      "mel_f1": 0.6,
+      "scc_recall": 7.69,
+      "scc_f1": 0.1053,
+      "total_parameters": 11179590,
+      "checkpoint_size_mb": 42.72,
+      "latency_mean_ms": 18.5,
+      "throughput_fps": 54.1,
+      "per_class": {
+        "ACK": {
+          "precision": 0.8469,
+          "recall": 0.7981,
+          "sensitivity": 0.7981,
+          "specificity": 0.9327,
+          "f1": 0.8218,
+          "support": 104,
+          "tp": 83,
+          "fp": 15,
+          "fn": 21,
+          "tn": 208
+        },
+        "BCC": {
+          "precision": 0.7317,
+          "recall": 0.7258,
+          "sensitivity": 0.7258,
+          "specificity": 0.8374,
+          "f1": 0.7287,
+          "support": 124,
+          "tp": 90,
+          "fp": 33,
+          "fn": 34,
+          "tn": 170
+        },
+        "MEL": {
+          "precision": 0.4615,
+          "recall": 0.8571,
+          "sensitivity": 0.8571,
+          "specificity": 0.9781,
+          "f1": 0.6,
+          "support": 7,
+          "tp": 6,
+          "fp": 7,
+          "fn": 1,
+          "tn": 313
+        },
+        "NEV": {
+          "precision": 0.5294,
+          "recall": 0.8182,
+          "sensitivity": 0.8182,
+          "specificity": 0.9184,
+          "f1": 0.6429,
+          "support": 33,
+          "tp": 27,
+          "fp": 24,
+          "fn": 6,
+          "tn": 270
+        },
+        "SCC": {
+          "precision": 0.1667,
+          "recall": 0.0769,
+          "sensitivity": 0.0769,
+          "specificity": 0.9668,
+          "f1": 0.1053,
+          "support": 26,
+          "tp": 2,
+          "fp": 10,
+          "fn": 24,
+          "tn": 291
+        },
+        "SEK": {
+          "precision": 0.6,
+          "recall": 0.5455,
+          "sensitivity": 0.5455,
+          "specificity": 0.9592,
+          "f1": 0.5714,
+          "support": 33,
+          "tp": 18,
+          "fp": 12,
+          "fn": 15,
+          "tn": 282
+        }
+      },
+      "confusion_matrix": [
+        [
+          83,
+          10,
+          0,
+          2,
+          5,
+          4
+        ],
+        [
+          13,
+          90,
+          2,
+          11,
+          5,
+          3
+        ],
+        [
+          0,
+          0,
+          6,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          3,
+          27,
+          0,
+          2
+        ],
+        [
+          1,
+          19,
+          0,
+          2,
+          2,
+          2
+        ],
+        [
+          1,
+          3,
+          2,
+          9,
+          0,
+          18
+        ]
+      ],
+      "ensemble_details": null,
+      "rank": 12
+    },
+    {
+      "id": "expE",
+      "name": "Exp E: Focal + Weights + Advanced Aug",
+      "category": "Individual Model",
+      "architecture": "resnet18",
+      "accuracy": 65.75,
+      "balanced_accuracy": 57.61,
+      "macro_f1": 0.573,
+      "weighted_f1": 0.654,
+      "mcc": 0.5361,
+      "macro_roc_auc": 0.8766,
+      "macro_average_precision": 0.608,
+      "mel_recall": 57.14,
+      "mel_f1": 0.6667,
+      "scc_recall": 15.38,
+      "scc_f1": 0.1667,
+      "total_parameters": 11179590,
+      "checkpoint_size_mb": 42.72,
+      "latency_mean_ms": 18.5,
+      "throughput_fps": 54.1,
+      "per_class": {
+        "ACK": {
+          "precision": 0.85,
+          "recall": 0.6538,
+          "sensitivity": 0.6538,
+          "specificity": 0.9462,
+          "f1": 0.7391,
+          "support": 104,
+          "tp": 68,
+          "fp": 12,
+          "fn": 36,
+          "tn": 211
+        },
+        "BCC": {
+          "precision": 0.6906,
+          "recall": 0.7742,
+          "sensitivity": 0.7742,
+          "specificity": 0.7882,
+          "f1": 0.73,
+          "support": 124,
+          "tp": 96,
+          "fp": 43,
+          "fn": 28,
+          "tn": 160
+        },
+        "MEL": {
+          "precision": 0.8,
+          "recall": 0.5714,
+          "sensitivity": 0.5714,
+          "specificity": 0.9969,
+          "f1": 0.6667,
+          "support": 7,
+          "tp": 4,
+          "fp": 1,
+          "fn": 3,
+          "tn": 319
+        },
+        "NEV": {
+          "precision": 0.5088,
+          "recall": 0.8788,
+          "sensitivity": 0.8788,
+          "specificity": 0.9048,
+          "f1": 0.6444,
+          "support": 33,
+          "tp": 29,
+          "fp": 28,
+          "fn": 4,
+          "tn": 266
+        },
+        "SCC": {
+          "precision": 0.1818,
+          "recall": 0.1538,
+          "sensitivity": 0.1538,
+          "specificity": 0.9402,
+          "f1": 0.1667,
+          "support": 26,
+          "tp": 4,
+          "fp": 18,
+          "fn": 22,
+          "tn": 283
+        },
+        "SEK": {
+          "precision": 0.5833,
+          "recall": 0.4242,
+          "sensitivity": 0.4242,
+          "specificity": 0.966,
+          "f1": 0.4912,
+          "support": 33,
+          "tp": 14,
+          "fp": 10,
+          "fn": 19,
+          "tn": 284
+        }
+      },
+      "confusion_matrix": [
+        [
+          68,
+          22,
+          0,
+          2,
+          7,
+          5
+        ],
+        [
+          8,
+          96,
+          1,
+          10,
+          8,
+          1
+        ],
+        [
+          0,
+          0,
+          4,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          29,
+          1,
+          3
+        ],
+        [
+          2,
+          19,
+          0,
+          1,
+          4,
+          0
+        ],
+        [
+          2,
+          2,
+          0,
+          13,
+          2,
+          14
+        ]
+      ],
+      "ensemble_details": null,
+      "rank": 13
+    }
+  ]
+}

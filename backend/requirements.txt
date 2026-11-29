@@ -1,0 +1,40 @@
+# DermAI Backend: Initial Requirements Manifest
+# B.Tech Internship Project: Skin Disease Detector from Mobile Images
+# Milestone 1 - Initial Scaffolding Phase
+
+# Core Web Framework & ASGI Server
+fastapi>=0.109.0,<0.115.0
+uvicorn[standard]>=0.27.0,<0.31.0
+pydantic>=2.6.0,<3.0.0
+
+# File Upload Support (Required by FastAPI for UploadFile and multipart/form-data)
+python-multipart>=0.0.9
+
+# Image Handling & Computer Vision Foundations
+pillow>=10.2.0,<11.0.0
+
+# Numeric Processing & Data Handling
+numpy>=1.26.0,<2.1.0
+pandas>=2.2.0,<3.0.0
+
+# HTTP Client & Automated Testing
+httpx>=0.26.0,<0.28.0
+pytest>=8.0.0
+
+# Deep Learning & Model Inference
+torch>=2.2.0
+torchvision>=0.17.0
+
+# Authentication & Security
+pwdlib[argon2]>=0.2.0
+argon2-cffi>=23.1.0
+PyJWT[crypto]>=2.8.0
+cryptography>=42.0.0
+slowapi>=0.1.9
+# Database
+SQLAlchemy>=2.0.0,<3.0.0
+psycopg[binary]>=3.2.0
+python-dotenv>=1.0.0
+
+# Image Quality
+opencv-python>=4.9.0

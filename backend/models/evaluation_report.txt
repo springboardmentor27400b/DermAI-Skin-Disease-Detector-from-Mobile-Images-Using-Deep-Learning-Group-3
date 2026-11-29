@@ -1,0 +1,17 @@
+DermAI Model Evaluation
+Evaluated images: 367
+Missing or failed images: 0
+Accuracy: 61.85%
+
+              precision    recall  f1-score   support
+
+         ACK       0.59      0.57      0.58       107
+         BCC       0.58      0.84      0.69       135
+         MEL       0.00      0.00      0.00         8
+         NEV       0.77      0.79      0.78        47
+         SCC       0.00      0.00      0.00        31
+         SEK       0.79      0.38      0.52        39
+
+    accuracy                           0.62       367
+   macro avg       0.46      0.43      0.43       367
+weighted avg       0.57      0.62      0.58       367
