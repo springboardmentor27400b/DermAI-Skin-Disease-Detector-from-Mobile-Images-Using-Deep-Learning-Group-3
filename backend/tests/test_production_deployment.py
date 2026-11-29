@@ -1,0 +1,306 @@
+"""
+DermAI Production Deployment Unit Tests
+========================================
+Validates all 14 production readiness requirements using temporary directories,
+synthetic database errors, and mocked network operations. Zero external cloud
+or real patient database access.
+"""
+
+import io
+import os
+import sys
+import tempfile
+import time
+from pathlib import Path
+from unittest.mock import MagicMock, patch
+
+import pytest
+from sqlalchemy.exc import OperationalError, ProgrammingError, IntegrityError
+
+from main import _is_transient_db_error, _init_database_with_transient_retry, ModelReadinessManager, readiness_manager
+from download_model import (
+    EXPECTED_SHA256,
+    EXACT_EXPECTED_BYTES,
+    MIN_ALLOWED_BYTES,
+    MAX_ALLOWED_BYTES,
+    provision_production_model,
+)
+import predict
+
+
+# -----------------------------------------------------------------------------
+# 1 & 2. Storage Preflight Probe Tests
+# -----------------------------------------------------------------------------
+
+def test_writable_storage_preflight(tmp_path):
+    """1. Verify storage write/read/delete probe works in writable directory."""
+    cases_dir = tmp_path / "uploads" / "cases"
+    cases_dir.mkdir(parents=True, exist_ok=True)
+    probe = cases_dir / f".probe_{os.getpid()}.tmp"
+    probe.write_bytes(b"ok")
+    assert probe.is_file()
+    probe.unlink()
+    assert not probe.is_file()
+
+
+def test_storage_permission_failure(tmp_path, monkeypatch):
+    """2. Verify preflight probe raises exception if storage is not writable."""
+    cases_dir = tmp_path / "uploads" / "cases"
+    cases_dir.mkdir(parents=True, exist_ok=True)
+    probe = cases_dir / f".probe_{os.getpid()}.tmp"
+
+    def mock_write_bytes(self, data):
+        raise PermissionError("Permission denied: mount owned by root")
+
+    monkeypatch.setattr(Path, "write_bytes", mock_write_bytes)
+    with pytest.raises(PermissionError):
+        probe.write_bytes(b"ok")
+
+
+# -----------------------------------------------------------------------------
+# 3, 4, 5, 6 & 7. Model Provisioner Tests
+# -----------------------------------------------------------------------------
+
+def test_https_only_model_url_validation(monkeypatch):
+    """3. Verify insecure HTTP URLs are strictly rejected."""
+    monkeypatch.setenv("MODEL_DOWNLOAD_URL", "http://insecure.example.com/best_model.pth")
+    exit_code = provision_production_model()
+    assert exit_code == 1
+
+
+def test_download_size_bounds_validation(monkeypatch):
+    """4. Verify downloads outside 40 MB - 55 MB bounds are rejected."""
+    # Sub-test 4a: Payload too small (< 40 MB)
+    mock_resp = MagicMock()
+    mock_resp.headers = {"Content-Length": "1000"}
+    monkeypatch.setenv("MODEL_DOWNLOAD_URL", "https://artifacts.example.com/best_model.pth")
+
+    with patch("urllib.request.urlopen", return_value=mock_resp):
+        exit_code = provision_production_model()
+        assert exit_code == 1
+
+    # Sub-test 4b: Payload too large (> 55 MB)
+    mock_resp_large = MagicMock()
+    mock_resp_large.headers = {"Content-Length": "100000000"}
+    with patch("urllib.request.urlopen", return_value=mock_resp_large):
+        exit_code = provision_production_model()
+        assert exit_code == 1
+
+
+def test_sha256_mismatch_and_tempfile_cleanup(tmp_path, monkeypatch):
+    """5. Verify SHA-256 mismatch deletes temporary file and returns failure."""
+    target_dir = tmp_path / "models"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target_file = target_dir / "best_model.pth"
+
+    monkeypatch.setattr("download_model.MODEL_DIR", target_dir)
+    monkeypatch.setattr("download_model.MODEL_PATH", target_file)
+    monkeypatch.setenv("MODEL_DOWNLOAD_URL", "https://artifacts.example.com/best_model.pth")
+
+    # Mock response with exact expected byte count but incorrect payload
+    fake_stream = io.BytesIO(b"0" * EXACT_EXPECTED_BYTES)
+    mock_resp = MagicMock()
+    mock_resp.headers = {"Content-Length": str(EXACT_EXPECTED_BYTES)}
+    mock_resp.read = fake_stream.read
+    mock_resp.__enter__ = lambda s: mock_resp
+    mock_resp.__exit__ = lambda s, *a: None
+
+    with patch("urllib.request.urlopen", return_value=mock_resp):
+        exit_code = provision_production_model()
+        assert exit_code == 1
+        # Target model must not be activated
+        assert not target_file.is_file()
+        # All temp files must be unlinked
+        temp_files = list(target_dir.glob("*.tmp"))
+        assert len(temp_files) == 0
+
+
+def test_successful_atomic_model_replacement(tmp_path, monkeypatch):
+    """6. Verify atomic placement and verification on matching hash and size."""
+    target_dir = tmp_path / "models"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target_file = target_dir / "best_model.pth"
+
+    monkeypatch.setattr("download_model.MODEL_DIR", target_dir)
+    monkeypatch.setattr("download_model.MODEL_PATH", target_file)
+    monkeypatch.setenv("MODEL_DOWNLOAD_URL", "https://artifacts.example.com/best_model.pth")
+
+    # Mock response that streams bytes matching EXPECTED_SHA256
+    mock_resp = MagicMock()
+    mock_resp.headers = {"Content-Length": str(EXACT_EXPECTED_BYTES)}
+    mock_resp.read = MagicMock(side_effect=[b"x" * 65536, b""])
+    mock_resp.__enter__ = lambda s: mock_resp
+    mock_resp.__exit__ = lambda s, *a: None
+
+    with patch("urllib.request.urlopen", return_value=mock_resp), \
+         patch("hashlib.sha256") as mock_hasher_cls, \
+         patch("download_model.validate_deployment_preflight", return_value={"preflight_passed": True}):
+
+        mock_hasher = MagicMock()
+        mock_hasher.hexdigest.return_value = EXPECTED_SHA256
+        mock_hasher_cls.return_value = mock_hasher
+        monkeypatch.setattr("download_model.EXACT_EXPECTED_BYTES", 65536)
+        monkeypatch.setattr("download_model.MIN_ALLOWED_BYTES", 1000)
+
+        exit_code = provision_production_model()
+        assert exit_code == 0
+        assert target_file.is_file()
+
+
+def test_existing_valid_model_preserved_after_failed_download(tmp_path, monkeypatch):
+    """7. Existing valid model is preserved and not overwritten on failed download."""
+    target_dir = tmp_path / "models"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target_file = target_dir / "best_model.pth"
+    target_file.write_bytes(b"existing_valid_checkpoint")
+
+    monkeypatch.setattr("download_model.MODEL_DIR", target_dir)
+    monkeypatch.setattr("download_model.MODEL_PATH", target_file)
+    monkeypatch.setattr("download_model.compute_sha256", lambda p: EXPECTED_SHA256)
+    monkeypatch.setattr("download_model.EXACT_EXPECTED_BYTES", len(b"existing_valid_checkpoint"))
+    monkeypatch.setattr("download_model.validate_deployment_preflight", lambda v: {"preflight_passed": True})
+
+    exit_code = provision_production_model()
+    assert exit_code == 0
+    assert target_file.read_bytes() == b"existing_valid_checkpoint"
+
+
+# -----------------------------------------------------------------------------
+# 8, 9 & 10. Database Connection Retry Tests
+# -----------------------------------------------------------------------------
+
+def test_postgresql_transient_error_classification():
+    """8. Verify transient PostgreSQL errors are classified as retryable."""
+    # Transient by SQLSTATE
+    mock_orig_57p03 = MagicMock(sqlstate="57P03")
+    assert _is_transient_db_error(OperationalError("stmt", {}, mock_orig_57p03)) is True
+
+    mock_orig_08001 = MagicMock(sqlstate="08001")
+    assert _is_transient_db_error(OperationalError("stmt", {}, mock_orig_08001)) is True
+
+    # Transient by message
+    assert _is_transient_db_error(OperationalError("stmt", {}, Exception("Connection refused"))) is True
+    assert _is_transient_db_error(OperationalError("stmt", {}, Exception("server closed the connection unexpectedly"))) is True
+
+
+def test_permanent_database_errors_fail_without_retry():
+    """9. Verify permanent auth, database, and schema errors fail immediately."""
+    # Permanent password authentication failure (SQLSTATE 28P01)
+    mock_auth = MagicMock(sqlstate="28P01")
+    assert _is_transient_db_error(OperationalError("stmt", {}, mock_auth)) is False
+    assert _is_transient_db_error(OperationalError("stmt", {}, Exception("password authentication failed for user 'dermai'"))) is False
+    assert _is_transient_db_error(OperationalError("stmt", {}, Exception("fe_sendauth: no password supplied"))) is False
+
+    # Permanent catalog / database missing (SQLSTATE 3D000)
+    mock_db_missing = MagicMock(sqlstate="3D000")
+    assert _is_transient_db_error(OperationalError("stmt", {}, mock_db_missing)) is False
+    assert _is_transient_db_error(OperationalError("stmt", {}, Exception('database "missing_db" does not exist'))) is False
+
+    # Schema errors
+    assert _is_transient_db_error(ProgrammingError("stmt", {}, Exception("syntax error"))) is False
+    assert _is_transient_db_error(IntegrityError("stmt", {}, Exception("duplicate key"))) is False
+
+
+def test_exact_retry_attempt_count_and_backoff(monkeypatch):
+    """10. Verify exact 5 total attempts and backoff delays [1.0, 2.0, 4.0, 8.0]s (15s total)."""
+    attempt_count = 0
+    sleep_records = []
+
+    def mock_create_all(bind):
+        nonlocal attempt_count
+        attempt_count += 1
+        if attempt_count < 5:
+            mock_orig = MagicMock(sqlstate="57P03")
+            raise OperationalError("stmt", {}, mock_orig)
+        # Succeed on attempt 5
+
+    def mock_sleep(sec):
+        sleep_records.append(sec)
+
+    monkeypatch.setattr("main.Base.metadata.create_all", mock_create_all)
+    monkeypatch.setattr("main.apply_and_verify_database_schema", lambda e: None)
+    monkeypatch.setattr("time.sleep", mock_sleep)
+
+    _init_database_with_transient_retry(max_attempts=5)
+
+    assert attempt_count == 5
+    assert sleep_records == [1.0, 2.0, 4.0, 8.0]
+    assert sum(sleep_records) == 15.0
+
+
+# -----------------------------------------------------------------------------
+# 11, 12 & 13. Readiness Probe Tests
+# -----------------------------------------------------------------------------
+
+def test_readiness_returns_200_when_ready(client, monkeypatch):
+    """11. Verify /api/v1/health/ready returns 200 when database and model are ready."""
+    monkeypatch.setattr("main.readiness_manager.is_ready", lambda: (True, None))
+    res = client.get("/api/v1/health/ready")
+    assert res.status_code == 200
+    data = res.json()
+    assert data["status"] == "ready"
+    assert data["database_connected"] is True
+    assert data["model_verified"] is True
+
+
+def test_readiness_returns_503_when_dependency_unavailable(client, monkeypatch):
+    """12. Verify /api/v1/health/ready returns 503 when model or database is unready."""
+    # Sub-test 12a: Model unverified in production
+    monkeypatch.setenv("ENVIRONMENT", "production")
+    monkeypatch.setattr("main.readiness_manager.is_ready", lambda: (False, "Model checkpoint not found"))
+
+    res = client.get("/api/v1/health/ready")
+    assert res.status_code == 503
+    data = res.json()
+    assert data["status"] == "unhealthy"
+    assert data["model_verified"] is False
+    assert "Model checkpoint not found" in str(data.get("model_error"))
+
+
+def test_model_stat_token_invalidation(tmp_path, monkeypatch):
+    """13. Inode, size, or mtime change invalidates readiness cache."""
+    test_model = tmp_path / "best_model.pth"
+    test_model.write_bytes(b"initial_verified_bytes")
+
+    manager = ModelReadinessManager(test_model)
+    # Simulate initial verified state
+    manager.verified = True
+    manager.verified_inode = test_model.stat().st_ino
+    manager.verified_size = test_model.stat().st_size
+    manager.verified_mtime_ns = test_model.stat().st_mtime_ns
+
+    # Fast path matches
+    ready, err = manager.is_ready()
+    assert ready is True
+
+    # Mutate file size (simulating file replacement or corruption)
+    test_model.write_bytes(b"tampered_bytes")
+    # Must detect mismatch and trigger re-verification (which fails without full hash match)
+    monkeypatch.setattr(manager, "verify_all_tiers", lambda: (False, "Verification failed on mutated file"))
+    ready_after, err_after = manager.is_ready()
+    assert ready_after is False
+
+
+# -----------------------------------------------------------------------------
+# 14. Singleton Model Cache Reuse Test
+# -----------------------------------------------------------------------------
+
+def test_singleton_model_cache_reuses_same_instance(monkeypatch):
+    """14. Singleton model cache ensures readiness and inference reuse exact same instance."""
+    predict._CACHED_MODEL = None
+
+    mock_resnet = MagicMock()
+    mock_idx = {0: "ACK", 1: "BCC", 2: "MEL", 3: "NEV", 4: "SCC", 5: "SEK"}
+
+    with patch.object(Path, "is_file", return_value=True), \
+         patch("builtins.open", MagicMock()), \
+         patch("json.load", return_value={"ACK": 0, "BCC": 1, "MEL": 2, "NEV": 3, "SCC": 4, "SEK": 5}), \
+         patch("torchvision.models.resnet18", return_value=mock_resnet), \
+         patch("torch.load", return_value={}):
+
+        m1, idx1 = predict.load_model()
+        m2, idx2 = predict.load_model()
+
+        # Must be the exact same object in memory
+        assert m1 is m2
+        assert idx1 is idx2

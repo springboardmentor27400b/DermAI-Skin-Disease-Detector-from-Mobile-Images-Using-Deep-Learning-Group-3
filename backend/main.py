@@ -33,7 +33,7 @@ import shutil
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 from uuid import uuid4
 
 import numpy as np
@@ -303,9 +303,79 @@ def apply_and_verify_database_schema(db_engine):
                 )
 
 
-# Initialize database tables and execute verified additive migrations
-Base.metadata.create_all(bind=engine)
-apply_and_verify_database_schema(engine)
+# =============================================================================
+# Database Initialization with Transient Connection Resilience
+# =============================================================================
+from sqlalchemy.exc import OperationalError as SAOperationalError
+
+def _is_transient_db_error(exc: Exception) -> bool:
+    """
+    Identifies transient network or startup delays.
+    Strictly excludes authentication, invalid configuration, or schema errors.
+    """
+    if not isinstance(exc, SAOperationalError):
+        return False
+
+    orig = getattr(exc, "orig", None)
+    msg = str(orig or exc).lower()
+
+    # Never retry credential, role, or catalog configuration errors
+    permanent_indicators = [
+        "password authentication failed",
+        "no password supplied",
+        "role does not exist",
+        "database does not exist",
+        "invalid password",
+        "permission denied",
+    ]
+    if any(ind in msg for ind in permanent_indicators):
+        return False
+
+    # Check for transient PostgreSQL SQLSTATE codes
+    sqlstate = getattr(orig, "sqlstate", None) or getattr(orig, "pgcode", None)
+    if sqlstate in ("57P03", "08001", "08006"):  # starting_up, unable_to_establish, connection_failure
+        return True
+
+    # Check for transient network text indicators
+    transient_indicators = [
+        "connection refused",
+        "starting up",
+        "could not connect to server",
+        "server closed the connection",
+        "connection reset",
+        "timeout",
+    ]
+    return any(ind in msg for ind in transient_indicators)
+
+
+def _init_database_with_transient_retry(max_attempts: int = 5) -> None:
+    """
+    Executes Base.metadata.create_all() and apply_and_verify_database_schema().
+    Retries up to 5 total attempts with bounded delays: 1s, 2s, 4s, 8s (max 15.0s sleep).
+    Fails immediately on permanent errors.
+    """
+    logger = logging.getLogger("dermai.db")
+    delays = [1.0, 2.0, 4.0, 8.0]  # Delays after attempts 1, 2, 3, 4
+
+    for attempt in range(1, max_attempts + 1):
+        try:
+            Base.metadata.create_all(bind=engine)
+            apply_and_verify_database_schema(engine)
+            logger.info("Database schema initialized and verified successfully.")
+            return
+        except Exception as exc:
+            if _is_transient_db_error(exc) and attempt < max_attempts:
+                sleep_sec = delays[attempt - 1]
+                logger.warning(
+                    f"[DB_CONNECT] Transient database delay (attempt {attempt}/{max_attempts}): {exc}. "
+                    f"Retrying in {sleep_sec}s..."
+                )
+                time.sleep(sleep_sec)
+            else:
+                logger.critical(f"[DB_CONNECT] Database initialization failed: {type(exc).__name__}: {exc}")
+                raise
+
+_init_database_with_transient_retry()
 
 
 # =============================================================================
@@ -615,6 +685,140 @@ def health_check():
             "Not a confirmed medical diagnosis."
         ),
     )
+
+
+# =============================================================================
+# Model Readiness State Manager (Tier 1-4 Verification with Inode Caching)
+# =============================================================================
+
+class ModelReadinessManager:
+    """
+    Manages Tier 1-4 model readiness verification.
+    Reuses predict.load_model() singleton to prevent duplicate memory allocation.
+    Validates file stat (inode, size, and mtime_ns) to avoid re-hashing on health polls.
+    """
+    def __init__(self, target_path: Path):
+        self.target_path = target_path
+        self.verified: bool = False
+        self.verified_inode: Optional[int] = None
+        self.verified_size: Optional[int] = None
+        self.verified_mtime_ns: Optional[int] = None
+        self.verification_error: Optional[str] = None
+
+    def verify_all_tiers(self) -> Tuple[bool, Optional[str]]:
+        # Tier 1: Checkpoint Existence
+        if not self.target_path.is_file():
+            self.verified = False
+            self.verification_error = f"Model checkpoint not found: {self.target_path}"
+            return False, self.verification_error
+
+        # Tier 2: Checksum integrity
+        from model_registry import compute_sha256, CANONICAL_PRODUCTION_VERSION, validate_deployment_preflight
+        from download_model import EXPECTED_SHA256, EXACT_EXPECTED_BYTES
+
+        actual_size = self.target_path.stat().st_size
+        if actual_size != EXACT_EXPECTED_BYTES:
+            self.verified = False
+            self.verification_error = f"Size mismatch: expected {EXACT_EXPECTED_BYTES} bytes, got {actual_size}"
+            return False, self.verification_error
+
+        actual_hash = compute_sha256(self.target_path)
+        if actual_hash != EXPECTED_SHA256:
+            self.verified = False
+            self.verification_error = f"SHA-256 mismatch: expected {EXPECTED_SHA256[:12]}..., got {actual_hash[:12]}..."
+            return False, self.verification_error
+
+        # Tier 3: PyTorch Model Loading & State Dict Compatibility (populates predict._CACHED_MODEL)
+        try:
+            from predict import load_model
+            model, idx_to_class = load_model()
+            if len(idx_to_class) != 6:
+                self.verified = False
+                self.verification_error = f"Class count mismatch: expected 6 classes, got {len(idx_to_class)}"
+                return False, self.verification_error
+        except Exception as exc:
+            self.verified = False
+            self.verification_error = f"PyTorch model loading failed: {type(exc).__name__}: {exc}"
+            return False, self.verification_error
+
+        # Tier 4: Model Registry Governance Preflight
+        preflight = validate_deployment_preflight(CANONICAL_PRODUCTION_VERSION)
+        if not preflight.get("preflight_passed"):
+            self.verified = False
+            self.verification_error = f"Registry preflight failed: {preflight.get('error')}"
+            return False, self.verification_error
+
+        st = self.target_path.stat()
+        self.verified = True
+        self.verified_inode = st.st_ino
+        self.verified_size = st.st_size
+        self.verified_mtime_ns = st.st_mtime_ns
+        self.verification_error = None
+        return True, None
+
+    def is_ready(self) -> Tuple[bool, Optional[str]]:
+        if not self.verified or self.verified_mtime_ns is None:
+            return self.verify_all_tiers()
+
+        # Fast path (< 0.1 ms): Confirm file stat matches verified state
+        try:
+            st = self.target_path.stat()
+            if (st.st_ino != self.verified_inode or
+                st.st_size != self.verified_size or
+                st.st_mtime_ns != self.verified_mtime_ns):
+                return self.verify_all_tiers()
+            return True, None
+        except OSError:
+            self.verified = False
+            return False, "Model file unlinked or inaccessible"
+
+
+readiness_manager = ModelReadinessManager(Path(MODEL_PATH))
+
+# Startup warm-up: run verification if model file is present at startup
+if Path(MODEL_PATH).is_file():
+    readiness_manager.verify_all_tiers()
+
+
+@app.get(
+    "/api/v1/health/ready",
+    tags=["System"],
+    summary="Readiness Probe",
+    description="Traffic readiness gate. Validates database connectivity and model availability.",
+)
+def health_readiness(db: Session = Depends(get_db)):
+    """
+    Readiness probe for orchestrators (Render / Docker / K8s).
+    Validates database connectivity and model availability.
+    """
+    db_ok = False
+    try:
+        db.execute(text("SELECT 1"))
+        db_ok = True
+    except Exception:
+        db_ok = False
+
+    is_prod = os.getenv("ENVIRONMENT", "").strip().lower() == "production"
+    model_ok, model_err = readiness_manager.is_ready()
+
+    if not db_ok or (is_prod and not model_ok):
+        return JSONResponse(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            content={
+                "status": "unhealthy",
+                "database_connected": db_ok,
+                "model_verified": model_ok,
+                "model_error": model_err if not model_ok else None,
+                "environment": os.getenv("ENVIRONMENT", "development"),
+            },
+        )
+
+    return {
+        "status": "ready",
+        "database_connected": True,
+        "model_verified": model_ok,
+        "environment": os.getenv("ENVIRONMENT", "development"),
+    }
 
 
 # =============================================================================

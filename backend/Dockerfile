@@ -12,9 +12,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install operating system dependencies required for OpenCV and PostgreSQL
+# Install operating system dependencies required for OpenCV, PostgreSQL, and gosu for privilege drop
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
+    gosu \
     libgl1 \
     libglib2.0-0 \
     libpq5 \
@@ -28,16 +29,18 @@ RUN pip install --no-cache-dir --upgrade pip && \
 # Copy backend application source code and models
 COPY . .
 
-# Create non-root system user and prepare upload directory
-RUN useradd -m -u 1001 dermai && \
-    mkdir -p /app/uploads && \
-    chown -R dermai:dermai /app
-
-USER dermai
+# Create non-root system user and prepare application directories with least-privilege permissions
+RUN groupadd -g 1001 dermai && \
+    useradd -m -u 1001 -g 1001 -s /bin/sh dermai && \
+    mkdir -p /app/uploads/cases /app/models && \
+    chown -R dermai:dermai /app && \
+    chmod 0750 /app/uploads /app/uploads/cases /app/models && \
+    chmod 0750 /app/entrypoint.sh /app/start.sh
 
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-    CMD curl -f http://localhost:8000/api/v1/health || exit 1
+    CMD curl -f http://localhost:8000/api/v1/health/ready || exit 1
 
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+ENTRYPOINT ["/app/entrypoint.sh"]
+CMD ["/app/start.sh"]

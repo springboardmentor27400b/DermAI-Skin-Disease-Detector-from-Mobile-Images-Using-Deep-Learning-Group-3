@@ -3,6 +3,7 @@ import json
 import math
 import os
 from typing import Any, Dict, List, Optional, Tuple, Union
+import threading
 
 import numpy as np
 import torch
@@ -609,35 +610,49 @@ def calculate_risk_stratification(
     }
 
 
-def load_model() -> Tuple[nn.Module, Dict[int, str]]:
-    """Load the saved DermAI classification model."""
+# Thread-safe singleton model cache to prevent duplicate PyTorch model instances in RAM
+_MODEL_LOCK = threading.Lock()
+_CACHED_MODEL: Optional[Tuple[nn.Module, Dict[int, str]]] = None
 
-    if not MODEL_PATH.is_file():
-        raise FileNotFoundError(f"Model not found: {MODEL_PATH}")
 
-    if not MAPPING_PATH.is_file():
-        raise FileNotFoundError(f"Class mapping not found: {MAPPING_PATH}")
+def load_model(reload: bool = False) -> Tuple[nn.Module, Dict[int, str]]:
+    """Load the saved DermAI classification model with thread-safe singleton caching."""
+    global _CACHED_MODEL
 
-    with open(MAPPING_PATH, "r", encoding="utf-8") as file:
-        class_to_idx = json.load(file)
+    if _CACHED_MODEL is not None and not reload:
+        return _CACHED_MODEL
 
-    idx_to_class = {
-        int(index): name for name, index in class_to_idx.items()
-    }
+    with _MODEL_LOCK:
+        if _CACHED_MODEL is not None and not reload:
+            return _CACHED_MODEL
 
-    model = models.resnet18(weights=None)
-    model.fc = nn.Linear(model.fc.in_features, len(class_to_idx))
+        if not MODEL_PATH.is_file():
+            raise FileNotFoundError(f"Model not found: {MODEL_PATH}")
 
-    state_dict = torch.load(
-        MODEL_PATH,
-        map_location=DEVICE,
-        weights_only=True
-    )
-    model.load_state_dict(state_dict)
-    model.to(DEVICE)
-    model.eval()
+        if not MAPPING_PATH.is_file():
+            raise FileNotFoundError(f"Class mapping not found: {MAPPING_PATH}")
 
-    return model, idx_to_class
+        with open(MAPPING_PATH, "r", encoding="utf-8") as file:
+            class_to_idx = json.load(file)
+
+        idx_to_class = {
+            int(index): name for name, index in class_to_idx.items()
+        }
+
+        model = models.resnet18(weights=None)
+        model.fc = nn.Linear(model.fc.in_features, len(class_to_idx))
+
+        state_dict = torch.load(
+            MODEL_PATH,
+            map_location=DEVICE,
+            weights_only=True
+        )
+        model.load_state_dict(state_dict)
+        model.to(DEVICE)
+        model.eval()
+
+        _CACHED_MODEL = (model, idx_to_class)
+        return _CACHED_MODEL
 
 
 def predict_image(
