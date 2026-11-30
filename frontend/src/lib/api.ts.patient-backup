@@ -1,0 +1,168 @@
+﻿// Client for the existing Python FastAPI backend.
+// Set VITE_API_BASE_URL (e.g. http://127.0.0.1:8001) to connect.
+export const API_BASE_URL = (import.meta.env["VITE_API_BASE_URL"] as string | undefined) ?? "";
+
+export const isBackendConfigured = () => API_BASE_URL.length > 0;
+
+const TOKEN_KEY = "dermai_token";
+const USER_KEY = "dermai_user";
+
+export type UserRole = "patient" | "clinician" | "researcher" | "ml_engineer" | "admin";
+
+export type User = { name: string; email: string; role: UserRole };
+
+export type AuthenticatedUser = User & { id: number };
+
+export type AdminUser = User & {
+  id: number;
+  is_active: boolean;
+};
+
+export type AdminOverview = {
+  total_users: number;
+  total_completed_analyses: number;
+  role_distribution: Partial<Record<UserRole, number>>;
+  services: {
+    backend: string;
+    database: string;
+    model: string;
+  };
+};
+
+export type AdminActivity = {
+  type: "admin_action" | "analysis_completed";
+  action?: string;
+  actor_user_id?: number | null;
+  target_user_id?: number | null;
+  old_value?: string;
+  new_value?: string;
+  created_at: string;
+};
+
+export type ClinicianOverview = {
+  total_patients: number;
+  total_analyses: number;
+  patients_with_analyses: number;
+};
+
+export type ClinicianPatient = {
+  id: number;
+  name: string;
+  email: string;
+  is_active: boolean;
+  total_analyses: number;
+  last_analysis: string | null;
+};
+
+export type ClinicianActivity = {
+  patient_id: number;
+  patient_name: string;
+  completed_at: string;
+};
+
+export type ClinicianPrediction = {
+  id: number;
+  patient_id: number;
+  patient_name: string;
+  patient_email: string;
+  filename: string;
+  prediction: string;
+  confidence: number;
+  created_at: string;
+};
+export const session = {
+  get token() {
+    return typeof window === "undefined" ? null : localStorage.getItem(TOKEN_KEY);
+  },
+  get user(): User | null {
+    if (typeof window === "undefined") return null;
+    const raw = localStorage.getItem(USER_KEY);
+    return raw ? (JSON.parse(raw) as User) : null;
+  },
+  save(token: string, user: User) {
+    localStorage.setItem(TOKEN_KEY, token);
+    localStorage.setItem(USER_KEY, JSON.stringify(user));
+  },
+  clear() {
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(USER_KEY);
+  },
+};
+
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  if (!isBackendConfigured()) {
+    throw new Error("Backend not connected yet. Set VITE_API_BASE_URL to your FastAPI server.");
+  }
+  const headers = new Headers(init.headers);
+  if (session.token) headers.set("Authorization", `Bearer ${session.token}`);
+  const res = await fetch(`${API_BASE_URL}${path}`, { ...init, headers });
+  if (!res.ok) {
+    let msg = `Request failed (${res.status})`;
+    try {
+      const body = await res.json();
+      if (body?.detail) msg = typeof body.detail === "string" ? body.detail : msg;
+    } catch {
+      // Non-JSON error responses retain the status-based message.
+    }
+    throw new Error(msg);
+  }
+  return res.json() as Promise<T>;
+}
+
+const json = (body: unknown, method = "POST"): RequestInit => ({
+  method,
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body),
+});
+
+// Adjust endpoint paths to match your FastAPI routes.
+export const api = {
+  me: () => request<AuthenticatedUser>("/auth/me"),
+  register: (data: { name: string; email: string; password: string }) =>
+    request<{ access_token: string; user: User }>("/auth/register", json(data)),
+  login: (data: { email: string; password: string }) =>
+    request<{ access_token: string; user: User }>("/auth/login", json(data)),
+  adminOverview: () => request<AdminOverview>("/admin/overview"),
+  clinicianOverview: () =>
+    request<ClinicianOverview>("/clinician/overview"),
+  clinicianPatients: () =>
+    request<{ patients: ClinicianPatient[]; total: number }>(
+      "/clinician/patients",
+    ),
+  clinicianActivity: () =>
+    request<{ events: ClinicianActivity[] }>("/clinician/activity"),
+  clinicianPredictions: () =>
+    request<{ predictions: ClinicianPrediction[] }>("/clinician/predictions"),
+  adminUsers: (params: {
+    search?: string;
+    role?: UserRole | "";
+    limit?: number;
+    offset?: number;
+  }) => {
+    const query = new URLSearchParams();
+    if (params.search) query.set("search", params.search);
+    if (params.role) query.set("role", params.role);
+    query.set("limit", String(params.limit ?? 25));
+    query.set("offset", String(params.offset ?? 0));
+    return request<{ users: AdminUser[]; total: number; limit: number; offset: number }>(
+      `/admin/users?${query.toString()}`,
+    );
+  },
+  adminActivity: () => request<{ events: AdminActivity[] }>("/admin/activity"),
+  adminUpdateRole: (userId: number, role: UserRole) =>
+    request<{ status: string; role?: UserRole }>(
+      `/admin/users/${userId}/role`,
+      json({ role }, "PATCH"),
+    ),
+  adminUpdateStatus: (userId: number, is_active: boolean) =>
+    request<{ status: string; is_active?: boolean }>(
+      `/admin/users/${userId}/status`,
+      json({ is_active }, "PATCH"),
+    ),
+  analyze: (file: File) => {
+    const fd = new FormData();
+    fd.append("file", file);
+    return request<Record<string, unknown>>("/analyze", { method: "POST", body: fd });
+  },
+};
+

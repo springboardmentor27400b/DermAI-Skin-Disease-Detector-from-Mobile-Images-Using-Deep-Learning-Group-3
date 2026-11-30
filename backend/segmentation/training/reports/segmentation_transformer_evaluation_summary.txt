@@ -1,0 +1,7 @@
+Segmentation Transformer Evaluation
+-----------------------------------
+Validation images: 100
+Mean Dice: 0.8058
+Mean IoU: 0.7155
+Threshold: 0.5
+Image size: 256

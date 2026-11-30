@@ -1,0 +1,595 @@
+﻿
+  main.py:487:class ClinicianRiskAssessmentCreateRequest(BaseModel):
+  main.py:488:    model_config = ConfigDict(extra="forbid")
+  main.py:489:
+> main.py:490:    risk_category: Literal[
+  main.py:491:        "low_risk",
+  main.py:492:        "moderate_risk",
+  main.py:493:        "high_risk",
+> main.py:494:        "requires_clinical_review",
+  main.py:495:    ]
+  main.py:496:
+  main.py:497:    reason: str = Field(min_length=1, max_length=5000)
+  main.py:498:
+  main.py:499:    @field_validator("reason")
+  main.py:1303:            stored_image_data = normalized_image.getvalue()
+  main.py:1304:
+  main.py:1305:        input_tensor = image_transform(image).unsqueeze(0).to(DEVICE)
+> main.py:1306:        image_quality_details = calculate_image_quality_metrics(image)
+  main.py:1307:
+  main.py:1308:    except HTTPException:
+  main.py:1309:        raise
+  main.py:1310:    except (
+  main.py:1311:        UnidentifiedImageError,
+  main.py:1360:        top_predictions = [
+  main.py:1361:            {
+  main.py:1362:                "class_name": class_names[int(index.item())],
+> main.py:1363:                "confidence": round(float(value.item()) * 100, 2),
+  main.py:1364:            }
+  main.py:1365:            for value, index in zip(top_values, top_indices)
+  main.py:1366:        ]
+  main.py:1367:
+  main.py:1368:        connection = get_db_connection()
+  main.py:1398:                    "validated_risk_labels_unavailable"
+  main.py:1399:                )
+  main.py:1400:
+> main.py:1401:                risk_category = "not_established"
+  main.py:1402:
+  main.py:1403:                lesion_characteristics = {
+  main.py:1404:                    "itch": itch,
+  main.py:1405:                    "grew": grew,
+  main.py:1406:                    "hurt": hurt,
+  main.py:1411:
+  main.py:1412:                assessment_details = {
+  main.py:1413:                    "assessment_version": "module8_initial",
+> main.py:1414:                    "risk_category": risk_category,
+  main.py:1415:                    "risk_assessment_status": "not_established",
+  main.py:1416:                    "factors": {
+  main.py:1417:                        "predicted_disease_category": {
+  main.py:1418:                            "status": "available",
+  main.py:1419:                            "value": predicted_class,
+  main.py:1420:                        },
+> main.py:1421:                        "model_confidence": {
+  main.py:1422:                            "status": "available",
+  main.py:1423:                            "value_percent": round(score * 100, 2),
+  main.py:1424:                            "interpretation": (
+> main.py:1425:                                "Model confidence is not clinical risk."
+  main.py:1426:                            ),
+  main.py:1427:                        },
+  main.py:1428:                        "lesion_characteristics": {
+> main.py:1429:                            "status": "self_reported",
+  main.py:1430:                            "values": lesion_characteristics,
+  main.py:1431:                        },
+  main.py:1432:                        "image_quality": {
+  main.py:1433:                            "status": (
+  main.py:1434:                                "metrics_calculated_thresholds_not_validated"
+  main.py:1435:                            ),
+> main.py:1436:                            "measurements": image_quality_details,
+  main.py:1437:                        },
+  main.py:1438:                        "historical_analysis": {
+  main.py:1439:                            "status": historical_analysis_status,
+  main.py:1440:                            "previous_case_count": previous_case_count,
+  main.py:1441:                            "same_lesion_confirmed": (
+  main.py:1450:                        },
+  main.py:1451:                    },
+  main.py:1452:                    "limitations": [
+> main.py:1453:                        "Model confidence does not establish disease severity.",
+> main.py:1454:                        "Lesion characteristics are self-reported.",
+  main.py:1455:                        "Image quality thresholds are not clinically validated.",
+  main.py:1456:                        "Previous cases do not confirm the same lesion.",
+  main.py:1457:                        "PAD-UFES-20 does not provide validated risk labels.",
+  main.py:1458:                        "Clinical risk classification requires a validated 
+protocol.",
+  main.py:1459:                    ],
+  main.py:1472:                cursor.execute(
+  main.py:1473:                    """
+  main.py:1474:                    INSERT INTO prediction_history
+> main.py:1475:                        (filename, prediction, confidence, user_id,
+  main.py:1476:                         analysis_event_id, image_data, image_media_type)
+  main.py:1477:                    VALUES (%s, %s, %s, %s, %s, %s, %s)
+  main.py:1478:                    RETURNING id;
+  main.py:1479:                    """,
+  main.py:1480:                    (
+  main.py:1496:                            analysis_event_id, capture_date, body_location,
+  main.py:1497:                            image_source, model_version, prediction_result,
+  main.py:1498:                            itch, grew, hurt, changed, bleed, elevation,
+> main.py:1499:                            image_quality_details,
+  main.py:1500:                            historical_analysis_status,
+  main.py:1501:                            dataset_evidence_status,
+> main.py:1502:                            risk_category,
+  main.py:1503:                            assessment_details
+  main.py:1504:                        )
+  main.py:1505:                    VALUES (
+  main.py:1506:                        %s, %s, %s, %s, %s, %s,
+  main.py:1507:                        %s, %s, %s, %s, %s, %s,
+  main.py:1522:                        changed,
+  main.py:1523:                        bleed,
+  main.py:1524:                        elevation,
+> main.py:1525:                        json.dumps(image_quality_details),
+  main.py:1526:                        historical_analysis_status,
+  main.py:1527:                        dataset_evidence_status,
+> main.py:1528:                        risk_category,
+  main.py:1529:                        json.dumps(assessment_details),
+  main.py:1530:                    ),
+  main.py:1531:                )
+  main.py:1532:                case_id = cursor.fetchone()[0]
+  main.py:1533:
+  main.py:1614:            "image_id": image_id,
+  main.py:1615:            "case_id": case_id,
+  main.py:1616:            "prediction": predicted_class,
+> main.py:1617:            "confidence": round(score * 100, 2),
+  main.py:1618:            "top_predictions": top_predictions,
+  main.py:1619:            "capture_date": capture_date.isoformat(),
+  main.py:1620:            "body_location": body_location,
+  main.py:1621:            "image_source": image_source,
+  main.py:1622:            "lesion_characteristics": {
+  main.py:1628:                "elevation": elevation,
+  main.py:1629:            },
+  main.py:1630:            "image_quality_status": "not_assessed",
+> main.py:1631:            "image_quality_details": image_quality_details,
+  main.py:1632:            "historical_analysis_status": historical_analysis_status,
+  main.py:1633:            "dataset_evidence_status": dataset_evidence_status,
+> main.py:1634:            "risk_category": risk_category,
+  main.py:1635:            "assessment_details": assessment_details,
+  main.py:1636:            "analysis_status": "completed",
+  main.py:1637:            "model_version": MODEL_VERSION,
+  main.py:1638:            "validation_message": relevance_result.get("message"),
+  main.py:1639:            "message": (
+  main.py:1700:                COUNT(DISTINCT c.case_id),
+  main.py:1701:                COUNT(DISTINCT c.case_id) FILTER (
+  main.py:1702:                    WHERE c.image_quality_status = 'review_required'
+> main.py:1703:                       OR c.risk_category = 'requires_clinical_review'
+  main.py:1704:                )
+  main.py:1705:            FROM case_information c
+  main.py:1706:            JOIN analysis_events a
+  main.py:1707:                ON c.analysis_event_id = a.id
+  main.py:1708:            JOIN users u
+  main.py:1725:        ]
+  main.py:1726:
+  main.py:1727:        cursor.execute("""
+> main.py:1728:            SELECT AVG(p.confidence)
+  main.py:1729:            FROM prediction_history p
+  main.py:1730:            JOIN users u ON p.user_id = u.id
+  main.py:1731:            WHERE u.role = 'patient';
+  main.py:1732:        """)
+> main.py:1733:        average_confidence = cursor.fetchone()[0]
+  main.py:1734:
+  main.py:1735:        cursor.close()
+  main.py:1736:
+  main.py:1737:        return {
+  main.py:1738:            "total_patients": total_patients,
+  main.py:1741:            "total_cases": case_counts[0] or 0,
+  main.py:1742:            "cases_requiring_review": case_counts[1] or 0,
+  main.py:1743:            "disease_distribution": disease_distribution,
+> main.py:1744:            "average_prediction_confidence": (
+> main.py:1745:                round(float(average_confidence), 2)
+> main.py:1746:                if average_confidence is not None else None
+  main.py:1747:            ),
+  main.py:1748:        }
+  main.py:1749:
+  main.py:1750:    finally:
+  main.py:1751:        connection.close()
+  main.py:1769:        / "evaluation"
+  main.py:1770:    )
+  main.py:1771:
+> main.py:1772:    reports = []
+  main.py:1773:
+  main.py:1774:    if evaluation_dir.exists():
+> main.py:1775:        report_files = sorted(
+  main.py:1776:            list(evaluation_dir.glob("*_validation_metrics.json"))
+  main.py:1777:            + list(evaluation_dir.glob("*_test_metrics.json"))
+  main.py:1778:        )
+  main.py:1779:
+> main.py:1780:        for report_file in report_files:
+  main.py:1781:            try:
+> main.py:1782:                with report_file.open("r", encoding="utf-8") as file:
+> main.py:1783:                    report = json.load(file)
+  main.py:1784:
+> main.py:1785:                overall = report.get("overall", {})
+  main.py:1786:
+> main.py:1787:                reports.append({
+> main.py:1788:                    "model_name": report.get("model_name", report_file.stem),
+> main.py:1789:                    "split": report.get("split"),
+> main.py:1790:                    "total_samples": report.get("total_samples"),
+  main.py:1791:                    "accuracy": overall.get("accuracy"),
+  main.py:1792:                    "balanced_accuracy": overall.get("balanced_accuracy"),
+  main.py:1793:                    "precision_macro": overall.get("precision_macro"),
+  main.py:1794:                    "recall_macro": overall.get("recall_macro"),
+  main.py:1795:                    "f1_macro": overall.get("f1_macro"),
+  main.py:1797:
+  main.py:1798:            except (OSError, json.JSONDecodeError) as exc:
+  main.py:1799:                logger.warning(
+> main.py:1800:                    "Unable to read evaluation report %s: %s",
+> main.py:1801:                    report_file.name,
+  main.py:1802:                    exc,
+  main.py:1803:                )
+  main.py:1804:
+> main.py:1805:    return {"reports": reports}
+  main.py:1806:# 15. Clinician dashboard - patient records
+  main.py:1807:# --------------------------------------------------
+  main.py:1808:@app.get("/clinician/patients")
+  main.py:1809:def clinician_patients(
+  main.py:1810:    clinician=Depends(get_current_user),
+  main.py:1956:                    u.email,
+  main.py:1957:                    p.filename,
+  main.py:1958:                    p.prediction,
+> main.py:1959:                    p.confidence,
+  main.py:1960:                    p.created_at,
+  main.py:1961:                    c.case_id,
+  main.py:1962:                    c.capture_date,
+  main.py:1963:                    c.analysis_status,
+  main.py:1964:                    c.model_version,
+  main.py:1984:                    "patient_email": row[3],
+  main.py:1985:                    "filename": row[4],
+  main.py:1986:                    "prediction": row[5],
+> main.py:1987:                    "confidence": row[6],
+  main.py:1988:                    "created_at": row[7].isoformat(),
+  main.py:1989:                    "case_id": row[8],
+  main.py:1990:                    "capture_date": row[9].isoformat() if row[9] else "",
+  main.py:1991:                    "analysis_status": row[10] or "pending",
+  main.py:1992:                    "model_version": row[11] or MODEL_VERSION,
+  main.py:2667:        cursor = connection.cursor()
+  main.py:2668:        cursor.execute(
+  main.py:2669:            """
+> main.py:2670:            SELECT p.id, p.filename, p.prediction, p.confidence, p.created_at,
+  main.py:2671:                   c.case_id, c.capture_date, c.analysis_status,
+  main.py:2672:                   c.model_version, c.image_source,
+  main.py:2673:                   (p.image_data IS NOT NULL AND p.image_media_type IS NOT NULL)
+  main.py:2674:            FROM prediction_history p
+  main.py:2675:            LEFT JOIN case_information c
+  main.py:2686:                "id": row[0],
+  main.py:2687:                "filename": row[1],
+  main.py:2688:                "prediction": row[2],
+> main.py:2689:                "confidence": row[3],
+  main.py:2690:                "created_at": row[4].isoformat(),
+  main.py:2691:                "case_id": row[5],
+  main.py:2692:                "capture_date": row[6].isoformat() if row[6] else "",
+  main.py:2693:                "analysis_status": row[7] or "pending",
+  main.py:2694:                "model_version": row[8] or MODEL_VERSION,
+  main.py:2841:
+  main.py:2842:        cursor.execute(
+  main.py:2843:            f"""
+> main.py:2844:            SELECT p.prediction, p.confidence, p.created_at,
+  main.py:2845:                   COALESCE(c.model_version, %s)
+  main.py:2846:            FROM prediction_history p
+  main.py:2847:            JOIN users u ON p.user_id = u.id
+  main.py:2848:            LEFT JOIN case_information c
+  main.py:2849:                ON c.analysis_event_id = p.analysis_event_id
+  main.py:2856:        history = [
+  main.py:2857:            {
+  main.py:2858:                "category": row[0],
+> main.py:2859:                "confidence": row[1],
+  main.py:2860:                "created_at": row[2].isoformat(),
+  main.py:2861:                "model_version": row[3],
+  main.py:2862:            }
+  main.py:2863:            for row in cursor.fetchall()
+  main.py:2864:        ]
+  main.py:2901:        cursor = connection.cursor()
+  main.py:2902:        cursor.execute(
+  main.py:2903:            f"""
+> main.py:2904:            SELECT p.prediction, p.confidence, p.created_at,
+  main.py:2905:                   COALESCE(c.model_version, %s)
+  main.py:2906:            FROM prediction_history p
+  main.py:2907:            JOIN users u ON p.user_id = u.id
+  main.py:2908:            LEFT JOIN case_information c
+  main.py:2909:                ON c.analysis_event_id = p.analysis_event_id
+  main.py:2919:
+  main.py:2920:    output = StringIO()
+  main.py:2921:    writer = csv.writer(output)
+> main.py:2922:    writer.writerow(("category", "confidence", "created_at", "model_version"))
+  main.py:2923:    for row in rows:
+  main.py:2924:        writer.writerow((row[0], row[1], row[2].isoformat(), row[3]))
+  main.py:2925:    return Response(
+  main.py:2926:        content=output.getvalue(),
+  main.py:2927:        media_type="text/csv",
+  main.py:2962:
+  main.py:2963:        cursor.execute(
+  main.py:2964:            """
+> main.py:2965:            SELECT p.prediction, p.confidence, p.created_at,
+  main.py:2966:                   COALESCE(c.model_version, %s)
+  main.py:2967:            FROM prediction_history p
+  main.py:2968:            JOIN users u ON p.user_id = u.id
+  main.py:2969:            LEFT JOIN case_information c
+  main.py:2970:                ON c.analysis_event_id = p.analysis_event_id
+  main.py:2977:        recent_predictions = [
+  main.py:2978:            {
+  main.py:2979:                "category": row[0],
+> main.py:2980:                "confidence": row[1],
+  main.py:2981:                "created_at": row[2].isoformat(),
+  main.py:2982:                "model_version": row[3],
+  main.py:2983:            }
+  main.py:2984:            for row in cursor.fetchall()
+  main.py:2985:        ]
+  main.py:3106:                c.analysis_status,
+  main.py:3107:                c.model_version,
+  main.py:3108:                c.prediction_result,
+> main.py:3109:                p.confidence,
+  main.py:3110:                a.completed_at,
+  main.py:3111:                c.body_location,
+  main.py:3112:                c.image_source,
+> main.py:3113:                latest_risk_assessment.risk_category,
+  main.py:3114:                latest_risk_assessment.reason,
+  main.py:3115:                latest_risk_assessment.clinician_name,
+  main.py:3116:                latest_risk_assessment.created_at
+  main.py:3117:            FROM case_information c
+  main.py:3118:            JOIN analysis_events a
+  main.py:3121:                ON p.analysis_event_id = a.id
+  main.py:3122:            LEFT JOIN LATERAL (
+  main.py:3123:                SELECT
+> main.py:3124:                    ra.risk_category,
+  main.py:3125:                    ra.reason,
+  main.py:3126:                    clinician.full_name AS clinician_name,
+  main.py:3127:                    ra.created_at
+> main.py:3128:                FROM case_risk_assessments ra
+  main.py:3129:                JOIN users clinician
+  main.py:3130:                    ON clinician.id = ra.clinician_id
+  main.py:3131:                WHERE ra.case_id = c.case_id
+  main.py:3132:                ORDER BY ra.created_at DESC, ra.assessment_id DESC
+  main.py:3133:                LIMIT 1
+  main.py:3211:                "analysis_status": row[3] or "pending",
+  main.py:3212:                "model_version": row[4] or MODEL_VERSION,
+  main.py:3213:                "prediction": row[5] or "Not provided",
+> main.py:3214:                "confidence": float(row[6]) if row[6] is not None else None,
+  main.py:3215:                "body_location": row[8] or "Not provided",
+  main.py:3216:                "image_source": row[9] or "Not provided",
+  main.py:3217:                "clinician_risk_assessment": {
+> main.py:3218:                    "risk_category": row[10],
+  main.py:3219:                    "reason": row[11] or "Not provided",
+  main.py:3220:                    "clinician_name": row[12] or "Not provided",
+  main.py:3221:                    "assessment_date": row[13].isoformat() if row[13] else None,
+  main.py:3222:                } if row[10] is not None else None,
+  main.py:3223:            }
+  main.py:3252:    }
+  main.py:3253:
+  main.py:3254:
+> main.py:3255:def patient_details_pdf(report: dict) -> bytes:
+  main.py:3256:    import textwrap
+  main.py:3257:
+  main.py:3258:    import matplotlib
+  main.py:3259:
+  main.py:3260:    matplotlib.use("Agg")
+  main.py:3265:    with PdfPages(
+  main.py:3266:        buffer,
+  main.py:3267:        metadata={
+> main.py:3268:            "Title": "DermAI Patient Report",
+  main.py:3269:            "Author": "DermAI",
+  main.py:3270:            "Subject": "Personal, analysis, and clinical patient information",
+  main.py:3271:        },
+  main.py:3272:    ) as pdf:
+> main.py:3273:        patient = report["patient"]
+  main.py:3274:        generated_at = datetime.now(timezone.utc).isoformat()
+  main.py:3275:
+  main.py:3276:        def render_page(lines: list[tuple[str, str, str]]) -> None:
+  main.py:3277:            figure = Figure(figsize=(8.27, 11.69), facecolor="white")
+  main.py:3278:            axes = figure.add_axes([0.08, 0.06, 0.84, 0.88])
+  main.py:3280:            axes.text(
+  main.py:3281:                0,
+  main.py:3282:                1,
+> main.py:3283:                "DermAI â€” Patient Details Report",
+  main.py:3284:                fontsize=18,
+  main.py:3285:                fontweight="bold",
+  main.py:3286:                color="#14344A",
+  main.py:3287:                transform=axes.transAxes,
+  main.py:3288:            )
+  main.py:3289:            axes.text(
+  main.py:3290:                0,
+  main.py:3291:                0.965,
+> main.py:3292:                f"Report generated: {generated_at}",
+  main.py:3293:                fontsize=8,
+  main.py:3294:                color="#666666",
+  main.py:3295:                transform=axes.transAxes,
+  main.py:3296:            )
+  main.py:3297:
+  main.py:3367:            ("heading", "Analysis History", ""),
+  main.py:3368:        ]
+  main.py:3369:
+> main.py:3370:        analyses = report["analysis_history"]
+  main.py:3371:        if not analyses:
+  main.py:3372:            lines.append(("bullet", "", "No analysis records available."))
+  main.py:3373:        else:
+  main.py:3374:            for index, analysis in enumerate(analyses, start=1):
+  main.py:3375:                lines.append(("heading", f"Analysis {index}", ""))
+  main.py:3376:                lines.append(("field", "Case ID", str(analysis["case_id"])))
+  main.py:3377:                lines.append(("field", "Analysis date", analysis["analysis_date"] or 
+"Not provided"))
+  main.py:3378:                lines.append(("field", "Prediction", str(analysis["prediction"])))
+> main.py:3379:                confidence = analysis["confidence"]
+  main.py:3380:                lines.append(
+  main.py:3381:                    (
+  main.py:3382:                        "field",
+> main.py:3383:                        "Confidence",
+> main.py:3384:                        f"{confidence:.2f}%" if confidence is not None else "Not 
+provided",
+  main.py:3385:                    )
+  main.py:3386:                )
+  main.py:3387:                lines.append(("field", "Status", str(analysis["analysis_status"])))
+  main.py:3388:                lines.append(("field", "Model version", 
+str(analysis["model_version"])))
+  main.py:3389:                lines.append(("field", "Body location", 
+str(analysis["body_location"])))
+  main.py:3391:
+  main.py:3392:                risk = analysis["clinician_risk_assessment"]
+  main.py:3393:                if risk:
+> main.py:3394:                    lines.append(("field", "Clinician risk", 
+str(risk["risk_category"])))
+  main.py:3395:                    lines.append(("field", "Risk reason", str(risk["reason"])))
+  main.py:3396:                    lines.append(("field", "Clinician", str(risk["clinician_name"])))
+  main.py:3397:                    lines.append(
+  main.py:3398:                        (
+  main.py:3399:                            "field",
+  main.py:3405:                    lines.append(("field", "Clinician risk assessment", "Not 
+provided"))
+  main.py:3406:
+  main.py:3407:        lines.append(("heading", "Clinical Information", ""))
+> main.py:3408:        notes = report["clinical_notes"]
+  main.py:3409:        if not notes:
+  main.py:3410:            lines.append(("bullet", "", "No clinical notes available."))
+  main.py:3411:        else:
+  main.py:3412:            for note in notes:
+  main.py:3413:                lines.append(("bullet", "", str(note["content"])))
+  main.py:3421:
+  main.py:3422:        # Prescription section in patient PDF
+  main.py:3423:        lines.append(("heading", "Prescriptions", ""))
+> main.py:3424:        prescriptions = report.get("prescriptions", [])
+  main.py:3425:
+  main.py:3426:        if not prescriptions:
+  main.py:3427:            lines.append(("bullet", "", "No prescriptions available."))
+  main.py:3428:        else:
+  main.py:3429:            for index, prescription in enumerate(prescriptions, start=1):
+  main.py:3510:    connection = get_db_connection()
+  main.py:3511:    cursor = None
+  main.py:3512:    try:
+> main.py:3513:        report = load_patient_details_payload(connection, current_user)
+  main.py:3514:        cursor = connection.cursor()
+  main.py:3515:        write_audit_event(
+  main.py:3516:            cursor,
+  main.py:3517:            current_user["id"],
+  main.py:3518:            "patient_details_viewed",
+  main.py:3520:            current_user["id"],
+  main.py:3521:        )
+  main.py:3522:        connection.commit()
+> main.py:3523:        return report
+  main.py:3524:    except HTTPException:
+  main.py:3525:        connection.rollback()
+  main.py:3526:        raise
+  main.py:3527:    except Exception as exc:
+  main.py:3528:        connection.rollback()
+  main.py:3542:    connection = get_db_connection()
+  main.py:3543:    cursor = None
+  main.py:3544:    try:
+> main.py:3545:        report = load_patient_details_payload(connection, current_user)
+> main.py:3546:        pdf_bytes = patient_details_pdf(report)
+  main.py:3547:        cursor = connection.cursor()
+  main.py:3548:        write_audit_event(
+  main.py:3549:            cursor,
+  main.py:3550:            current_user["id"],
+  main.py:3551:            "patient_details_pdf_downloaded",
+  main.py:3810:    try:
+  main.py:3811:        cursor.execute(
+  main.py:3812:            """
+> main.py:3813:            INSERT INTO case_risk_assessments (
+  main.py:3814:                case_id,
+  main.py:3815:                clinician_id,
+> main.py:3816:                risk_category,
+  main.py:3817:                reason
+  main.py:3818:            )
+  main.py:3819:            SELECT
+  main.py:3820:                c.case_id,
+  main.py:3821:                %s,
+  main.py:3832:                assessment_id,
+  main.py:3833:                case_id,
+  main.py:3834:                clinician_id,
+> main.py:3835:                risk_category,
+  main.py:3836:                reason,
+  main.py:3837:                created_at;
+  main.py:3838:            """,
+  main.py:3839:            (
+  main.py:3840:                current_user["id"],
+> main.py:3841:                data.risk_category,
+  main.py:3842:                data.reason,
+  main.py:3843:                case_id,
+  main.py:3844:            ),
+  main.py:3845:        )
+  main.py:3846:
+  main.py:3861:            case_id,
+  main.py:3862:            {
+  main.py:3863:                "assessment_id": row[0],
+> main.py:3864:                "risk_category": row[3],
+  main.py:3865:            },
+  main.py:3866:        )
+  main.py:3867:
+  main.py:3868:        connection.commit()
+  main.py:3869:
+  main.py:3871:            "assessment_id": row[0],
+  main.py:3872:            "case_id": row[1],
+  main.py:3873:            "clinician_id": row[2],
+> main.py:3874:            "risk_category": row[3],
+  main.py:3875:            "reason": row[4],
+  main.py:3876:            "created_at": row[5].isoformat() if row[5] else None,
+  main.py:3877:        }
+  main.py:3878:
+  main.py:3879:    except HTTPException:
+  main.py:3942:                    c.image_quality_status,
+  main.py:3943:                    c.historical_analysis_status,
+  main.py:3944:                    c.dataset_evidence_status,
+> main.py:3945:                    c.risk_category,
+> main.py:3946:                    c.image_quality_details,
+  main.py:3947:                    c.assessment_details,
+  main.py:3948:                    latest_risk_assessment.assessment_id,
+> main.py:3949:                    latest_risk_assessment.risk_category,
+  main.py:3950:                    latest_risk_assessment.reason,
+  main.py:3951:                    latest_risk_assessment.clinician_id,
+  main.py:3952:                    latest_risk_assessment.clinician_name,
+  main.py:3953:                    latest_risk_assessment.created_at
+  main.py:3954:                FROM case_information c
+  main.py:3961:                LEFT JOIN LATERAL (
+  main.py:3962:                    SELECT
+  main.py:3963:                        ra.assessment_id,
+> main.py:3964:                        ra.risk_category,
+  main.py:3965:                        ra.reason,
+  main.py:3966:                        ra.clinician_id,
+  main.py:3967:                        clinician.full_name AS clinician_name,
+  main.py:3968:                        ra.created_at
+> main.py:3969:                    FROM case_risk_assessments ra
+  main.py:3970:                    JOIN users clinician
+  main.py:3971:                        ON clinician.id = ra.clinician_id
+  main.py:3972:                    WHERE ra.case_id = c.case_id
+  main.py:3973:                    ORDER BY ra.created_at DESC, ra.assessment_id DESC
+  main.py:3974:                    LIMIT 1
+  main.py:4010:                    "image_quality_status": row[20] or "not_assessed",
+  main.py:4011:                    "historical_analysis_status": row[21] or "not_assessed",
+  main.py:4012:                    "dataset_evidence_status": row[22] or "not_assessed",
+> main.py:4013:                    "risk_category": row[23] or "not_established",
+> main.py:4014:                    "image_quality_details": row[24] or {},
+  main.py:4015:                    "assessment_details": row[25] or {},
+  main.py:4016:                    "clinician_risk_assessment": {
+  main.py:4017:                        "assessment_id": row[26],
+> main.py:4018:                        "risk_category": row[27],
+  main.py:4019:                        "reason": row[28],
+  main.py:4020:                        "clinician_id": row[29],
+  main.py:4021:                        "clinician_name": row[30],
+  main.py:4022:                        "created_at": row[31].isoformat() if row[31] else None,
+  main.py:4023:                    } if row[26] is not None else None,
+  main.py:4441:                    c.image_quality_status,
+  main.py:4442:                    c.historical_analysis_status,
+  main.py:4443:                    c.dataset_evidence_status,
+> main.py:4444:                    c.risk_category,
+> main.py:4445:                    c.image_quality_details,
+  main.py:4446:                    c.assessment_details,
+  main.py:4447:                    latest_risk_assessment.assessment_id,
+> main.py:4448:                    latest_risk_assessment.risk_category,
+  main.py:4449:                    latest_risk_assessment.reason,
+  main.py:4450:                    latest_risk_assessment.clinician_id,
+  main.py:4451:                    latest_risk_assessment.clinician_name,
+  main.py:4452:                    latest_risk_assessment.created_at
+  main.py:4453:                FROM case_information c
+  main.py:4460:                LEFT JOIN LATERAL (
+  main.py:4461:                    SELECT
+  main.py:4462:                        ra.assessment_id,
+> main.py:4463:                        ra.risk_category,
+  main.py:4464:                        ra.reason,
+  main.py:4465:                        ra.clinician_id,
+  main.py:4466:                        clinician.full_name AS clinician_name,
+  main.py:4467:                        ra.created_at
+> main.py:4468:                    FROM case_risk_assessments ra
+  main.py:4469:                    JOIN users clinician
+  main.py:4470:                        ON clinician.id = ra.clinician_id
+  main.py:4471:                    WHERE ra.case_id = c.case_id
+  main.py:4472:                    ORDER BY ra.created_at DESC, ra.assessment_id DESC
+  main.py:4473:                    LIMIT 1
+  main.py:4509:                    "image_quality_status": row[20] or "not_assessed",
+  main.py:4510:                    "historical_analysis_status": row[21] or "not_assessed",
+  main.py:4511:                    "dataset_evidence_status": row[22] or "not_assessed",
+> main.py:4512:                    "risk_category": row[23] or "not_established",
+> main.py:4513:                    "image_quality_details": row[24] or {},
+  main.py:4514:                    "assessment_details": row[25] or {},
+  main.py:4515:                    "clinician_risk_assessment": {
+  main.py:4516:                        "assessment_id": row[26],
+> main.py:4517:                        "risk_category": row[27],
+  main.py:4518:                        "reason": row[28],
+  main.py:4519:                        "clinician_id": row[29],
+  main.py:4520:                        "clinician_name": row[30],
+  main.py:4521:                        "created_at": row[31].isoformat() if row[31] else None,
+  main.py:4522:                    } if row[26] is not None else None,
+
+

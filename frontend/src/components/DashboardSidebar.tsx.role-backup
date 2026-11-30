@@ -1,0 +1,95 @@
+﻿import { Link, useNavigate } from "@tanstack/react-router";
+import { Activity, LayoutDashboard, LogOut, Shield, UserRound, Users } from "lucide-react";
+import type { ReactNode } from "react";
+import { session, type UserRole } from "@/lib/api";
+
+const dashboards = [
+  { label: "Patient", to: "/dashboard", role: "patient" },
+  { label: "Clinician", to: "/clinician/dashboard", role: "clinician" },
+  { label: "Researcher", to: "/researcher/dashboard", role: "researcher" },
+  { label: "ML Engineer", to: "/ml-engineer/dashboard", role: "ml_engineer" },
+  { label: "Admin", to: "/admin/dashboard", role: "admin" },
+] as const;
+
+export function DashboardSidebar({
+  active,
+  role,
+  children,
+}: {
+  active: string;
+  role: UserRole;
+  children: ReactNode;
+}) {
+  const navigate = useNavigate();
+  const visibleDashboards =
+    role === "admin"
+      ? dashboards
+      : dashboards.filter((dashboard) => dashboard.role === role || dashboard.role === "patient");
+
+  return (
+    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col md:flex-row">
+      <aside className="w-full shrink-0 border-b border-border bg-card p-4 md:w-64 md:border-b-0 md:border-r md:p-6">
+        <Link to="/" className="flex items-center gap-2 font-display text-lg font-bold text-navy">
+          <Activity className="h-5 w-5 text-primary" />
+          DermAI
+        </Link>
+        <p className="mb-3 mt-8 px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+          Dashboards
+        </p>
+        <nav aria-label="Dashboard navigation" className="space-y-1">
+          {visibleDashboards.map((dashboard) => {
+            const selected = active === dashboard.role;
+            const Icon =
+              dashboard.role === "admin"
+                ? Shield
+                : dashboard.role === "patient"
+                  ? UserRound
+                  : Users;
+
+            return (
+              <Link
+                key={dashboard.role}
+                to={dashboard.to}
+                className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium ${
+                  selected
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+                {dashboard.label} Dashboard
+              </Link>
+            );
+          })}
+          {role === "admin" && (
+            <Link
+              to="/admin/dashboard"
+              hash="activity"
+              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium ${
+                active === "activity"
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+              }`}
+            >
+              <LayoutDashboard className="h-4 w-4" />
+              Activity & systems
+            </Link>
+          )}
+        </nav>
+        <button
+          type="button"
+          className="mt-6 flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
+          onClick={() => {
+            session.clear();
+            void navigate({ to: "/login" });
+          }}
+        >
+          <LogOut className="h-4 w-4" />
+          Sign out
+        </button>
+      </aside>
+      <main className="min-w-0 flex-1 p-4 md:p-8">{children}</main>
+    </div>
+  );
+}
+

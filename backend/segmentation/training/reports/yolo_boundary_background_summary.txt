@@ -1,0 +1,14 @@
+YOLO11n-Seg Boundary and Background Evaluation
+Images evaluated: 100
+Evaluation size: 256x256
+Boundary tolerance: 2 pixels
+
+Mean boundary_precision: 0.3736 (37.36%)
+Mean boundary_recall: 0.3343 (33.43%)
+Mean boundary_f1: 0.3325 (33.25%)
+Mean foreground_dice: 0.8545 (85.45%)
+Mean foreground_iou: 0.7819 (78.19%)
+Mean background_dice: 0.9222 (92.22%)
+Mean background_iou: 0.8776 (87.76%)
+
+Checkpoint: C:\DERMAI\PAD-UFES-20\backend\segmentation\training\runs\yolo_extended_5epochs\weights\best.pt

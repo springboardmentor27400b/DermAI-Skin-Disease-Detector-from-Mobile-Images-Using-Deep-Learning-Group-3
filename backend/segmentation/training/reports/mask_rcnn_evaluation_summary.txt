@@ -1,0 +1,7 @@
+Mask R-CNN Validation Evaluation
+Images evaluated: 100
+Mean Dice: 0.5276 (52.76%)
+Mean IoU: 0.3853 (38.53%)
+Score threshold: 0.1
+Mask threshold: 0.7
+Checkpoint: C:\DERMAI\PAD-UFES-20\backend\segmentation\training\checkpoints\mask_rcnn_speed_test.pth

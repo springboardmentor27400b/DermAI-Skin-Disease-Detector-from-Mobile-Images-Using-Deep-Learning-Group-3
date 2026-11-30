@@ -1,0 +1,90 @@
+﻿import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { User as UserIcon, Upload, Clock } from "lucide-react";
+import { SiteLayout, DemoBadge } from "@/components/SiteLayout";
+import { session, type User } from "@/lib/api";
+import { DashboardSidebar } from "@/components/DashboardSidebar";
+
+export const Route = createFileRoute("/dashboard")({
+  head: () => ({
+    meta: [
+      { title: "Dashboard â€” DermAI" },
+      { name: "description", content: "Your DermAI dashboard: profile and recent activity." },
+      { property: "og:title", content: "Dashboard â€” DermAI" },
+      { property: "og:description", content: "Your DermAI profile and recent activity." },
+    ],
+  }),
+  component: Dashboard,
+});
+
+const demoActivity = [
+  { label: "Account created", when: "Sample entry" },
+  { label: "Image uploaded for analysis", when: "Sample entry" },
+  { label: "Profile viewed", when: "Sample entry" },
+];
+
+function Dashboard() {
+  const navigate = useNavigate();
+  const [user, setUser] = useState<User | null>(null);
+  useEffect(() => setUser(session.user), []);
+  const isDemo = !user;
+  const shown = user ?? { name: "Demo User", email: "demo@example.com" };
+
+  return (
+    <SiteLayout>
+      <DashboardSidebar active="patient" role={user?.role ?? "patient"}>
+      <div className="mx-auto max-w-6xl px-4 py-12">
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="font-display text-3xl font-bold text-navy">Welcome, {shown.name.split(" ")[0]}</h1>
+          {isDemo && <DemoBadge>Demo â€” not logged in</DemoBadge>}
+        </div>
+        <p className="mt-1 text-muted-foreground">Hereâ€™s an overview of your DermAI account.</p>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <section className="card-surface p-6">
+            <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-navy"><UserIcon className="h-5 w-5 text-primary" />Profile</h2>
+            <div className="mt-4 flex items-center gap-3">
+              <span className="grid h-12 w-12 place-items-center rounded-full bg-primary text-lg font-bold text-primary-foreground">{shown.name[0]}</span>
+              <div>
+                <p className="font-semibold">{shown.name}</p>
+                <p className="text-sm text-muted-foreground">{shown.email}</p>
+              </div>
+            </div>
+            {user ? (
+              <button className="btn-outline mt-6 w-full" onClick={() => { session.clear(); navigate({ to: "/login" }); }}>Log out</button>
+            ) : (
+              <Link to="/login" className="btn-outline mt-6 w-full">Log in</Link>
+            )}
+          </section>
+
+          <section className="card-surface p-6 md:col-span-2">
+            <div className="flex items-center justify-between">
+              <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-navy"><Clock className="h-5 w-5 text-primary" />Recent activity</h2>
+              <DemoBadge />
+            </div>
+            <ul className="mt-4 divide-y divide-border">
+              {demoActivity.map((a) => (
+                <li key={a.label} className="flex justify-between py-3 text-sm">
+                  <span>{a.label}</span><span className="text-muted-foreground">{a.when}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs text-muted-foreground">Real activity will appear here once connected to the backend.</p>
+          </section>
+        </div>
+
+        <div className="card-surface mt-6 flex flex-col items-start justify-between gap-4 p-6 md:flex-row md:items-center">
+          <div>
+            <h2 className="font-display text-lg font-semibold text-navy">Analyze a new image</h2>
+            <p className="text-sm text-muted-foreground">Upload a skin lesion photo to send to the analysis service.</p>
+          </div>
+          <Link to="/upload" className="btn-primary"><Upload className="h-4 w-4" />Upload image</Link>
+        </div>
+      </div>
+      </DashboardSidebar>
+    </SiteLayout>
+  );
+}
+
+
+

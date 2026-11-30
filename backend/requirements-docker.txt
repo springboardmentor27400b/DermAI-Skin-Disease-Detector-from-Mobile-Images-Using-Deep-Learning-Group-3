@@ -1,0 +1,16 @@
+﻿fastapi==0.151.0
+uvicorn[standard]==0.54.0
+numpy==2.2.6
+opencv-python-headless==5.1.0.95
+Pillow==12.3.0
+psycopg[binary]==3.3.6
+PyJWT==2.15.1
+pydantic==2.14.1
+email-validator==2.3.0
+pwdlib==0.3.1
+argon2-cffi==25.1.0
+python-dotenv==1.2.4
+python-multipart==0.0.32
+pandas==2.3.3
+scikit-learn==1.7.2
+ultralytics==8.4.215

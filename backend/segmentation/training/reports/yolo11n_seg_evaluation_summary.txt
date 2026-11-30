@@ -1,0 +1,9 @@
+YOLO11n-Seg Validation Evaluation Report
+Model: YOLO11n-Seg
+Evaluated images: 100
+Average Dice: 0.8549 (85.49%)
+Average IoU: 0.7827 (78.27%)
+Median Dice: 0.9191
+Median IoU: 0.8503
+Dice standard deviation: 0.2023
+IoU standard deviation: 0.2075
