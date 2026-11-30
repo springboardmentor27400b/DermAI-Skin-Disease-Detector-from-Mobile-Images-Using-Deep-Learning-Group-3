@@ -1,7 +1,12 @@
 {
-  "workbench.editorAssociations": {
-    "*.db": "sqlite-viewer.view",
-    "*.sqlite": "sqlite-viewer.view",
-    "*.sqlite3": "sqlite-viewer.view"
-  }
+  "liveServer.settings.ignoreFiles": [
+    ".vscode/**",
+    "**/*.scss",
+    "**/*.sass",
+    "**/*.ts",
+    "node_modules/**",
+    "venv/**",
+    ".venv/**",
+    "dermai/backend/**"
+  ]
 }
