@@ -1,35 +1,60 @@
 import json
+import ipaddress
+import re
 import secrets
+import threading
 import urllib.parse
 import urllib.request
 
 import jwt
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import AliasChoices, BaseModel, EmailStr, Field
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from ..config import settings
 from ..db import get_db
 from ..deps import current_user
-from ..models import User
+from ..models import ROLES, User
 from ..security import hash_pw, make_purpose_token, make_token, read_token, verify_pw
 from ..services import mailer
 from ..services.audit import audit
 
 router = APIRouter(prefix="/auth", tags=["auth"])
-SELF_ROLES = ("patient", "clinician", "researcher")  # ml_engineer and admin are assigned by an admin
+bootstrap_lock = threading.Lock()
+
+
+def make_username(db, source):
+    """Choose an available username based on an email or other account label."""
+    base = re.sub(r"[^a-z0-9._-]", "", str(source).split("@", 1)[0].lower())[:32]
+    if len(base) < 3:
+        base = (base + "user")[:32]
+    candidate, suffix = base, 1
+    while db.query(User.id).filter(func.lower(User.username) == candidate).first():
+        tail = str(suffix)
+        candidate = f"{base[:32 - len(tail)]}{tail}"
+        suffix += 1
+    return candidate
 
 
 class Register(BaseModel):
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
+    username: str | None = Field(default=None, min_length=3, max_length=32, pattern=r"^[a-zA-Z0-9._-]+$")
     name: str = Field(default="", max_length=120)
     role: str = "patient"
 
 
-class Login(BaseModel):
+class BootstrapAdmin(BaseModel):
     email: EmailStr
+    password: str = Field(min_length=12, max_length=128)
+    name: str = Field(default="Administrator", max_length=120)
+    username: str | None = Field(default=None, min_length=3, max_length=32, pattern=r"^[a-zA-Z0-9._-]+$")
+
+
+class Login(BaseModel):
+    email: EmailStr = Field(validation_alias=AliasChoices("email", "identifier"))
     password: str
 
 
@@ -57,27 +82,73 @@ def tok(u):
 
 
 def out(u):
-    return {"id": u.id, "email": u.email, "name": u.name, "role": u.role}
+    return {"id": u.id, "email": u.email, "username": u.username, "name": u.name, "role": u.role,
+            "requested_role": u.requested_role}
+
+
+def bootstrap_available(db):
+    return not db.query(User).filter_by(role="admin", active=True).first()
+
+
+@router.get("/bootstrap/status")
+def bootstrap_status(db: Session = Depends(get_db)):
+    """Report whether first-admin setup is still available."""
+    return {"available": bool(bootstrap_available(db))}
+
+
+@router.post("/bootstrap", status_code=201)
+def bootstrap_admin(b: BootstrapAdmin, request: Request, db: Session = Depends(get_db)):
+    """Create the first admin from the local machine once, then permanently close setup."""
+    host = request.client.host if request.client else ""
+    try:
+        local_request = ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        local_request = False
+    if not local_request:
+        raise HTTPException(403, "Initial administrator setup is available only from this machine")
+    with bootstrap_lock:
+        if not bootstrap_available(db):
+            raise HTTPException(409, "An administrator account already exists")
+        email = b.email.lower()
+        if db.query(User).filter_by(email=email).first():
+            raise HTTPException(409, "That email is already registered; choose a different email")
+        username = b.username.strip().lower() if b.username else make_username(db, email)
+        if db.query(User.id).filter(func.lower(User.username) == username).first():
+            raise HTTPException(409, "That username is already taken; choose another username")
+        user = User(email=email, username=username, name=b.name, role="admin", hashed_password=hash_pw(b.password))
+        db.add(user)
+        db.flush()
+        audit(db, user.id, "admin_bootstrap", "first administrator created from local setup")
+        db.commit()
+        return {"token": tok(user), "user": out(user)}
 
 
 @router.post("/register")
 def register(b: Register, db: Session = Depends(get_db)):
-    if b.role not in SELF_ROLES:
-        raise HTTPException(400, f"Role must be one of {SELF_ROLES}")
+    if b.role not in ROLES:
+        raise HTTPException(400, f"Role must be one of {ROLES}")
     email = b.email.lower()
     if db.query(User).filter_by(email=email).first():
         raise HTTPException(409, "An account with this email already exists")
-    u = User(email=email, name=b.name, role=b.role, hashed_password=hash_pw(b.password))
+    username = b.username.strip().lower() if b.username else make_username(db, email)
+    if db.query(User.id).filter(func.lower(User.username) == username).first():
+        raise HTTPException(409, "That username is already taken; choose another username")
+    # Public sign-up can request a role, but privileges remain patient-level
+    # until an administrator explicitly approves the request.
+    u = User(email=email, username=username, name=b.name, role="patient",
+             requested_role=b.role if b.role != "patient" else None,
+             hashed_password=hash_pw(b.password))
     db.add(u); db.flush()
-    audit(db, u.id, "register", b.role); db.commit()
+    audit(db, u.id, "register", f"requested_role={u.requested_role or 'patient'}"); db.commit()
     return {"token": tok(u), "user": out(u)}
 
 
 @router.post("/login")
 def login(b: Login, db: Session = Depends(get_db)):
-    u = db.query(User).filter_by(email=b.email.lower()).first()
+    email = str(b.email).strip().lower()
+    u = db.query(User).filter_by(email=email).first()
     if not u or not u.active or not verify_pw(b.password, u.hashed_password):
-        audit(db, u.id if u else None, "login_failed", b.email.lower()); db.commit()
+        audit(db, u.id if u else None, "login_failed", email); db.commit()
         raise HTTPException(401, "Incorrect email or password")
     audit(db, u.id, "login"); db.commit()
     return {"token": tok(u), "user": out(u)}
@@ -93,9 +164,7 @@ def update_me(b: Profile, u: User = Depends(current_user), db: Session = Depends
     if b.name is not None:
         u.name = b.name
     if b.role and b.role != u.role:
-        if u.role not in SELF_ROLES or b.role not in SELF_ROLES:
-            raise HTTPException(403, "This role change needs an administrator")
-        u.role = b.role
+        raise HTTPException(403, "Role changes require an administrator")
     audit(db, u.id, "profile_update"); db.commit()
     return {"token": tok(u), "user": out(u)}
 
@@ -189,7 +258,8 @@ def google_callback(code: str, state: str, db: Session = Depends(get_db)):
     email = info["email"].lower()
     u = db.query(User).filter_by(email=email).first()
     if not u:
-        u = User(email=email, name=info.get("name", ""), role="patient", hashed_password=hash_pw(secrets.token_urlsafe(32)))
+        u = User(email=email, username=make_username(db, email), name=info.get("name", ""), role="patient",
+                 hashed_password=hash_pw(secrets.token_urlsafe(32)))
         db.add(u); db.flush()
     if not u.active:
         raise HTTPException(403, "Account disabled")

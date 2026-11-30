@@ -1,0 +1,30 @@
+{
+  "dataset": "PAD-UFES-20",
+  "classes": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SCC",
+    "SEK"
+  ],
+  "split_rows": {
+    "train": 1378,
+    "validation": 460,
+    "test": 460
+  },
+  "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+  "split_sha256": "027c651342d401f08caea4856f93edabcd8d7e1d9460493014fcc4228005ba04",
+  "models": [
+    {
+      "model": "resnet50_multiscale_fusion",
+      "best_epoch": 4,
+      "validation_macro_f1": 0.6050416593790907,
+      "test_accuracy": 0.7043478260869566,
+      "test_balanced_accuracy": 0.5456570011053854,
+      "test_macro_f1": 0.5501610689886124,
+      "test_mel_support": 10.0,
+      "checkpoint": "C:\\Users\\laxmi\\OneDrive\\Music\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\dermai\\dermai-project\\dermai\\backend\\models\\resnet50_multiscale_fusion.pt"
+    }
+  ]
+}

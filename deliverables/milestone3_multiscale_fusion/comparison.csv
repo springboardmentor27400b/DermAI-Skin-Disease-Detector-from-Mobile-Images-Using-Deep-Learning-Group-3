@@ -1,0 +1,2 @@
+model,best_epoch,validation_macro_f1,test_accuracy,test_balanced_accuracy,test_macro_f1,test_mel_support,checkpoint
+resnet50_multiscale_fusion,4,0.6050416593790907,0.7043478260869566,0.5456570011053854,0.5501610689886124,10.0,C:\Users\laxmi\OneDrive\Music\ドキュメント\Desktop\dermai\dermai-project\dermai\backend\models\resnet50_multiscale_fusion.pt

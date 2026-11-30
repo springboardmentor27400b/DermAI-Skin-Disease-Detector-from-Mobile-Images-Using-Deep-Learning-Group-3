@@ -1,10 +1,29 @@
 __pycache__/
 *.pyc
 .venv/
+.ml-venv/
+.pip-cache/
 .env
+.env.*
+!.env.example
 data/
 backend/data/
 models/*.pt
 backend/models/*.pt
 *.db
 .pytest_cache/
+frontend/react/node_modules/
+frontend/react/node_modules.partial-recovery/
+frontend/react/dist/
+frontend/mobile/node_modules/
+frontend/mobile/dist/
+
+# Large generated training checkpoints
+deliverables/**/*.pt
+deliverables/**/*.pth
+
+# Local build and test artifacts
+.codex-build/
+.chart-data-*/
+frontend/react/.vite-run-cache/
+backend/tests/.data/

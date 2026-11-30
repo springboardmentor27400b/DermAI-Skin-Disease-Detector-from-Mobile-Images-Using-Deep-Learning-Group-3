@@ -1,82 +1,82 @@
-# DermAI: skin-lesion screening from smartphone images
+# DermAI
 
-Screening and clinical decision-support tool. **Not a medical diagnostic system.** Built on the
-[PAD-UFES-20](https://data.mendeley.com/datasets/zr7vgbcyr2/1) smartphone dataset (6 classes: ACK, BCC, MEL, NEV, SCC, SEK).
+DermAI is a skin-lesion image upload and review application. It is not a medical diagnostic system.
 
-## What is in the box
-| Area | Where | Status |
-|---|---|---|
-| Auth: register, login, JWT with sliding refresh, server-side logout (token revocation), password change, forgot/reset password (single-use email link), 5 roles, RBAC, audit log (incl. failed logins) | `backend/app/routers/auth.py`, `deps.py` | Done and tested |
-| Google sign-in (OAuth2 authorization-code flow) | `routers/auth.py` | Written, **not tested against Google** (needs your client ID/secret); Apple sign-in not implemented |
-| Cases (age, gender, history, allergies, notes, body location), create-case form, follow-up scans on an existing case, image ID, capture date, analysis status (processing/completed/failed) | `routers/cases.py`, `routers/analysis.py`, `frontend/` | Done and tested (API + real-browser test) |
-| Image capture and upload: camera/gallery, preview, **crop and rotate editor**, EXIF orientation fix, format/size/resolution validation, **pre-upload quality check with user confirmation**, blur/exposure/contrast/lesion-visible/framing/lesion-cut-off checks | `services/quality.py`, `frontend/` | Done and tested; thresholds need calibration on your data |
-| Lesion region (classical baseline), ROI crop, colour normalisation, resize | `services/segment.py`, `preprocess.py` | Baseline; no masks in this dataset, so no U-Net |
-| Classification: ResNet50, DenseNet121, EfficientNet-B0, MobileNetV3, ConvNeXt-T, ViT-B/16, Swin-T | `app/ml/archs.py`, `ml/train.py` | **Written, not run** (needs torch + dataset) |
-| Class imbalance: weighted CE, focal loss, oversampling; patient-level split; temperature-scaled confidence | `ml/train.py`, `ml/dataset.py` | Split and metrics tested on synthetic data |
-| Metrics: acc, balanced acc, macro F1, sensitivity, specificity, AUC-OvR, MCC, per-class TP/TN/FP/FN, confusion matrix | `ml/evaluate.py` | Tested on synthetic data |
-| Model comparison + registry, deploy and rollback | `ml/compare.py`, `routers/registry.py` | Done and tested |
-| Explainability: Grad-CAM (CNNs), saliency (transformers), lesion overlay | `services/explain.py` | Placeholder map until real weights are loaded |
-| Reports: PDF, JSON, CSV with disclaimer | `services/report.py` | Done and tested |
-| Dashboards: user, clinician, admin/ML/researcher; notifications | `routers/dashboard.py`, `frontend/` | Done and tested |
-| Docker, Compose (Postgres), CI | `backend/Dockerfile`, `docker-compose.yml`, `.github/` | Written, not run here |
+The web application includes role-based accounts, patient and clinician dashboards, case history, mobile browser camera/gallery upload, image quality review, model explanations, PDF/CSV/JSON reports, notifications, user-scheduled reminders, and an admin/ML-engineer model registry. See [`deliverables/MODULE_CHECKLIST.md`](deliverables/MODULE_CHECKLIST.md) for the complete 19-module status and the external evidence still needed.
 
-Until a checkpoint exists in `models/`, the API runs a **simulated model** (clearly flagged in the UI, reports and `/api/health`).
+## Project layout
 
-## Tests
-```bash
-cd backend && python -m pytest -q            # API tests
-pip install playwright && playwright install chromium
-BASE=http://localhost:8000 python tests/e2e_browser.py   # drives the real UI (server must be running)
+- `frontend/` contains the React web client, native mobile client, legacy web client, and uploader.
+- `backend/` contains the FastAPI application, API tests, deployable checkpoints, and database configuration.
+- `backend/database/` is the local SQLite location. Docker Compose uses PostgreSQL instead.
+- `ml/training/` contains classifier and segmentation training entry points; shared ML code and evaluation tools live in `ml/`.
+- `ml/dashboard/` contains the research and training dashboard. ML tests live in `ml/tests/` and API tests in `backend/tests/`.
+- `data/` is for local datasets, `deliverables/` for generated reports and experiment outputs, and `infra/` for deployment templates.
+
+## Dataset
+
+The project uses **PAD-UFES-20 only**. Keep the extracted dataset at `data/PAD-UFES-20/` with its `metadata.csv` and `images/` directory. The dataset has six labels: ACK, BCC, MEL, NEV, SCC, and SEK. No other lesion dataset is included.
+
+The PAD-UFES-20 source record is [Mendeley Data](https://data.mendeley.com/datasets/zr7vgbcyr2/1). The source images are not redistributed by this project.
+
+## Run the backend
+
+From the parent project folder, start the API on Windows with:
+
+```powershell
+.\start_backend.bat
 ```
 
-## Run it locally (no GPU, simulated model)
-```bash
-cd backend && pip install -r requirements-dev.txt
-ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='choose-a-strong-one' uvicorn app.main:app --reload
-# UI: http://localhost:8000   API docs: http://localhost:8000/docs
-python -m pytest -q          # tests
+Or from `dermai/backend`, install the backend dependencies and run Uvicorn:
+
+```powershell
+..\.ml-venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+..\.ml-venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
 ```
 
-## Configuration (environment variables)
-| Variable | Purpose |
-|---|---|
-| `SECRET_KEY` | JWT signing key (required in production) |
-| `DATABASE_URL` | e.g. `postgresql://user:pass@host/db` (default: local SQLite) |
-| `BASE_URL` | Public URL, used in reset-password emails and Google redirects |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Reset-password email. If `SMTP_HOST` is unset, the email is **printed to the server log** (development) |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Enables "Continue with Google". Add `$BASE_URL/api/auth/google/callback` as an authorised redirect URI |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Creates the first administrator |
+Open `http://localhost:8000` for the app and `http://localhost:8000/docs` for the API. Set `SECRET_KEY` and the optional administrator credentials through environment variables for local or deployed use.
 
-Schema changes in this version (`users.token_version`, `analyses.image_id`, `analyses.captured`): delete the dev SQLite file, or `ALTER TABLE` on an existing database.
+The local SQLite database is created at `backend/database/dermai.db` regardless of the launch directory. Test databases are stored under `backend/tests/.data/`; both locations are ignored by Git.
 
-## Train real models
-```bash
-pip install -r ml/requirements.txt
-# 1. download PAD-UFES-20 from the Mendeley link and unzip: folder with metadata.csv + imgs_part_1..3
-for a in resnet50 efficientnet_b0 mobilenet_v3_large densenet121 convnext_tiny vit_b_16; do
-  python ml/train.py --data /path/to/pad-ufes-20 --arch $a --epochs 25 --loss focal --sampler --out backend/models
-done
-python ml/compare.py --models backend/models        # table + comparison.csv, best by macro-F1
-cd backend && MODEL_DIR=./models uvicorn app.main:app   # best macro-F1 checkpoint is auto-activated
-```
-Then restart the API (or use the Platform page to deploy/rollback). Check **melanoma sensitivity** before choosing a model:
-MEL has only ~52 images, so accuracy and even macro-F1 can hide poor melanoma recall.
+## Run the container stack
 
-## Deploy
-```bash
-export SECRET_KEY=$(openssl rand -hex 32) ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='...' WITH_TORCH=1
+The Docker Compose stack builds the React app and FastAPI service, runs PostgreSQL, persists uploads/database data, and checks database connectivity through `/api/health`.
+
+```powershell
+Copy-Item .env.example .env
+# Replace every example secret in .env before starting.
 docker compose up --build
 ```
-For AWS/Azure: push the image to ECR/ACR, run on ECS/App Service or Kubernetes, use managed Postgres, put images on S3/Blob
-(swap the file writes in `routers/analysis.py`), and terminate TLS at the load balancer.
 
-## Known gaps (be upfront about these in your report)
-- **No trained model was produced here.** I could not download the dataset or install torch in my sandbox. Expect to tune and
-  validate; do not quote accuracy numbers until you have your own test-split results.
-- **PAD-UFES-20 is small (2,298 images) and from one Brazilian centre.** Expect weak generalisation to other populations,
-  phones and skin tones; report per-class metrics and Fitzpatrick-stratified results.
-- Not implemented: Apple sign-in, rate limiting / account lockout, live in-app camera stream (the phone camera opens through the browser), S3 storage, Redis cache,
-  Kubernetes manifests, Prometheus/Grafana, metadata-fusion model (age/location as extra input), a trained lesion segmenter,
-  and a React Native app (the web UI is responsive and uses the phone camera via `capture`).
-- Quality thresholds in `services/quality.py` are starting values.
-- Use de-identified or consented images only. Review data-protection rules (e.g. GDPR/HIPAA/India DPDP) before real patient use.
+Open `http://localhost:8000`. The default image omits PyTorch inference; set `WITH_TORCH=1` and place a compatible checkpoint in `backend/models/` when building for model-backed predictions. Cloud infrastructure is not provisioned by this repository; see the module checklist for that boundary.
+
+## Native mobile app
+
+The Expo Android/iOS client lives in [`frontend/mobile`](frontend/mobile/README.md). It includes patient and clinician sign-in, photo capture/gallery selection, image quality confirmation, analysis results with explainability maps, history, case browsing, and the text-only assistant. Set `EXPO_PUBLIC_API_URL` in `frontend/mobile/.env` to the backend's HTTPS `/api` origin before launching it with Expo. Android and iOS JavaScript bundle exports are documented there; store signing and submission are separate steps.
+
+## AWS deployment template
+
+`infra/aws/` contains Terraform for an HTTPS Application Load Balancer, ECR, ECS Fargate, PostgreSQL RDS, encrypted EFS uploads, Secrets Manager credentials, CloudWatch logs/alarms, and CPU autoscaling. It is a deployment template, not an already provisioned service. Review the plan and estimated AWS charges in your account before applying it. Follow [`infra/aws/README.md`](infra/aws/README.md); the first Terraform apply creates the empty registry and infrastructure with zero tasks, then you build and push the model-enabled image and apply again with a task count above zero.
+
+## Model status
+
+Four ImageNet-initialized CNN architectures have been fine-tuned on PAD-UFES-20: ResNet50, DenseNet121, EfficientNet-B0, and MobileNetV3-Large. The training comparison also includes Swin-T by default and supports optional ConvNeXt-Tiny, ResNet50 multi-scale feature fusion, and ViT-B/16, plus focal loss and tunable learning rates, weight decay, and label smoothing. Extended ResNet50 and EfficientNet-B0 candidates are also saved as `backend/models/resnet50_extended.pt` and `backend/models/efficientnet_b0_extended.pt`; the backend discovers compatible checkpoints at startup. The baseline comparison is in [`deliverables/pad_ufes20_training/REPORT.md`](deliverables/pad_ufes20_training/REPORT.md), with extended-run reports for [ResNet50](deliverables/pad_ufes20_training_extended/REPORT.md) and [EfficientNet-B0](deliverables/pad_ufes20_training_efficientnet_extended/REPORT.md). The deployable soft-voting ensemble uses validation-selected compatible checkpoints. Swin-T enters that ensemble after a checkpoint is trained and the evaluator is run; see [`ml/SWIN_ENSEMBLE.md`](ml/SWIN_ENSEMBLE.md). These small, imbalanced PAD-UFES-20 results are research metrics, not diagnostic performance. The classifiers have no normal-skin class.
+
+To reproduce training from the `dermai` project directory, install `ml/requirements.txt` into a Python 3.12 environment, then run:
+
+```powershell
+.\.ml-venv\Scripts\python.exe -m pip install -r ml\requirements.txt
+.\.ml-venv\Scripts\python.exe ml\training\train_pad_ufes20.py --epochs 4 --patience 2 --batch-size 16
+```
+
+Launch the optional research dashboard with `.\.ml-venv\Scripts\python.exe -m streamlit run ml/dashboard/app.py`.
+
+Run backend API tests from `backend/` with `..\.ml-venv\Scripts\python.exe -m pytest tests`, or ML tests from the project directory with `.\.ml-venv\Scripts\python.exe -m pytest ml\tests`.
+
+To tune one architecture, pass `--tune --models efficientnet_b0`. The sweep uses validation macro-F1 to select among a small set of learning-rate, loss, and label-smoothing settings, then retrains the selected configuration before evaluating the held-out test split. Tuning writes a trial summary under `deliverables/pad_ufes20_training/` and can take several training runs.
+
+Each PAD-UFES-20 run also writes validation and held-out test metrics to JSON, per-class precision, sensitivity/recall, specificity, F1, one-vs-rest ROC-AUC and support to `test_classification_report.csv`, test probabilities to `test_predictions.csv`, and numeric/image confusion matrices. `test_class_confusion_matrices.csv` and the Streamlit dashboard expose one-vs-rest TP/TN/FP/FN matrices for each class. The cross-model comparison CSV and report include macro precision, sensitivity/recall, specificity, F1, ROC-AUC, accuracy, balanced accuracy, and Matthews correlation coefficient. These reports use the held-out test split only for final reporting; model and tuning selection use validation macro-F1.
+
+Image quality is assessed by the backend before a photo is saved; poor-quality or visibly obscured images are sent back for recapture. Quality review and storage do not require a classifier checkpoint. `POST /api/analysis` returns HTTP 503 if no compatible checkpoint can be loaded.
+
+For upload routes and response details, see [`backend/API.md`](backend/API.md). Dataset limitations and provenance are in [`deliverables/dataset_sources.md`](deliverables/dataset_sources.md).

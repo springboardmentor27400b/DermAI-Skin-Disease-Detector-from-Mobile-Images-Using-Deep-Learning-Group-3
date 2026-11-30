@@ -1,0 +1,2 @@
+model,best_epoch,validation_macro_f1,test_accuracy,test_balanced_accuracy,test_macro_f1,test_mel_support,checkpoint
+vit_tiny,12,0.29855055747490017,0.4782608695652174,0.30263648894890877,0.30070272213240024,10.0,C:\Users\laxmi\OneDrive\Music\ドキュメント\Desktop\dermai\dermai-project\dermai\deliverables\milestone3_vit_tiny_lr\checkpoints\vit_tiny.pt

@@ -1,20 +1,27 @@
-# docker compose up --build        then open http://localhost:8000   (API docs at /docs)
+# Copy .env.example to .env, set fresh secrets, then run `docker compose up --build`.
 services:
   db:
     image: postgres:16
-    environment: {POSTGRES_USER: dermai, POSTGRES_PASSWORD: "${DB_PASSWORD:-dermai}", POSTGRES_DB: dermai}
+    environment:
+      POSTGRES_USER: dermai
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in the ignored .env file}"
+      POSTGRES_DB: dermai
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck: {test: ["CMD-SHELL", "pg_isready -U dermai"], interval: 5s, retries: 10}
   api:
     build: {context: ., dockerfile: backend/Dockerfile, args: {WITH_TORCH: "${WITH_TORCH:-0}"}}
     depends_on: {db: {condition: service_healthy}}
     environment:
-      DATABASE_URL: postgresql://dermai:${DB_PASSWORD:-dermai}@db:5432/dermai
+      DATABASE_URL: postgresql://dermai:${DB_PASSWORD:?set DB_PASSWORD in the ignored .env file}@db:5432/dermai
       SECRET_KEY: "${SECRET_KEY:?set SECRET_KEY to a long random string}"
       ADMIN_EMAIL: "${ADMIN_EMAIL:-}"
       ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
       UPLOAD_DIR: /app/data/uploads
       MODEL_DIR: /app/models
-    volumes: [uploads:/app/data, ./models:/app/models]
+      CHAT_API_BASE_URL: "${CHAT_API_BASE_URL:-}"
+      CHAT_API_KEY: "${CHAT_API_KEY:-}"
+      CHAT_MODEL: "${CHAT_MODEL:-}"
+      CHAT_TIMEOUT_SECONDS: "${CHAT_TIMEOUT_SECONDS:-20}"
+    volumes: [uploads:/app/data, ./backend/models:/app/models]
     ports: ["8000:8000"]
 volumes: {pgdata: {}, uploads: {}}

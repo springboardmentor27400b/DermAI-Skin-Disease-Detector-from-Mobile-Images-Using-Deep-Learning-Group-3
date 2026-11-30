@@ -1,0 +1,13 @@
+aws_region               = "ap-south-1"
+app_name                 = "dermai"
+base_url                 = "https://dermai.example.com"
+certificate_arn          = "arn:aws:acm:ap-south-1:123456789012:certificate/replace-me"
+initial_admin_email      = "admin@example.com"
+image_tag                = "latest"
+desired_count            = 0
+database_deletion_protection = true
+
+# Optional OpenAI-compatible text assistant. Leave empty for guided answers.
+chat_api_base_url        = ""
+chat_model               = ""
+chat_api_key_secret_arn  = ""

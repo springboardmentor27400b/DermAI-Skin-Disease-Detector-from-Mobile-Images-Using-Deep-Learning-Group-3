@@ -1,0 +1,78 @@
+{
+  "dataset_root": "data\\combined_datasets",
+  "metadata": [
+    {
+      "file": "data\\combined_datasets\\ISIC\\metadata.csv",
+      "columns": [
+        "isic_id",
+        "attribution",
+        "copyright_license",
+        "anatom_site_general",
+        "anatom_site_special",
+        "diagnosis_1",
+        "diagnosis_2",
+        "diagnosis_3",
+        "diagnosis_4",
+        "diagnosis_5",
+        "diagnosis_confirm_type",
+        "image_type",
+        "melanocytic",
+        "patient_id"
+      ],
+      "localization_annotation_columns": []
+    },
+    {
+      "file": "data\\combined_datasets\\ISIC\\supplements\\derm12345_supplemental.csv",
+      "columns": [
+        "isic_id",
+        "study_image_id",
+        "study_patient_id",
+        "split",
+        "label",
+        "super_class",
+        "malignancy",
+        "main_class_1",
+        "main_class_2",
+        "sub_class"
+      ],
+      "localization_annotation_columns": []
+    },
+    {
+      "file": "data\\combined_datasets\\PAD-UFES-20\\metadata.csv",
+      "columns": [
+        "patient_id",
+        "lesion_id",
+        "smoke",
+        "drink",
+        "background_father",
+        "background_mother",
+        "age",
+        "pesticide",
+        "gender",
+        "skin_cancer_history",
+        "cancer_history",
+        "has_piped_water",
+        "has_sewage_system",
+        "fitspatrick",
+        "region",
+        "diameter_1",
+        "diameter_2",
+        "diagnostic",
+        "itch",
+        "grew",
+        "hurt",
+        "changed",
+        "bleed",
+        "elevation",
+        "img_id",
+        "biopsed"
+      ],
+      "localization_annotation_columns": []
+    }
+  ],
+  "localization_annotation_files": [],
+  "decision": "blocked_by_missing_localization_annotations",
+  "reason": "Metadata contains image-level diagnoses/clinical fields but no bounding boxes, polygons, masks, or lesion-region sidecars were found.",
+  "recommended_path": "Use the current data for image-level classification only. For lesion detection/segmentation, obtain an approved annotated dataset or collect expert masks/boxes with consent and document the protocol before training.",
+  "mentor_approval_required_for_alternative_dataset": true
+}

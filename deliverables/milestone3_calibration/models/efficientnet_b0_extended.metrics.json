@@ -1,0 +1,157 @@
+{
+  "arch": "efficientnet_b0",
+  "version": "pad-ufes20-efficientnet-b0-extended-8epoch",
+  "classes": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SCC",
+    "SEK"
+  ],
+  "best_validation": {
+    "macro_f1": 0.5523590986477327,
+    "epoch": 8
+  },
+  "test": {
+    "accuracy": 0.6130434782608696,
+    "balanced_accuracy": 0.4348369174915115,
+    "macro_f1": 0.45153408705473136,
+    "classification_report": {
+      "ACK": {
+        "precision": 0.6217948717948718,
+        "recall": 0.6643835616438356,
+        "f1-score": 0.6423841059602649,
+        "support": 146.0
+      },
+      "BCC": {
+        "precision": 0.6232558139534884,
+        "recall": 0.7928994082840237,
+        "f1-score": 0.6979166666666666,
+        "support": 169.0
+      },
+      "MEL": {
+        "precision": 0.2,
+        "recall": 0.1,
+        "f1-score": 0.13333333333333333,
+        "support": 10.0
+      },
+      "NEV": {
+        "precision": 0.7631578947368421,
+        "recall": 0.5918367346938775,
+        "f1-score": 0.6666666666666666,
+        "support": 49.0
+      },
+      "SCC": {
+        "precision": 0.21428571428571427,
+        "recall": 0.07692307692307693,
+        "f1-score": 0.11320754716981132,
+        "support": 39.0
+      },
+      "SEK": {
+        "precision": 0.5625,
+        "recall": 0.3829787234042553,
+        "f1-score": 0.45569620253164556,
+        "support": 47.0
+      },
+      "accuracy": 0.6130434782608696,
+      "macro avg": {
+        "precision": 0.49749904912848614,
+        "recall": 0.4348369174915115,
+        "f1-score": 0.45153408705473136,
+        "support": 460.0
+      },
+      "weighted avg": {
+        "precision": 0.5876123120422586,
+        "recall": 0.6130434782608696,
+        "f1-score": 0.5903669825988593,
+        "support": 460.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        97,
+        43,
+        0,
+        0,
+        3,
+        3
+      ],
+      [
+        24,
+        134,
+        0,
+        1,
+        8,
+        2
+      ],
+      [
+        3,
+        0,
+        1,
+        4,
+        0,
+        2
+      ],
+      [
+        7,
+        5,
+        3,
+        29,
+        0,
+        5
+      ],
+      [
+        11,
+        23,
+        0,
+        0,
+        3,
+        2
+      ],
+      [
+        14,
+        10,
+        1,
+        4,
+        0,
+        18
+      ]
+    ]
+  },
+  "config": {
+    "seed": 42,
+    "dataset": "PAD-UFES-20",
+    "dataset_metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+    "split_sha256": "027c651342d401f08caea4856f93edabcd8d7e1d9460493014fcc4228005ba04",
+    "split_rows": {
+      "train": 1378,
+      "validation": 460,
+      "test": 460
+    },
+    "classes": [
+      "ACK",
+      "BCC",
+      "MEL",
+      "NEV",
+      "SCC",
+      "SEK"
+    ],
+    "image_size": 224,
+    "batch_size": 16,
+    "epochs_max": 8,
+    "best_epoch": 8,
+    "optimizer": "AdamW",
+    "weighted_sampling": "inverse square-root class frequency",
+    "pretrained": true,
+    "split_method": "nested StratifiedGroupKFold on patient_id; 60/20/20 images (this run: 1378/460/460)"
+  },
+  "training": {
+    "epochs_completed": 8,
+    "best_epoch": 8,
+    "elapsed_seconds": 1372.9,
+    "device": "cpu",
+    "run_tag": "extended-8epoch-candidate",
+    "promoted_checkpoint": "efficientnet_b0_extended.pt"
+  }
+}

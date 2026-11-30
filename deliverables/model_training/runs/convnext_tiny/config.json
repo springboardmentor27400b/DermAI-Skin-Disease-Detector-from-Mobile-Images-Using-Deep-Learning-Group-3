@@ -1,0 +1,85 @@
+{
+  "run_name": "convnext_tiny",
+  "settings": {
+    "config": null,
+    "data": "data/combined_datasets",
+    "arch": "convnext_tiny",
+    "epochs": 3,
+    "bs": 32,
+    "lr": 0.001,
+    "finetune_lr": 0.0001,
+    "freeze_epochs": 2,
+    "min_lr": 1e-06,
+    "size": 224,
+    "samples_per_epoch": 3000,
+    "skip_image_validation": true,
+    "loss": "focal",
+    "sampler": false,
+    "patience": 6,
+    "seed": 42,
+    "out": "deliverables/model_training/runs/convnext_tiny",
+    "run_name": null,
+    "mlflow": false
+  },
+  "optimizer": "AdamW",
+  "optimizer_weight_decay": 0.01,
+  "loss": "focal",
+  "hierarchy_loss": "(leaf + main-class + superclass loss) / 3",
+  "training_stages": {
+    "head_only_epochs": 2,
+    "fine_tune_epochs": 1,
+    "initial_head_lr": 0.001,
+    "initial_backbone_lr": 0.0001
+  },
+  "scheduler": {
+    "name": "CosineAnnealingLR",
+    "T_max": 3,
+    "eta_min": 1e-06
+  },
+  "early_stopping": {
+    "criterion": "val_macro_f1",
+    "patience": 6
+  },
+  "checkpoint_selection": "highest validation macro-F1; test split is not used for selection",
+  "seed": 42,
+  "device": "cpu",
+  "python": "3.12.14",
+  "software": {
+    "torch": "2.14.1",
+    "torchvision": "0.29.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1"
+  },
+  "code_sha256": {
+    "train.py": "d27d23300f41b43f3c5fbeb352385ec6e3441e08419a87190c22d537888de0f7",
+    "dataset.py": "c46929c5b531dfe348c4852c1e47ebaf62fb9d287ee80f74234e9bd5e4b7da5e",
+    "archs.py": "625e4be704f53e4f58bd4cc83b2db5f0e2f51d2a5dabbd947700e6476f3dff87"
+  },
+  "dataset_metadata_sha256": "a0e077a726a4d15d76caade6356db6316ea711265500cb90747167c5b6974b74",
+  "split_sha256": {
+    "train": "c4e9289632a017db28781db2a448bf9b87dc6c0cda9fe3cc2392a2a028a7bcfb",
+    "validation": "b46a593f095ff77e5b3ab42bf34873dcc9b5fbcc6a57f29cf64d6908176956b7",
+    "test": "9f5c5e98c0b236ac799712fde8fdab4a0c7757411aa0f47e52c5819ab354cf0f"
+  },
+  "split_rows": {
+    "train": 10039,
+    "validation": 1769,
+    "test": 2814
+  },
+  "split_audit": {
+    "DERM12345": {
+      "official_test_rows": 2485,
+      "overlapping_patient_groups_removed_from_train_pool": [
+        "DERM12345:PID_491274",
+        "DERM12345:PID_910308",
+        "DERM12345:PID_970532"
+      ],
+      "overlapping_rows_removed_from_train_pool": 21
+    },
+    "PAD-UFES-20": {
+      "split_method": "StratifiedGroupKFold",
+      "patient_group": "dataset-scoped patient_group"
+    }
+  }
+}

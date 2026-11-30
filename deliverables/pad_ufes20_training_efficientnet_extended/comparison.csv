@@ -1,0 +1,2 @@
+model,best_epoch,validation_macro_f1,test_accuracy,test_balanced_accuracy,test_macro_f1,test_mel_support,checkpoint
+efficientnet_b0,8,0.5523590986477327,0.6130434782608696,0.4348369174915115,0.45153408705473136,10.0,C:\Users\laxmi\OneDrive\Music\ドキュメント\Desktop\dermai\dermai-project\dermai\deliverables\pad_ufes20_training_efficientnet_extended\checkpoints\efficientnet_b0.pt

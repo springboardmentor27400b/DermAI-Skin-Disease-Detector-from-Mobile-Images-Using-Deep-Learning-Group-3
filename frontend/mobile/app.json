@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "DermAI",
+    "slug": "dermai-skin-health",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "dermai",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.dermai.skinhealth"
+    },
+    "android": {
+      "package": "com.dermai.skinhealth",
+      "permissions": ["CAMERA"]
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a skin image to review in DermAI.",
+          "cameraPermission": "Take a skin image for analysis in DermAI.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-secure-store"
+    ]
+  }
+}

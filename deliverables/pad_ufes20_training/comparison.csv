@@ -1,0 +1,5 @@
+model,best_epoch,validation_macro_f1,test_accuracy,test_balanced_accuracy,test_macro_f1,test_mel_support,checkpoint
+mobilenet_v3_large,4,0.5672625948537204,0.6369565217391304,0.48679905883953656,0.5003491842660978,10.0,C:\Users\laxmi\OneDrive\Music\ドキュメント\Desktop\dermai\dermai-project\dermai\backend\models\mobilenet_v3_large.pt
+resnet50,4,0.5632088116284694,0.6304347826086957,0.5017696135128978,0.49967271735976987,10.0,C:\Users\laxmi\OneDrive\Music\ドキュメント\Desktop\dermai\dermai-project\dermai\backend\models\resnet50.pt
+efficientnet_b0,4,0.4168315163874737,0.6065217391304348,0.3987552721990828,0.3999303485698796,10.0,C:\Users\laxmi\OneDrive\Music\ドキュメント\Desktop\dermai\dermai-project\dermai\backend\models\efficientnet_b0.pt
+densenet121,4,0.4106664639678233,0.5760869565217391,0.38091613564996196,0.37351474688299935,10.0,C:\Users\laxmi\OneDrive\Music\ドキュメント\Desktop\dermai\dermai-project\dermai\backend\models\densenet121.pt

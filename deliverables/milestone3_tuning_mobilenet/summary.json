@@ -1,0 +1,30 @@
+{
+  "dataset": "PAD-UFES-20",
+  "classes": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SCC",
+    "SEK"
+  ],
+  "split_rows": {
+    "train": 1378,
+    "validation": 460,
+    "test": 460
+  },
+  "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+  "split_sha256": "027c651342d401f08caea4856f93edabcd8d7e1d9460493014fcc4228005ba04",
+  "models": [
+    {
+      "model": "mobilenet_v3_large",
+      "best_epoch": 4,
+      "validation_macro_f1": 0.5728023169295259,
+      "test_accuracy": 0.6347826086956522,
+      "test_balanced_accuracy": 0.48596822476318086,
+      "test_macro_f1": 0.4995879554487208,
+      "test_mel_support": 10.0,
+      "checkpoint": "C:\\Users\\laxmi\\OneDrive\\Music\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\dermai\\dermai-project\\dermai\\deliverables\\milestone3_tuning_mobilenet\\checkpoints\\mobilenet_v3_large.pt"
+    }
+  ]
+}

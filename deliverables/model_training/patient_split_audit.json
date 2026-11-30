@@ -1,0 +1,183 @@
+{
+  "seed": 42,
+  "metadata_sha256": "a0e077a726a4d15d76caade6356db6316ea711265500cb90747167c5b6974b74",
+  "split_method": {
+    "DERM12345": "official patient split; overlapping train rows excluded from train/validation",
+    "PAD-UFES-20": "StratifiedGroupKFold by patient_group"
+  },
+  "split_audit": {
+    "DERM12345": {
+      "official_test_rows": 2485,
+      "overlapping_patient_groups_removed_from_train_pool": [
+        "DERM12345:PID_491274",
+        "DERM12345:PID_910308",
+        "DERM12345:PID_970532"
+      ],
+      "overlapping_rows_removed_from_train_pool": 21
+    },
+    "PAD-UFES-20": {
+      "split_method": "StratifiedGroupKFold",
+      "patient_group": "dataset-scoped patient_group"
+    }
+  },
+  "rows_by_split_and_source": {
+    "train": {
+      "DERM12345": 8399,
+      "PAD-UFES-20": 1640
+    },
+    "validation": {
+      "DERM12345": 1440,
+      "PAD-UFES-20": 329
+    },
+    "test": {
+      "DERM12345": 2485,
+      "PAD-UFES-20": 329
+    }
+  },
+  "class_rows_by_split_and_source": {
+    "train": {
+      "DERM12345/acb": 24,
+      "DERM12345/acd": 7,
+      "DERM12345/ajb": 297,
+      "DERM12345/ajd": 192,
+      "DERM12345/ak": 34,
+      "DERM12345/alm": 37,
+      "DERM12345/angk": 31,
+      "DERM12345/anm": 36,
+      "DERM12345/bcc": 286,
+      "DERM12345/bd": 29,
+      "DERM12345/bdb": 113,
+      "DERM12345/cb": 488,
+      "DERM12345/ccb": 298,
+      "DERM12345/ccd": 23,
+      "DERM12345/cd": 332,
+      "DERM12345/ch": 7,
+      "DERM12345/cjb": 111,
+      "DERM12345/db": 372,
+      "DERM12345/df": 122,
+      "DERM12345/ha": 119,
+      "DERM12345/jb": 834,
+      "DERM12345/jd": 3608,
+      "DERM12345/ks": 12,
+      "DERM12345/la": 35,
+      "DERM12345/lk": 6,
+      "DERM12345/lm": 62,
+      "DERM12345/lmm": 10,
+      "DERM12345/ls": 17,
+      "DERM12345/mcb": 82,
+      "DERM12345/mel": 99,
+      "DERM12345/pg": 5,
+      "DERM12345/rd": 12,
+      "DERM12345/scc": 182,
+      "DERM12345/sk": 414,
+      "DERM12345/sl": 48,
+      "DERM12345/srjd": 15,
+      "PAD-UFES-20/ak": 522,
+      "PAD-UFES-20/bcc": 603,
+      "PAD-UFES-20/mel": 37,
+      "PAD-UFES-20/nev_unspecified": 174,
+      "PAD-UFES-20/scc": 136,
+      "PAD-UFES-20/sk": 168
+    },
+    "validation": {
+      "DERM12345/acb": 6,
+      "DERM12345/ajb": 43,
+      "DERM12345/ajd": 38,
+      "DERM12345/ak": 13,
+      "DERM12345/alm": 11,
+      "DERM12345/anm": 24,
+      "DERM12345/bcc": 52,
+      "DERM12345/bdb": 18,
+      "DERM12345/cb": 89,
+      "DERM12345/ccb": 38,
+      "DERM12345/ccd": 2,
+      "DERM12345/cd": 64,
+      "DERM12345/ch": 2,
+      "DERM12345/cjb": 3,
+      "DERM12345/db": 74,
+      "DERM12345/df": 22,
+      "DERM12345/ha": 14,
+      "DERM12345/isl": 4,
+      "DERM12345/jb": 147,
+      "DERM12345/jd": 605,
+      "DERM12345/la": 10,
+      "DERM12345/lm": 6,
+      "DERM12345/lmm": 10,
+      "DERM12345/ls": 3,
+      "DERM12345/mcb": 17,
+      "DERM12345/mel": 23,
+      "DERM12345/scc": 30,
+      "DERM12345/sk": 72,
+      "PAD-UFES-20/ak": 104,
+      "PAD-UFES-20/bcc": 121,
+      "PAD-UFES-20/mel": 8,
+      "PAD-UFES-20/nev_unspecified": 35,
+      "PAD-UFES-20/scc": 28,
+      "PAD-UFES-20/sk": 33
+    },
+    "test": {
+      "DERM12345/acb": 7,
+      "DERM12345/acd": 2,
+      "DERM12345/ajb": 86,
+      "DERM12345/ajd": 58,
+      "DERM12345/ak": 11,
+      "DERM12345/alm": 12,
+      "DERM12345/angk": 8,
+      "DERM12345/anm": 16,
+      "DERM12345/bcc": 85,
+      "DERM12345/bd": 8,
+      "DERM12345/bdb": 32,
+      "DERM12345/cb": 145,
+      "DERM12345/ccb": 82,
+      "DERM12345/ccd": 7,
+      "DERM12345/cd": 102,
+      "DERM12345/ch": 3,
+      "DERM12345/cjb": 29,
+      "DERM12345/db": 114,
+      "DERM12345/df": 36,
+      "DERM12345/dfsp": 1,
+      "DERM12345/ha": 33,
+      "DERM12345/isl": 2,
+      "DERM12345/jb": 242,
+      "DERM12345/jd": 1062,
+      "DERM12345/ks": 4,
+      "DERM12345/la": 11,
+      "DERM12345/lk": 2,
+      "DERM12345/lm": 18,
+      "DERM12345/lmm": 5,
+      "DERM12345/ls": 5,
+      "DERM12345/mcb": 24,
+      "DERM12345/mel": 31,
+      "DERM12345/mpd": 2,
+      "DERM12345/pg": 2,
+      "DERM12345/rd": 4,
+      "DERM12345/sa": 3,
+      "DERM12345/scc": 54,
+      "DERM12345/sk": 121,
+      "DERM12345/sl": 12,
+      "DERM12345/srjd": 4,
+      "PAD-UFES-20/ak": 104,
+      "PAD-UFES-20/bcc": 121,
+      "PAD-UFES-20/mel": 7,
+      "PAD-UFES-20/nev_unspecified": 35,
+      "PAD-UFES-20/scc": 28,
+      "PAD-UFES-20/sk": 34
+    }
+  },
+  "patient_group_overlaps": {
+    "train_x_validation": {
+      "DERM12345": [],
+      "PAD-UFES-20": []
+    },
+    "train_x_test": {
+      "DERM12345": [],
+      "PAD-UFES-20": []
+    },
+    "validation_x_test": {
+      "DERM12345": [],
+      "PAD-UFES-20": []
+    }
+  },
+  "derm_official_test_rows_preserved": 2485,
+  "leakage_free": true
+}

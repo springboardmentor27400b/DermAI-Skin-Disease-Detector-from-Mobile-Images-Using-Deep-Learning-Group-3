@@ -1,0 +1,80 @@
+{
+  "selection_metric": "validation_macro_f1",
+  "test_split_used_for_selection": false,
+  "selected_trial": "no_label_smoothing",
+  "selected_config": {
+    "backbone_lr": 1e-05,
+    "head_lr": 0.0001,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.0,
+    "loss": "cross_entropy",
+    "focal_gamma": null
+  },
+  "trials": [
+    {
+      "model": "mobilenet_v3_large",
+      "best_epoch": 4,
+      "validation_macro_f1": 0.5672625948537204,
+      "checkpoint": "C:\\Users\\laxmi\\OneDrive\\Music\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\dermai\\dermai-project\\dermai\\deliverables\\milestone3_tuning_mobilenet\\checkpoints\\tuning\\mobilenet_v3_large_baseline\\mobilenet_v3_large.pt",
+      "backbone_lr": 1e-05,
+      "head_lr": 0.0001,
+      "weight_decay": 0.0001,
+      "label_smoothing": 0.04,
+      "loss": "cross_entropy",
+      "focal_gamma": null,
+      "trial": "baseline"
+    },
+    {
+      "model": "mobilenet_v3_large",
+      "best_epoch": 4,
+      "validation_macro_f1": 0.4843921173815444,
+      "checkpoint": "C:\\Users\\laxmi\\OneDrive\\Music\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\dermai\\dermai-project\\dermai\\deliverables\\milestone3_tuning_mobilenet\\checkpoints\\tuning\\mobilenet_v3_large_lower_learning_rates\\mobilenet_v3_large.pt",
+      "backbone_lr": 5e-06,
+      "head_lr": 5e-05,
+      "weight_decay": 0.0001,
+      "label_smoothing": 0.04,
+      "loss": "cross_entropy",
+      "focal_gamma": null,
+      "trial": "lower_learning_rates"
+    },
+    {
+      "model": "mobilenet_v3_large",
+      "best_epoch": 4,
+      "validation_macro_f1": 0.560538607182032,
+      "checkpoint": "C:\\Users\\laxmi\\OneDrive\\Music\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\dermai\\dermai-project\\dermai\\deliverables\\milestone3_tuning_mobilenet\\checkpoints\\tuning\\mobilenet_v3_large_higher_learning_rates\\mobilenet_v3_large.pt",
+      "backbone_lr": 2e-05,
+      "head_lr": 0.0002,
+      "weight_decay": 0.0001,
+      "label_smoothing": 0.04,
+      "loss": "cross_entropy",
+      "focal_gamma": null,
+      "trial": "higher_learning_rates"
+    },
+    {
+      "model": "mobilenet_v3_large",
+      "best_epoch": 4,
+      "validation_macro_f1": 0.5573219896005216,
+      "checkpoint": "C:\\Users\\laxmi\\OneDrive\\Music\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\dermai\\dermai-project\\dermai\\deliverables\\milestone3_tuning_mobilenet\\checkpoints\\tuning\\mobilenet_v3_large_focal_loss\\mobilenet_v3_large.pt",
+      "backbone_lr": 1e-05,
+      "head_lr": 0.0001,
+      "weight_decay": 0.0001,
+      "label_smoothing": 0.04,
+      "loss": "focal",
+      "focal_gamma": 2.0,
+      "trial": "focal_loss"
+    },
+    {
+      "model": "mobilenet_v3_large",
+      "best_epoch": 4,
+      "validation_macro_f1": 0.5728023169295259,
+      "checkpoint": "C:\\Users\\laxmi\\OneDrive\\Music\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\dermai\\dermai-project\\dermai\\deliverables\\milestone3_tuning_mobilenet\\checkpoints\\tuning\\mobilenet_v3_large_no_label_smoothing\\mobilenet_v3_large.pt",
+      "backbone_lr": 1e-05,
+      "head_lr": 0.0001,
+      "weight_decay": 0.0001,
+      "label_smoothing": 0.0,
+      "loss": "cross_entropy",
+      "focal_gamma": null,
+      "trial": "no_label_smoothing"
+    }
+  ]
+}

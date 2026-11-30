@@ -1,0 +1,3 @@
+model,best_epoch,validation_macro_f1,test_accuracy,test_balanced_accuracy,test_macro_f1,test_mel_support,checkpoint
+resnet50,7,0.5862811514267825,0.6391304347826087,0.5122893101622912,0.5123933461071034,10.0,C:\Users\laxmi\OneDrive\Music\ドキュメント\Desktop\dermai\dermai-project\dermai\deliverables\pad_ufes20_training_extended\checkpoints\resnet50.pt
+mobilenet_v3_large,4,0.5672625948537204,0.6369565217391304,0.48679905883953656,0.5003491842660978,10.0,C:\Users\laxmi\OneDrive\Music\ドキュメント\Desktop\dermai\dermai-project\dermai\deliverables\pad_ufes20_training_extended\checkpoints\mobilenet_v3_large.pt

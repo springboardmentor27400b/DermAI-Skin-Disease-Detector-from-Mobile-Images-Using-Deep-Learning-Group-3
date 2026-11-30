@@ -1,0 +1,60 @@
+{
+  "dataset": "PAD-UFES-20",
+  "classes": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SCC",
+    "SEK"
+  ],
+  "split_rows": {
+    "train": 1378,
+    "validation": 460,
+    "test": 460
+  },
+  "metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+  "split_sha256": "027c651342d401f08caea4856f93edabcd8d7e1d9460493014fcc4228005ba04",
+  "models": [
+    {
+      "model": "resnet50",
+      "best_epoch": 4,
+      "validation_macro_f1": 0.5632088116284694,
+      "test_accuracy": 0.6304347826086957,
+      "test_balanced_accuracy": 0.5017696135128978,
+      "test_macro_f1": 0.49967271735976987,
+      "test_mel_support": 10.0,
+      "checkpoint": "C:\\Users\\laxmi\\OneDrive\\Music\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\dermai\\dermai-project\\dermai\\backend\\models\\resnet50.pt"
+    },
+    {
+      "model": "densenet121",
+      "best_epoch": 4,
+      "validation_macro_f1": 0.4106664639678233,
+      "test_accuracy": 0.5760869565217391,
+      "test_balanced_accuracy": 0.38091613564996196,
+      "test_macro_f1": 0.37351474688299935,
+      "test_mel_support": 10.0,
+      "checkpoint": "C:\\Users\\laxmi\\OneDrive\\Music\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\dermai\\dermai-project\\dermai\\backend\\models\\densenet121.pt"
+    },
+    {
+      "model": "efficientnet_b0",
+      "best_epoch": 4,
+      "validation_macro_f1": 0.4168315163874737,
+      "test_accuracy": 0.6065217391304348,
+      "test_balanced_accuracy": 0.3987552721990828,
+      "test_macro_f1": 0.3999303485698796,
+      "test_mel_support": 10.0,
+      "checkpoint": "C:\\Users\\laxmi\\OneDrive\\Music\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\dermai\\dermai-project\\dermai\\backend\\models\\efficientnet_b0.pt"
+    },
+    {
+      "model": "mobilenet_v3_large",
+      "best_epoch": 4,
+      "validation_macro_f1": 0.5672625948537204,
+      "test_accuracy": 0.6369565217391304,
+      "test_balanced_accuracy": 0.48679905883953656,
+      "test_macro_f1": 0.5003491842660978,
+      "test_mel_support": 10.0,
+      "checkpoint": "C:\\Users\\laxmi\\OneDrive\\Music\\\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\\Desktop\\dermai\\dermai-project\\dermai\\backend\\models\\mobilenet_v3_large.pt"
+    }
+  ]
+}

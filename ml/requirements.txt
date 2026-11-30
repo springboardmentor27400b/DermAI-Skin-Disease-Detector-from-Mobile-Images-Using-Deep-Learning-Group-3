@@ -1,7 +1,9 @@
--r ../backend/requirements.txt
-torch
-torchvision
-scikit-learn
-pandas
-matplotlib
-mlflow
+torch>=2.8
+torchvision>=0.23
+pandas>=2.2
+scikit-learn>=1.5
+scipy>=1.11
+numpy>=1.26
+pillow>=10.2
+matplotlib>=3.9
+streamlit>=1.40

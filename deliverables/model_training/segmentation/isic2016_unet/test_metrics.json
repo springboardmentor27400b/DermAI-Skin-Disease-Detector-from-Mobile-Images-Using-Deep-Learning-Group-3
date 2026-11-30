@@ -1,0 +1,50 @@
+{
+  "threshold": 0.5,
+  "image_count": 379,
+  "per_image": {
+    "dice": {
+      "mean": 0.8840256623188806,
+      "median": 0.9209881669088973
+    },
+    "iou": {
+      "mean": 0.8090172966725798,
+      "median": 0.8535477912883996
+    },
+    "sensitivity": {
+      "mean": 0.9133017109901069,
+      "median": 0.969531250000238
+    },
+    "specificity": {
+      "mean": 0.9593834586072459,
+      "median": 0.986069438491223
+    },
+    "pixel_accuracy": {
+      "mean": 0.9424353123969678,
+      "median": 0.9658203125000209
+    }
+  },
+  "pooled_pixels": {
+    "dice": 0.8973666484245661,
+    "iou": 0.8138395661100004,
+    "sensitivity": 0.8929801873999619,
+    "specificity": 0.961841550869374,
+    "pixel_accuracy": 0.9424353123969328
+  },
+  "dataset": {
+    "name": "ISIC 2016 ISBI Challenge Part 1",
+    "source_url": "https://challenge.isic-archive.com/data/",
+    "license": "CC0 1.0",
+    "modality": "dermoscopy",
+    "citation": "Codella et al., Skin Lesion Analysis Toward Melanoma Detection: A Challenge at the 2017 ISBI, arXiv:1605.01397.",
+    "training_pairs": 720,
+    "validation_pairs": 180,
+    "official_test_pairs": 379,
+    "pair_manifest_sha256": "cee1fe5989d1999a710f902997388749ca263a6c5dc3b4516ec5b1de299cd350"
+  },
+  "checkpoint_selection": "validation_per_image_mean_dice",
+  "best_validation_dice": 0.8784917997335157,
+  "best_epoch": 13,
+  "test_partition": "official ISIC 2016 challenge test set",
+  "device": "cpu",
+  "warning": "Dermoscopy-only segmentation baseline; not validated for mobile photographs or clinical use."
+}

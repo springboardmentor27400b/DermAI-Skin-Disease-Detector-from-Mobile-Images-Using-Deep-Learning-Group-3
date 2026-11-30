@@ -9,7 +9,11 @@
         "-m",
         "uvicorn",
         "app.main:app",
-        "--reload"
+        "--reload",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8000"
       ],
       "options": {
         "cwd": "${workspaceFolder}\\backend"
@@ -17,6 +21,10 @@
       "presentation": {
         "reveal": "always",
         "panel": "dedicated"
+      },
+      "runOptions": {
+        "runOn": "folderOpen",
+        "instanceLimit": 1
       }
     },
     {

@@ -1,0 +1,52 @@
+[
+  {
+    "file": "data\\combined_datasets\\ISIC\\metadata.csv",
+    "rows": 12345,
+    "empty_cells": 42468,
+    "empty_by_column": {
+      "anatom_site_general": 11449,
+      "anatom_site_special": 11449,
+      "diagnosis_2": 12,
+      "diagnosis_3": 12,
+      "diagnosis_4": 2160,
+      "diagnosis_5": 6208,
+      "diagnosis_confirm_type": 11178
+    },
+    "empty_label_cells": {
+      "diagnosis_3": 12
+    }
+  },
+  {
+    "file": "data\\combined_datasets\\ISIC\\supplements\\derm12345_supplemental.csv",
+    "rows": 12345,
+    "empty_cells": 0,
+    "empty_by_column": {},
+    "empty_label_cells": {
+      "label": 0,
+      "sub_class": 0
+    }
+  },
+  {
+    "file": "data\\combined_datasets\\PAD-UFES-20\\metadata.csv",
+    "rows": 2298,
+    "empty_cells": 10484,
+    "empty_by_column": {
+      "smoke": 804,
+      "drink": 804,
+      "background_father": 818,
+      "background_mother": 822,
+      "pesticide": 804,
+      "gender": 804,
+      "skin_cancer_history": 804,
+      "cancer_history": 804,
+      "has_piped_water": 804,
+      "has_sewage_system": 804,
+      "fitspatrick": 804,
+      "diameter_1": 804,
+      "diameter_2": 804
+    },
+    "empty_label_cells": {
+      "diagnostic": 0
+    }
+  }
+]

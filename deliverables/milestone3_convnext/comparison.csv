@@ -1,0 +1,2 @@
+model,best_epoch,validation_macro_f1,test_accuracy,test_balanced_accuracy,test_macro_f1,test_mel_support,checkpoint
+convnext_tiny,4,0.4150253569334526,0.5956521739130435,0.4093950997399196,0.414902949546049,10.0,C:\Users\laxmi\OneDrive\Music\ドキュメント\Desktop\dermai\dermai-project\dermai\backend\models\convnext_tiny.pt

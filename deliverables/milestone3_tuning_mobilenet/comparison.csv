@@ -1,0 +1,2 @@
+model,best_epoch,validation_macro_f1,test_accuracy,test_balanced_accuracy,test_macro_f1,test_mel_support,checkpoint
+mobilenet_v3_large,4,0.5728023169295259,0.6347826086956522,0.48596822476318086,0.4995879554487208,10.0,C:\Users\laxmi\OneDrive\Music\ドキュメント\Desktop\dermai\dermai-project\dermai\deliverables\milestone3_tuning_mobilenet\checkpoints\mobilenet_v3_large.pt

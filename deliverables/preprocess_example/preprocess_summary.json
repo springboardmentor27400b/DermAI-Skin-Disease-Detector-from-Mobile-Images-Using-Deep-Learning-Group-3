@@ -1,0 +1,54 @@
+{
+  "input": "C:\\Users\\laxmi\\Downloads\\dermai-project\\dermai\\data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_10_18_830.png",
+  "format": "RGB after EXIF orientation",
+  "input_dimensions": [
+    1035,
+    1035
+  ],
+  "model_dimensions": [
+    160,
+    160
+  ],
+  "tensor_shape": [
+    3,
+    160,
+    160
+  ],
+  "tensor_dtype": "float32",
+  "tensor_min": -1.2641394138336182,
+  "tensor_max": 2.465708017349243,
+  "normalization": {
+    "scale": "pixel / 255",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "quality": {
+    "width": 1035,
+    "height": 1035,
+    "blur": 731.8,
+    "brightness": 157.6,
+    "contrast": 29.9,
+    "severe": false,
+    "checks": {
+      "sharp": true,
+      "exposure": true,
+      "contrast": true,
+      "lesion_visible": true,
+      "framing": true,
+      "lesion_complete": false
+    },
+    "failed": [
+      "lesion_complete"
+    ],
+    "label": "Acceptable"
+  },
+  "roi_is_heuristic_visualization_only": true
+}

@@ -1,0 +1,121 @@
+[
+  {
+    "sha256": "9b15a7bcb6fe8cb4ef36fcd719dee3d7d97269fa74e0ea297676397a435a948c",
+    "paths": [
+      "data\\combined_datasets\\ISIC\\images\\ISIC_4538116.jpg",
+      "data\\combined_datasets\\ISIC\\images\\ISIC_4689573.jpg"
+    ]
+  },
+  {
+    "sha256": "719488b3214b696c4e04e3d86397abd3eddb9e5206b0a41fdf7f2b0ab807d9c0",
+    "paths": [
+      "data\\combined_datasets\\ISIC\\images\\ISIC_5558432.jpg",
+      "data\\combined_datasets\\ISIC\\images\\ISIC_9527174.jpg"
+    ]
+  },
+  {
+    "sha256": "8148753acbbfd6921b5d03283ecd53aad435bad72f85c9e9796a2a4513eeeab2",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_2\\PAT_759_1538_566.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_2\\PAT_759_1433_914.png"
+    ]
+  },
+  {
+    "sha256": "ecb934c6885cb210cf61ac6fb91ea09a99b9d8e6ffe9cd66dbc49bfabfa2f6d4",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_302_651_529.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_302_650_477.png"
+    ]
+  },
+  {
+    "sha256": "1ca244d7c5a0284765818989163bd91ab0c82a3a0c22a2beeb7e669b35591165",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_2\\PAT_701_4056_457.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_2\\PAT_701_1321_156.png"
+    ]
+  },
+  {
+    "sha256": "f0d611660cc66dfe30dd8e06b7412bb88d5837543d4d9c2e1e6e3bf7d3af97a2",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_56_86_479.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_56_88_274.png"
+    ]
+  },
+  {
+    "sha256": "41fcc309522efdb7d6b1d81b44bfc995f22352eb361c62a718389d54fdcf99cc",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_2\\PAT_691_3994_671.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_2\\PAT_691_1311_2.png"
+    ]
+  },
+  {
+    "sha256": "68f38859eb5a32caffdb7f38f23b21301dfc811b22ecad038b9fadb629594eb0",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_38_1002_34.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_38_1003_68.png"
+    ]
+  },
+  {
+    "sha256": "64eb82d804e7bdf3940184fcd6126d65f2a0590805cdd9e94c843b01e805d038",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_202_307_424.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_202_308_721.png"
+    ]
+  },
+  {
+    "sha256": "ee72376f4f1aaacec409191fcb1e9d3aef35708ddbe1d216a039a1a0924a0742",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_570_1085_429.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_570_1084_939.png"
+    ]
+  },
+  {
+    "sha256": "5e0296e7e90afeb717dd1f86d0d9ae6fb75b78e162f1bd79b2eacfc62ce8abd0",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_311_666_191.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_311_667_416.png"
+    ]
+  },
+  {
+    "sha256": "13116b2842e7a82e36aed54d823d384357ed370d564eafd7f886d05914c1de42",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_528_3072_615.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_528_993_589.png"
+    ]
+  },
+  {
+    "sha256": "d409bcc6321c69a4b7a301a37ccd4a360230f3dc0d1f528f110b766b75c12b50",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_38_1003_226.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_38_1002_668.png"
+    ]
+  },
+  {
+    "sha256": "1ae85988730faf697776cf8d238f6faa302e16a96e4e7966ff18d67900b89f4e",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_419_2767_323.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_419_833_148.png"
+    ]
+  },
+  {
+    "sha256": "e6c6e7dde6dfd5469cfd33b9bc9a525e80628de0b1e16cccb794c8d3fd5ec0b9",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_2\\PAT_834_1574_276.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_2\\PAT_834_1572_430.png"
+    ]
+  },
+  {
+    "sha256": "0a8d541f072a4694923b0f286fa43e47c7c083ee66d847ae1af917e27b42fa50",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_2\\PAT_691_3994_791.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_2\\PAT_691_1311_890.png"
+    ]
+  },
+  {
+    "sha256": "57be8229622151442e4b1be12a2b173241980e0fc58757ed9315f8858b3eb22e",
+    "paths": [
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_570_1084_637.png",
+      "data\\combined_datasets\\PAD-UFES-20\\images\\imgs_part_1\\PAT_570_1085_344.png"
+    ]
+  }
+]

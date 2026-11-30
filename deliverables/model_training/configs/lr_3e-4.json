@@ -1,0 +1,16 @@
+{
+  "data": "data/combined_datasets",
+  "arch": "mobilenet_v3_large",
+  "epochs": 6,
+  "bs": 48,
+  "lr": 0.0003,
+  "min_lr": 0.000001,
+  "size": 160,
+  "samples_per_epoch": 2000,
+  "loss": "focal",
+  "sampler": true,
+  "patience": 2,
+  "seed": 42,
+  "out": "deliverables/model_training/runs/lr_3e-4",
+  "run_name": "lr_3e-4"
+}

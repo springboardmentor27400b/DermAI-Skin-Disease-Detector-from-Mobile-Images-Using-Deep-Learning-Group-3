@@ -1,0 +1,53 @@
+{
+  "input": "deliverables\\preprocessing_validation\\sources\\sample_a.png",
+  "format": "RGB after EXIF orientation",
+  "input_dimensions": [
+    420,
+    320
+  ],
+  "model_dimensions": [
+    160,
+    160
+  ],
+  "tensor_shape": [
+    3,
+    160,
+    160
+  ],
+  "tensor_dtype": "float32",
+  "tensor_min": -1.0728291273117065,
+  "tensor_max": 0.878928005695343,
+  "normalization": {
+    "scale": "pixel / 255",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "quality": {
+    "width": 420,
+    "height": 320,
+    "blur": 35.0,
+    "brightness": 133.0,
+    "contrast": 21.1,
+    "severe": false,
+    "checks": {
+      "sharp": true,
+      "exposure": true,
+      "contrast": true,
+      "lesion_visible": true,
+      "framing": true,
+      "lesion_complete": true
+    },
+    "failed": [],
+    "label": "Good"
+  },
+  "roi_is_heuristic_visualization_only": true,
+  "resize_interpolation": "Pillow bilinear"
+}

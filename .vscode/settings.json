@@ -5,6 +5,7 @@
   "python.testing.pytestArgs": [
     "backend/tests"
   ],
+  "liveServer.settings.root": "/frontend",
   "files.exclude": {
     "**/__pycache__": true,
     "**/.pytest_cache": true

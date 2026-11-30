@@ -15,9 +15,9 @@ with sync_playwright() as p:
     br=p.chromium.launch(); pg=br.new_page(viewport={"width":1200,"height":900}); logs=[]
     pg.on("console",lambda m: logs.append(m.text) if m.type=="error" else None); pg.on("pageerror",lambda e: logs.append("PAGEERROR "+str(e)))
     def register(email,role="patient",name="Tester"):
-        pg.click("#sw"); pg.fill("#n",name); pg.fill("#e",email); pg.fill("#p","password123"); pg.select_option("#r",role); pg.click("form button")
+        pg.click("#sw"); pg.fill("#n",name); pg.fill("#e",email); pg.fill("#p","password123"); pg.click("form button")
     pg.goto(B); pg.wait_for_selector("#sw")
-    register("pat@x.com"); pg.wait_for_selector("text=Hello, Tester"); ok("patient lands on patient dashboard", pg.locator("h2",has_text="Hello, Tester").count()==1)
+    register("pat@x.com"); pg.wait_for_selector("text=Hello, Tester"); ok("patient lands on patient dashboard after signup", pg.locator("h2",has_text="Hello, Tester").count()==1)
     # cases: create a case with allergies, then new scan on it
     pg.click("nav >> text=Cases"); pg.wait_for_selector("#n_age"); pg.fill("#n_age","41"); pg.select_option("#n_loc","Arm / hand"); pg.fill("#n_all","penicillin"); pg.fill("#n_hist","eczema")
     pg.click("button:has-text('Create case')"); pg.wait_for_selector("#cs"); ok("create-case form -> analyze with that case preselected", pg.locator("#cs").input_value()=="1")
@@ -44,8 +44,9 @@ with sync_playwright() as p:
     link=re.findall(r"#reset=([\w\-\.]+)",open(os.environ.get("SERVER_LOG","/tmp/srv.log")).read())[-1]
     pg.goto("about:blank"); pg.goto(f"{B}/#reset={link}"); pg.wait_for_selector("text=Choose a new password"); pg.fill("#p","brandnewpass1"); pg.click("form button"); pg.wait_for_selector("text=Password updated")
     pg.fill("#e","pat@x.com"); pg.fill("#p","brandnewpass1"); pg.click("form button"); pg.wait_for_selector("text=Hello, Tester"); ok("reset-password link works and new password signs in", True)
-    # role dashboards differ
-    for email,role,head in (("doc@x.com","clinician","Clinician dashboard"),("res@x.com","researcher","Research dashboard")):
-        pg.click("text=Log out"); pg.wait_for_selector("#sw"); register(email,role,role.title()); pg.wait_for_selector(f"h2:has-text('{head}')",timeout=8000); ok(f"{role} lands on '{head}'", True)
+    # Sign-up can request elevated roles but never grants them directly.
+    for role in ("clinician", "researcher", "admin", "ml_engineer"):
+        result=pg.evaluate("role=>fetch('/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'self-'+role+'@example.com',password:'password123',role})}).then(async r=>({status:r.status,body:await r.json()}))",role)
+        ok(f"self-registration request for {role} stays patient until admin approval", result["status"]==200 and result["body"]["user"]["role"]=="patient" and result["body"]["user"]["requested_role"]==role)
     print("\nconsole/page errors:", logs or "none"); br.close()
 print("\nFAILED:", errs or "none")
