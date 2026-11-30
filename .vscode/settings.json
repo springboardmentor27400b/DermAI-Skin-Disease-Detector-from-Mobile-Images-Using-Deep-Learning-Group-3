@@ -13,5 +13,15 @@
   "search.exclude": {
     "**/.venv": true,
     "**/data": true
-  }
+  },
+  "liveServer.settings.ignoreFiles": [
+    ".vscode/**",
+    "**/*.scss",
+    "**/*.sass",
+    "**/*.ts",
+    "node_modules/**",
+    "venv/**",
+    ".venv/**",
+    "dermai/backend/**"
+  ]
 }

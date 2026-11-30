@@ -1,5 +1,7 @@
 # DermAI
 
+Springboard Capstone Project - Group 3
+
 DermAI is a skin-lesion image upload and review application. It is not a medical diagnostic system.
 
 The web application includes role-based accounts, patient and clinician dashboards, case history, mobile browser camera/gallery upload, image quality review, model explanations, PDF/CSV/JSON reports, notifications, user-scheduled reminders, and an admin/ML-engineer model registry. See [`deliverables/MODULE_CHECKLIST.md`](deliverables/MODULE_CHECKLIST.md) for the complete 19-module status and the external evidence still needed.
