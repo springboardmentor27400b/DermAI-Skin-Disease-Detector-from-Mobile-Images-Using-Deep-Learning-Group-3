@@ -1,4 +1,4 @@
-#DermAI: Skin Disease Detector from Mobile Images Using Deep Learning
+# DermAI: Skin Disease Detector from Mobile Images Using Deep Learning
 
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
