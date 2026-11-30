@@ -1,27 +1,87 @@
-# Copy .env.example to .env, set fresh secrets, then run `docker compose up --build`.
 services:
   db:
-    image: postgres:16
+    image: postgres:16-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_USER: dermai
-      POSTGRES_PASSWORD: "${DB_PASSWORD:?set DB_PASSWORD in the ignored .env file}"
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
       POSTGRES_DB: dermai
-    volumes: [pgdata:/var/lib/postgresql/data]
-    healthcheck: {test: ["CMD-SHELL", "pg_isready -U dermai"], interval: 5s, retries: 10}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dermai -d dermai"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
   api:
-    build: {context: ., dockerfile: backend/Dockerfile, args: {WITH_TORCH: "${WITH_TORCH:-0}"}}
-    depends_on: {db: {condition: service_healthy}}
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        WITH_TORCH: ${WITH_TORCH:-1}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
-      DATABASE_URL: postgresql://dermai:${DB_PASSWORD:?set DB_PASSWORD in the ignored .env file}@db:5432/dermai
-      SECRET_KEY: "${SECRET_KEY:?set SECRET_KEY to a long random string}"
-      ADMIN_EMAIL: "${ADMIN_EMAIL:-}"
-      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+      PORT: "8000"
+      DATABASE_URL: postgresql://dermai:${DB_PASSWORD:?Set DB_PASSWORD in .env}@db:5432/dermai
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      BASE_URL: http://localhost:${FRONTEND_PORT:-3000}
+      TOKEN_MINUTES: ${TOKEN_MINUTES:-60}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-5}
+      LOW_CONFIDENCE: ${LOW_CONFIDENCE:-0.6}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-no-reply@dermai.local}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       UPLOAD_DIR: /app/data/uploads
       MODEL_DIR: /app/models
-      CHAT_API_BASE_URL: "${CHAT_API_BASE_URL:-}"
-      CHAT_API_KEY: "${CHAT_API_KEY:-}"
-      CHAT_MODEL: "${CHAT_MODEL:-}"
-      CHAT_TIMEOUT_SECONDS: "${CHAT_TIMEOUT_SECONDS:-20}"
-    volumes: [uploads:/app/data, ./backend/models:/app/models]
-    ports: ["8000:8000"]
-volumes: {pgdata: {}, uploads: {}}
+      CHAT_API_BASE_URL: ${CHAT_API_BASE_URL:-}
+      CHAT_API_KEY: ${CHAT_API_KEY:-}
+      CHAT_MODEL: ${CHAT_MODEL:-}
+      CHAT_TIMEOUT_SECONDS: ${CHAT_TIMEOUT_SECONDS:-20}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - uploads:/app/data
+      - ./backend/models:/app/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/react/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      PORT: "80"
+      API_UPSTREAM: api:8000
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:80/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  pgdata:
+  uploads:

@@ -40,17 +40,34 @@ Open `http://localhost:8000` for the app and `http://localhost:8000/docs` for th
 
 The local SQLite database is created at `backend/database/dermai.db` regardless of the launch directory. Test databases are stored under `backend/tests/.data/`; both locations are ignored by Git.
 
-## Run the container stack
+## Run the project with Docker
 
-The Docker Compose stack builds the React app and FastAPI service, runs PostgreSQL, persists uploads/database data, and checks database connectivity through `/api/health`.
+Docker Compose starts PostgreSQL, the FastAPI backend, and the React frontend. The backend also keeps serving the legacy UI at `http://localhost:8000/` and the React UI at `http://localhost:8000/uploader/`; the standalone React frontend is at `http://localhost:3000/`.
 
-```powershell
-Copy-Item .env.example .env
-# Replace every example secret in .env before starting.
-docker compose up --build
-```
+1. Install and start Docker Desktop, then open a terminal in the project root.
+2. Create the ignored local environment file and generate fresh secrets:
 
-Open `http://localhost:8000`. The default image omits PyTorch inference; set `WITH_TORCH=1` and place a compatible checkpoint in `backend/models/` when building for model-backed predictions. Cloud infrastructure is not provisioned by this repository; see the module checklist for that boundary.
+   ```powershell
+   if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+   python -c "from pathlib import Path; import secrets; p=Path('.env'); t=p.read_text(); t=t.replace('replace-with-a-random-secret', secrets.token_urlsafe(48)); t=t.replace('replace-with-a-url-safe-random-password', secrets.token_urlsafe(32)); p.write_text(t)"
+   ```
+
+   Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env` only if you want the backend to seed an administrator at startup. `WITH_TORCH=1` enables CPU model inference when local checkpoints are present in `backend/models`; set it to `0` for a smaller image when running without checkpoints.
+3. Build and start all services:
+
+   ```powershell
+   docker compose up --build -d
+   ```
+4. Open `http://localhost:3000`. Check API health at `http://localhost:8000/api/health` and view service logs with `docker compose logs -f`.
+5. Stop the containers with `docker compose stop`. Restart with `docker compose restart`. Rebuild after Dockerfile or dependency changes with `docker compose up --build -d`. Remove containers and the network with `docker compose down`; named database and upload volumes remain. `docker compose down -v` also deletes those persistent volumes.
+
+The Compose file stores PostgreSQL data in `pgdata` and uploaded images in `uploads`; neither is removed by `docker compose down`. PostgreSQL is bound to localhost only. Docker ignores local datasets, virtual environments, caches, and `.pt`/`.pth` checkpoints. Compose mounts your local `backend/models` read-only for inference. Optional SMTP, Google OAuth, and chat-provider settings can be added to `.env` locally or to the Render API service environment without putting credentials in source control.
+
+## Deploy on Render
+
+The root `render.yaml` defines a Docker API service, a Docker frontend service, and managed PostgreSQL. In Render, create a Blueprint from this repository and select the `Prasanna` branch. Render supplies the database URL and signing secret and routes frontend API calls over its private network. Enter the frontend service URL as `BASE_URL`, plus `ADMIN_EMAIL` and `ADMIN_PASSWORD` if you want an administrator seeded; set SMTP or OAuth credentials in the API service environment when enabling those features.
+
+The API service has a persistent disk at `/app/data` for uploads. Persistent disks and durable Postgres plans are paid Render resources; review the plan and disk size before applying the Blueprint. The source repository does not contain model checkpoints because `.pt` and `.pth` files are ignored. The Render Blueprint therefore omits PyTorch by default and runs the existing demo mode until you place checkpoint files and their matching metadata under `/app/data/models` on the attached disk and enable `WITH_TORCH=1`. Increase the API plan if model inference needs more memory. Render free web services do not support persistent disks, so uploaded images require the paid API plan configured in `render.yaml`.
 
 ## Native mobile app
 
