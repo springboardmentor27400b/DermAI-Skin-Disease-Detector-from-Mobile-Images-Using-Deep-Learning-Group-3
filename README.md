@@ -67,9 +67,9 @@ The Compose file stores PostgreSQL data in `pgdata` and uploaded images in `uplo
 
 ## Deploy on Render
 
-The root `render.yaml` defines a Docker API service, a Docker frontend service, and managed PostgreSQL. In Render, create a Blueprint from this repository and select the `Prasanna` branch. Render supplies the database URL and signing secret and routes frontend API calls over its private network. Enter the frontend service URL as `BASE_URL`, plus `ADMIN_EMAIL` and `ADMIN_PASSWORD` if you want an administrator seeded; set SMTP or OAuth credentials in the API service environment when enabling those features.
+The root `render.yaml` defines one free Docker web service that serves the API, legacy UI, and React uploader. In Render, create a Blueprint from this repository and select the `Prasanna` branch. The Blueprint uses SQLite under `/tmp`, stores uploads under `/tmp/uploads`, and omits a separate database and persistent disk to stay on the free plan. It sets `WITH_TORCH=0` because the source repository does not contain model checkpoints.
 
-The API service has a persistent disk at `/app/data` for uploads. Persistent disks and durable Postgres plans are paid Render resources; review the plan and disk size before applying the Blueprint. The source repository does not contain model checkpoints because `.pt` and `.pth` files are ignored. The Render Blueprint therefore omits PyTorch by default and runs the existing demo mode until you place checkpoint files and their matching metadata under `/app/data/models` on the attached disk and enable `WITH_TORCH=1`. Increase the API plan if model inference needs more memory. Render free web services do not support persistent disks, so uploaded images require the paid API plan configured in `render.yaml`.
+This configuration is for demos only. Render's free web services can spin down after inactivity and have an ephemeral filesystem, so local accounts, cases, and uploaded images are lost when the service restarts, redeploys, or spins down. Free services are not suitable for production or real patient data. Image analysis remains unavailable until compatible checkpoints are supplied and PyTorch is enabled; the API returns HTTP 503 for analysis without a checkpoint. See [Render's free plan limitations](https://render.com/docs/free) before using the deployment.
 
 ## Native mobile app
 
