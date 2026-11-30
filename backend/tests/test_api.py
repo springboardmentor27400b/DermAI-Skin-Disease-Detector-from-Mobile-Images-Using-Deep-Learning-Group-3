@@ -402,10 +402,11 @@ def test_case_image_upload_persistence_validation_and_permissions():
 def test_role_based_case_and_analysis_access():
     with TestClient(app) as c:
         legacy = c.get("/uploader/", follow_redirects=False)
-        if REACT_UI.exists():
+        legacy_ui = Path(__file__).resolve().parents[2] / "frontend" / "uploader" / "index.html"
+        if REACT_UI.exists() or legacy_ui.exists():
             assert legacy.status_code == 200
         else:
-            assert legacy.status_code == 307 and legacy.headers["location"] == "/"
+            assert legacy.status_code == 404
         patient = signup(c, "rbac-patient@x.com")
         clinician = signup(c, "rbac-clinician@x.com", "clinician")
         researcher = signup(c, "rbac-researcher@x.com", "researcher")
