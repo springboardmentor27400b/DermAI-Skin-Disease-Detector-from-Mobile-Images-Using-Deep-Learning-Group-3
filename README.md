@@ -5,8 +5,7 @@
 [![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![ROC-AUC](https://img.shields.io/badge/Macro%20ROC--AUC-90.31%25-brightgreen)](https://github.com/Mohd-Adnan-12/DermAI)
-[![Melanoma AUC](https://img.shields.io/badge/Melanoma%20AUC-97.69%25-red)](https://github.com/Mohd-Adnan-12/DermAI)
+
 
 **DermAI** is an end-to-end, clinical-grade medical decision-support platform designed to assist in early detection, risk stratification, and automated triage of skin lesions. 
 
@@ -156,13 +155,6 @@ Access the application at **`http://localhost:8000`**.
    - `SMTP_FROM_EMAIL` = `dermai.diagnostics@gmail.com`
    - `SMTP_USE_TLS` = `true`
 4. Click **Deploy** to receive your live HTTPS domain.
-
----
-
-## ⚠️ Mandatory Medical Decision-Support Notice
-
-> **IMPORTANT CLINICAL DISCLAIMER:**
-> DermAI is an artificial intelligence-assisted clinical decision-support tool developed for research, preliminary screening, and triaging prioritization. It is **NOT** an autonomous diagnostic medical device or a substitute for professional clinical judgment. All preliminary findings should be verified through in-person clinical examination, dermoscopy, and histopathological biopsy by a licensed dermatologist or qualified healthcare provider.
 
 ---
 
