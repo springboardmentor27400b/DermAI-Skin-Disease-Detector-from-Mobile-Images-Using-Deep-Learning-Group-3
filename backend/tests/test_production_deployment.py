@@ -61,15 +61,17 @@ def test_storage_permission_failure(tmp_path, monkeypatch):
 # 3, 4, 5, 6 & 7. Model Provisioner Tests
 # -----------------------------------------------------------------------------
 
-def test_https_only_model_url_validation(monkeypatch):
+def test_https_only_model_url_validation(tmp_path, monkeypatch):
     """3. Verify insecure HTTP URLs are strictly rejected."""
+    monkeypatch.setattr("download_model.MODEL_DIR", tmp_path)
     monkeypatch.setenv("MODEL_DOWNLOAD_URL", "http://insecure.example.com/best_model.pth")
     exit_code = provision_production_model()
     assert exit_code == 1
 
 
-def test_download_size_bounds_validation(monkeypatch):
+def test_download_size_bounds_validation(tmp_path, monkeypatch):
     """4. Verify downloads outside 40 MB - 55 MB bounds are rejected."""
+    monkeypatch.setattr("download_model.MODEL_DIR", tmp_path)
     # Sub-test 4a: Payload too small (< 40 MB)
     mock_resp = MagicMock()
     mock_resp.headers = {"Content-Length": "1000"}
@@ -304,3 +306,138 @@ def test_singleton_model_cache_reuses_same_instance(monkeypatch):
         # Must be the exact same object in memory
         assert m1 is m2
         assert idx1 is idx2
+
+
+# -----------------------------------------------------------------------------
+# 15. Checkpoint Path Resolution & Deployment Preflight Regression Tests
+# -----------------------------------------------------------------------------
+
+def test_resolve_path_container_style_backend_prefix(tmp_path, monkeypatch):
+    """15a. Verify resolve_path_safe resolves 'backend/...' in container layout (/app/models/...)."""
+    import model_registry
+
+    # Container layout simulation: BASE_DIR = tmp_path (/app), model at tmp_path/models/best_model.pth
+    models_dir = tmp_path / "models"
+    models_dir.mkdir(parents=True, exist_ok=True)
+    fake_model = models_dir / "best_model.pth"
+    fake_model.write_bytes(b"mock_container_weights")
+
+    monkeypatch.setattr(model_registry, "BASE_DIR", tmp_path)
+
+    resolved = model_registry.resolve_path_safe("backend/models/best_model.pth")
+    assert resolved == fake_model.resolve()
+    assert resolved.is_file()
+
+
+def test_resolve_path_local_repo_style(tmp_path, monkeypatch):
+    """15b. Verify resolve_path_safe resolves 'backend/...' in local repo layout (<repo>/backend/models/...)."""
+    import model_registry
+
+    # Local repo layout simulation: repo_root = tmp_path, backend_dir = tmp_path / "backend"
+    backend_dir = tmp_path / "backend"
+    models_dir = backend_dir / "models"
+    models_dir.mkdir(parents=True, exist_ok=True)
+    fake_model = models_dir / "best_model.pth"
+    fake_model.write_bytes(b"mock_local_weights")
+
+    monkeypatch.setattr(model_registry, "BASE_DIR", backend_dir)
+
+    resolved = model_registry.resolve_path_safe("backend/models/best_model.pth")
+    assert resolved == fake_model.resolve()
+    assert resolved.is_file()
+
+
+def test_resolve_path_valid_absolute_path_within_workspace(tmp_path, monkeypatch):
+    """15c. Verify resolve_path_safe accepts valid absolute path within the workspace boundary."""
+    import model_registry
+
+    test_file = tmp_path / "model_weights.pth"
+    test_file.write_bytes(b"mock_weights")
+
+    monkeypatch.setattr(model_registry, "BASE_DIR", tmp_path)
+
+    resolved = model_registry.resolve_path_safe(str(test_file.resolve()))
+    assert resolved == test_file.resolve()
+    assert resolved.is_file()
+
+
+def test_resolve_path_missing_checkpoint_handling(tmp_path, monkeypatch):
+    """15d. Verify resolve_path_safe returns expected path without error when checkpoint is not yet downloaded."""
+    import model_registry
+
+    monkeypatch.setattr(model_registry, "BASE_DIR", tmp_path)
+
+    resolved = model_registry.resolve_path_safe("backend/models/best_model.pth")
+    expected = (tmp_path / "models" / "best_model.pth").resolve()
+    assert resolved == expected
+    assert not resolved.is_file()
+
+
+def test_resolve_path_rejects_directory_traversal(tmp_path, monkeypatch):
+    """15e. Verify resolve_path_safe strictly rejects '../' directory traversal attempts."""
+    import model_registry
+
+    monkeypatch.setattr(model_registry, "BASE_DIR", tmp_path)
+
+    with pytest.raises(ValueError, match="Path traversal detected"):
+        model_registry.resolve_path_safe("../../etc/passwd")
+
+    with pytest.raises(ValueError, match="Path traversal detected"):
+        model_registry.resolve_path_safe("../../../windows/system32/cmd.exe")
+
+
+def test_resolve_path_rejects_symlink_escape(tmp_path, monkeypatch):
+    """15f. Verify resolve_path_safe detects and rejects symlinks pointing outside workspace boundary."""
+    import model_registry
+
+    outside_dir = tmp_path / "outside_workspace"
+    outside_dir.mkdir(parents=True, exist_ok=True)
+    target_secret = outside_dir / "secret.key"
+    target_secret.write_text("unauthorized_access")
+
+    workspace = tmp_path / "workspace_root"
+    workspace.mkdir(parents=True, exist_ok=True)
+    symlink_path = workspace / "escape_symlink.pth"
+
+    try:
+        symlink_path.symlink_to(target_secret)
+    except (OSError, NotImplementedError):
+        pytest.skip("Symlink creation not supported in current test execution environment")
+
+    monkeypatch.setattr(model_registry, "BASE_DIR", workspace)
+
+    with pytest.raises(ValueError, match="Path traversal detected"):
+        model_registry.resolve_path_safe(str(symlink_path))
+
+
+def test_preflight_passes_with_isolated_mock_checkpoint(tmp_path, monkeypatch):
+    """15g. Verify validate_deployment_preflight passes with an isolated mock checkpoint."""
+    import model_registry
+
+    models_dir = tmp_path / "models"
+    models_dir.mkdir(parents=True, exist_ok=True)
+    checkpoint_file = models_dir / "best_model.pth"
+    mock_payload = b"isolated_mock_checkpoint_payload"
+    checkpoint_file.write_bytes(mock_payload)
+
+    monkeypatch.setattr(model_registry, "BASE_DIR", tmp_path)
+    monkeypatch.setattr(
+        model_registry,
+        "get_model_by_version",
+        lambda v: {
+            "version": v,
+            "checkpoint_path": "backend/models/best_model.pth",
+            "sha256": model_registry.compute_sha256(checkpoint_file),
+            "file_size_bytes": len(mock_payload),
+            "num_classes": 6,
+            "classes": model_registry.CANONICAL_CLASSES,
+            "input_resolution": [224, 224, 3],
+        },
+    )
+
+    result = model_registry.validate_deployment_preflight(model_registry.CANONICAL_PRODUCTION_VERSION)
+    assert result["preflight_passed"] is True
+    assert result["checks"]["checkpoint_exists"] is True
+    assert result["checks"]["sha256_verified"] is True
+    assert result["checks"]["classes_verified"] is True
+    assert result["checks"]["input_resolution_verified"] is True

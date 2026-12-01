@@ -140,19 +140,35 @@ def compute_sha256(file_path: Path) -> str:
 def resolve_path_safe(rel_or_abs_path: str) -> Path:
     """Resolve a relative or absolute path safely within the workspace boundary."""
     p = Path(rel_or_abs_path)
-    if not p.is_absolute():
-        # Check relative to backend directory or project root
-        candidates = [
-            BASE_DIR / p,
-            BASE_DIR.parent / p,
-            p.resolve(),
-        ]
-        for c in candidates:
-            if c.is_file():
-                return c.resolve()
-        # Default to BASE_DIR / p if none found
-        return (BASE_DIR / p).resolve()
-    return p.resolve()
+    workspace_root = (BASE_DIR.parent if (BASE_DIR.parent / "backend").is_dir() else BASE_DIR).resolve()
+
+    if p.is_absolute():
+        resolved = p.resolve()
+        if not resolved.is_relative_to(workspace_root):
+            raise ValueError(f"Path traversal detected: '{rel_or_abs_path}' escapes workspace boundary.")
+        return resolved
+
+    # Relative path resolution anchored to workspace
+    candidates = []
+    if p.parts and p.parts[0] == "backend":
+        candidates.append((BASE_DIR / Path(*p.parts[1:])).resolve())
+    candidates.extend([
+        (BASE_DIR / p).resolve(),
+        (workspace_root / p).resolve(),
+    ])
+
+    # Check candidates for existing files inside workspace boundary
+    for c in candidates:
+        if not c.is_relative_to(workspace_root):
+            raise ValueError(f"Path traversal detected: '{rel_or_abs_path}' escapes workspace boundary.")
+        if c.is_file():
+            return c
+
+    # Fallback to default candidate if none currently exists on disk
+    default_path = candidates[0] if (p.parts and p.parts[0] == "backend") else (BASE_DIR / p).resolve()
+    if not default_path.is_relative_to(workspace_root):
+        raise ValueError(f"Path traversal detected: '{rel_or_abs_path}' escapes workspace boundary.")
+    return default_path
 
 
 def get_registry() -> Dict[str, Any]:
