@@ -1,0 +1,38 @@
+
+# Python environments
+.venv/
+.venv_deploy/
+__pycache__/
+*.pyc
+
+# Git and editor files
+.git/
+.vscode/
+.idea/
+
+# Dataset and training files
+dataset/
+segmentation_outputs/
+
+# Database files and backups
+*.db
+*.sqlite
+*.sqlite3
+*backup*
+
+# Uploaded images
+backend/uploads/
+uploads/
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Environment and secret files
+.env
+.env.*
+
+# Cache and temporary files
+.pytest_cache/
+# Generated segmentation test images
+backend/segmentation/*.png

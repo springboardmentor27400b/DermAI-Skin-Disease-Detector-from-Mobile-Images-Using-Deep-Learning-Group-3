@@ -1,48 +1,34 @@
-:root {
-  color-scheme: light;
-}
 
 * {
   box-sizing: border-box;
 }
 
-html, body {
+html {
+  min-width: 320px;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
   margin: 0;
-  padding: 0;
-  width: 100%;
+  min-width: 320px;
   min-height: 100vh;
-  background-color: #f8fafc;
-  color: #0f172a;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Force light form inputs regardless of OS dark mode settings */
-input, select, textarea {
-  background-color: #ffffff !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
+#root {
+  min-height: 100vh;
 }
 
-input:focus, select:focus, textarea:focus {
-  outline: none !important;
-  border-color: #0284c7 !important;
-  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15) !important;
+button,
+input {
+  font-family: inherit;
 }
 
-/* Custom scrollbar for clinical image panels */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+button {
+  -webkit-tap-highlight-color: transparent;
 }
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+
+::selection {
+  color: #063b49;
+  background: #baf0e2;
 }

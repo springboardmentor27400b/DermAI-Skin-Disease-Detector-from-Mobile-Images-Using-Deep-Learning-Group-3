@@ -1,1 +1,1340 @@
-/* DermAI Layout Styles */
+.dermai-app {
+  --da-ink: #123943;
+  --da-muted: #647c82;
+  --da-teal: #0d9488;
+  --da-dark: #063b49;
+  --da-mint: #e8f8f4;
+  --da-line: #dcebe8;
+
+  min-height: 100vh;
+  color: var(--da-ink);
+  background: #f6fbfa;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+.dermai-app * {
+  box-sizing: border-box;
+}
+
+.dermai-app button,
+.dermai-app input,
+.dermai-app select,
+.dermai-app textarea {
+  font: inherit;
+}
+
+.dermai-app button {
+  cursor: pointer;
+}
+
+.dermai-app button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dermai-topbar {
+  min-height: 78px;
+  padding: 0 clamp(18px, 5vw, 76px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: #fff;
+  border-bottom: 1px solid #e6f0ee;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.dermai-brand {
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--da-dark);
+  font-weight: 850;
+  font-size: 23px;
+  text-align: left;
+  line-height: 1;
+}
+
+.dermai-brand > span:last-child > span {
+  color: var(--da-teal);
+}
+
+.dermai-brand small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #7a9698;
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.dermai-brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #ddf7f0;
+  color: var(--da-teal);
+  border-radius: 14px;
+}
+
+.dermai-nav,
+.dermai-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dermai-nav button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  color: #5b777c;
+  padding: 10px 13px;
+  border-radius: 11px;
+}
+
+.dermai-nav button.active,
+.dermai-nav button:hover {
+  background: #eaf8f4;
+  color: var(--da-dark);
+}
+
+.dermai-button {
+  border: 1px solid transparent;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 17px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.dermai-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.derm-ai-button-primary {
+  background: var(--da-teal);
+  color: white;
+  box-shadow: 0 7px 16px #0d948822;
+}
+
+.derm-ai-button-primary:hover:not(:disabled) {
+  background: #087e75;
+  box-shadow: 0 10px 22px #0d948833;
+}
+
+.derm-ai-button-light {
+  background: white;
+  color: var(--da-dark);
+  border-color: #d9e9e6;
+}
+
+.derm-ai-button-light:hover {
+  background: #f0faf7;
+}
+
+.derm-ai-full {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.dermai-user-chip {
+  font-size: 13px;
+  font-weight: 700;
+  color: #45666b;
+}
+
+.dermai-main {
+  max-width: 1240px;
+  padding: 0 28px;
+  margin: 0 auto;
+  min-height: calc(100vh - 150px);
+}
+
+.dermai-hero {
+  padding: 70px 0 64px;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 42px;
+  align-items: center;
+}
+
+.dermai-hero-copy {
+  max-width: 600px;
+}
+
+.dermai-eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  color: var(--da-teal);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.dermai-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #24b49e;
+  box-shadow: 0 0 0 5px #24b49e1c;
+}
+
+.dermai-hero h1,
+.dermai-content-page h1,
+.dermai-dashboard-heading h1 {
+  font-size: clamp(35px, 4.4vw, 57px);
+  letter-spacing: -2px;
+  line-height: 1.08;
+  margin: 0 0 20px;
+  color: var(--da-dark);
+}
+
+.dermai-hero h1 span {
+  color: var(--da-teal);
+}
+
+.dermai-hero-copy > p,
+.dermai-content-page > p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--da-muted);
+  max-width: 540px;
+}
+
+.dermai-hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.dermai-trust-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #638187;
+  font-size: 12px;
+  margin-top: 27px;
+}
+
+.dermai-hero-art {
+  min-height: 350px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.dermai-art-orbit {
+  position: absolute;
+  border: 1px solid #c8eee4;
+  border-radius: 50%;
+  width: 340px;
+  height: 340px;
+}
+
+.orbit-two {
+  width: 270px;
+  height: 270px;
+  border-style: dashed;
+}
+
+.dermai-scan-card {
+  width: min(360px, 90%);
+  background: #fff;
+  border: 1px solid #dceee9;
+  border-radius: 22px;
+  padding: 18px;
+  position: relative;
+  box-shadow: 0 24px 65px #164f4815;
+  transform: rotate(-2deg);
+}
+
+.dermai-scan-top,
+.dermai-scan-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #5b777c;
+  gap: 8px;
+}
+
+.dermai-scan-top span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--da-dark);
+}
+
+.dermai-status-dot {
+  width: 8px;
+  height: 8px;
+  background: #35b79d;
+  border-radius: 50%;
+}
+
+.dermai-skin-placeholder {
+  height: 220px;
+  margin: 16px 0;
+  background: linear-gradient(135deg, #d8f4e9, #eef8f4 48%, #d5ece7);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.dermai-face-shape {
+  width: 105px;
+  height: 145px;
+  border-radius: 48% 48% 45% 45%;
+  background: linear-gradient(135deg, #e9b89d, #c88d78);
+  position: relative;
+  box-shadow: inset -8px -5px 15px #9d5e4d22;
+}
+
+.dermai-face-shape span,
+.dermai-face-shape i {
+  position: absolute;
+  top: 62px;
+  width: 7px;
+  height: 4px;
+  border-radius: 50%;
+  background: #784f48;
+  left: 27px;
+}
+
+.dermai-face-shape i {
+  left: 70px;
+}
+
+.dermai-face-shape b {
+  position: absolute;
+  width: 25px;
+  height: 8px;
+  border-bottom: 2px solid #a95f5c;
+  border-radius: 50%;
+  left: 41px;
+  top: 94px;
+}
+
+.dermai-scan-line {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  height: 2px;
+  background: #16b8a1;
+  box-shadow: 0 0 16px #16b8a1;
+  top: 47%;
+  animation: derm-ai-scan 3s ease-in-out infinite alternate;
+}
+
+@keyframes derm-ai-scan {
+  from { transform: translateY(-45px); }
+  to { transform: translateY(45px); }
+}
+
+.dermai-mini-pill {
+  font-size: 10px;
+  background: #e4f8f2;
+  color: #138879;
+  padding: 6px 9px;
+  border-radius: 20px;
+}
+
+.dermai-float-card {
+  position: absolute;
+  background: #fff;
+  border: 1px solid #e1eeeb;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #3b6468;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px #12394312;
+}
+
+.dermai-float-card svg {
+  color: var(--da-teal);
+}
+
+.float-top {
+  top: 42px;
+  right: -3px;
+}
+
+.float-bottom {
+  bottom: 38px;
+  left: -5px;
+}
+
+.dermai-feature-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.dermai-feature-grid article,
+.dermai-role-dashboard-cards article {
+  padding: 22px;
+  background: white;
+  border: 1px solid #e2eeeb;
+  border-radius: 18px;
+}
+
+.dermai-feature-icon {
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #e5f8f2;
+  color: var(--da-teal);
+}
+
+.dermai-feature-grid h3,
+.dermai-role-dashboard-cards h3 {
+  font-size: 15px;
+  margin: 17px 0 8px;
+  color: var(--da-dark);
+}
+
+.dermai-feature-grid p,
+.dermai-role-dashboard-cards p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--da-muted);
+  margin: 0;
+}
+
+.dermai-footer {
+  min-height: 72px;
+  border-top: 1px solid #e3efec;
+  background: #fff;
+  padding: 18px clamp(18px, 5vw, 76px);
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: #7a9295;
+  font-size: 11px;
+}
+
+.dermai-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 850;
+  color: var(--da-dark);
+  font-size: 15px;
+}
+
+.dermai-footer-brand svg {
+  color: var(--da-teal);
+}
+
+.dermai-footer button {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: #54777a;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.dermai-notice {
+  position: relative;
+  margin: 18px 0 0;
+  padding: 13px 44px 13px 15px;
+  border: 1px solid #c5e9df;
+  border-radius: 12px;
+  background: #eaf9f4;
+  color: #225d59;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.dermai-notice button {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.dermai-auth-layout {
+  padding: 42px 0 60px;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.dermai-auth-aside {
+  background: linear-gradient(145deg, #063b49, #0b746e);
+  border-radius: 24px;
+  padding: 30px;
+  color: #fff;
+}
+
+.dermai-auth-aside .dermai-eyebrow {
+  color: #8be0ce;
+}
+
+.dermai-auth-aside h2 {
+  font-size: 29px;
+  line-height: 1.2;
+  margin: 0 0 12px;
+  letter-spacing: -0.7px;
+}
+
+.dermai-auth-aside > p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #d0e8e4;
+  margin: 0 0 24px;
+}
+
+.dermai-role-list {
+  display: grid;
+  gap: 10px;
+}
+
+.dermai-role-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  border: 1px solid #ffffff2a;
+  border-radius: 14px;
+  background: #ffffff0a;
+  padding: 13px;
+  color: #fff;
+  width: 100%;
+}
+
+.dermai-role-option.selected {
+  background: #ffffff19;
+  border-color: #83dfca;
+  box-shadow: inset 3px 0 #6dd6c0;
+}
+
+.dermai-role-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  background: #ffffff17;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.dermai-role-option > span:nth-child(2) {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+}
+
+.dermai-role-option strong {
+  font-size: 13px;
+}
+
+.dermai-role-option small {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #d2e9e5;
+}
+
+.dermai-radio {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #b9ded6;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: #063b49;
+}
+
+.dermai-role-option.selected .dermai-radio {
+  background: #a3ead9;
+  border-color: #a3ead9;
+}
+
+.dermai-form-panel,
+.dermai-login-card {
+  background: #fff;
+  border: 1px solid #e1eeeb;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 15px 40px #174e4710;
+}
+
+.dermai-form-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 24px;
+}
+
+.dermai-form-icon {
+  width: 47px;
+  height: 47px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #e2f7f1;
+  color: var(--da-teal);
+  margin-bottom: 14px;
+}
+
+.dermai-form-heading .dermai-form-icon {
+  margin: 0;
+}
+
+.dermai-form-heading h2,
+.dermai-panel-heading h2 {
+  font-size: 21px;
+  color: var(--da-dark);
+  margin: 0 0 5px;
+}
+
+.dermai-form-heading p,
+.dermai-panel-heading p {
+  font-size: 12px;
+  color: var(--da-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.dermai-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.dermai-field {
+  display: grid;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #3d5d62;
+  min-width: 0;
+}
+
+.dermai-field input,
+.dermai-field select,
+.dermai-field textarea {
+  width: 100%;
+  border: 1px solid #d9e8e5;
+  background: #fbfdfc;
+  border-radius: 10px;
+  padding: 12px 13px;
+  outline: none;
+  color: #183d44;
+  font-size: 13px;
+  min-width: 0;
+  transition: border 0.18s, box-shadow 0.18s;
+}
+
+.dermai-field input:focus,
+.dermai-field select:focus,
+.dermai-field textarea:focus {
+  border-color: #39b7a4;
+  box-shadow: 0 0 0 3px #39b7a41a;
+}
+
+.dermai-field textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.derm-ai-wide {
+  grid-column: 1 / -1;
+}
+
+.dermai-form-switch {
+  text-align: center;
+  color: #73898c;
+  font-size: 12px;
+  margin: 20px 0 0;
+}
+
+.dermai-form-switch button {
+  border: 0;
+  background: none;
+  color: var(--da-teal);
+  font-weight: 800;
+}
+
+.dermai-small-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: #71898d;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 15px 0 0;
+}
+
+.dermai-small-note svg {
+  flex-shrink: 0;
+  color: var(--da-teal);
+}
+
+.dermai-login-wrap {
+  min-height: 650px;
+  display: grid;
+  place-items: center;
+  padding: 50px 0;
+}
+
+.dermai-login-card {
+  width: min(100%, 440px);
+  padding: 35px;
+}
+
+.dermai-login-card h1 {
+  font-size: 29px;
+  letter-spacing: -0.8px;
+  color: var(--da-dark);
+  margin: 0 0 8px;
+}
+
+.dermai-login-card > p {
+  font-size: 13px;
+  color: var(--da-muted);
+  margin: 0 0 25px;
+}
+
+.dermai-login-card .dermai-form {
+  display: grid;
+  gap: 16px;
+}
+
+.dermai-content-page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 80px 0;
+  min-height: 65vh;
+}
+
+.dermai-content-page h1 {
+  font-size: clamp(32px, 4vw, 46px);
+}
+
+.dermai-info-card {
+  display: flex;
+  gap: 15px;
+  background: #e9f8f3;
+  border: 1px solid #cdece3;
+  border-radius: 17px;
+  padding: 20px;
+  margin-top: 28px;
+  color: var(--da-teal);
+}
+
+.dermai-info-card h3 {
+  font-size: 15px;
+  color: var(--da-dark);
+  margin: 0 0 8px;
+}
+
+.dermai-info-card p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #4e7074;
+  margin: 0;
+}
+
+.dermai-dashboard {
+  padding: 44px 0 60px;
+}
+
+.dermai-dashboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.dermai-dashboard-heading h1 {
+  font-size: 37px;
+  margin-bottom: 8px;
+}
+
+.dermai-dashboard-heading p {
+  color: var(--da-muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.dermai-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 17px;
+  background: #d9f5ed;
+  color: var(--da-teal);
+  display: grid;
+  place-items: center;
+  font-weight: 850;
+  font-size: 21px;
+}
+
+.dermai-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.dermai-stat-card {
+  position: relative;
+  background: white;
+  border: 1px solid #e1eeeb;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.dermai-stat-card span {
+  display: block;
+  font-size: 12px;
+  color: var(--da-muted);
+  margin-bottom: 12px;
+}
+
+.dermai-stat-card strong {
+  font-size: 26px;
+  color: var(--da-dark);
+}
+
+.dermai-stat-card > svg {
+  position: absolute;
+  right: 18px;
+  top: 20px;
+  color: #5cbcae;
+}
+
+.dermai-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.dermai-panel {
+  background: #fff;
+  border: 1px solid #e1eeeb;
+  border-radius: 19px;
+  padding: 23px;
+  min-width: 0;
+}
+
+.dermai-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.dermai-panel-heading > svg {
+  color: var(--da-teal);
+  flex-shrink: 0;
+}
+
+.dermai-upload-placeholder {
+  border: 1px dashed #b8dcd4;
+  background: #f5fcfa;
+  border-radius: 15px;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.dermai-upload-placeholder > span {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  background: #e0f7f0;
+  border-radius: 16px;
+  color: var(--da-teal);
+  margin-bottom: 12px;
+}
+
+.dermai-upload-placeholder strong {
+  font-size: 14px;
+  color: var(--da-dark);
+}
+
+.dermai-upload-placeholder p {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--da-muted);
+}
+
+.dermai-upload-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.dermai-upload-actions .dermai-button {
+  padding: 11px 8px;
+  font-size: 12px;
+}
+
+.dermai-hidden-input {
+  display: none;
+}
+
+.dermai-image-preview {
+  position: relative;
+  background: #f0f7f5;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.dermai-image-preview img {
+  width: 100%;
+  height: 250px;
+  object-fit: contain;
+  display: block;
+}
+
+.dermai-remove-image {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #244b4f;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px #0002;
+}
+
+.dermai-image-name {
+  padding: 10px 13px;
+  font-size: 11px;
+  color: #526e72;
+  overflow-wrap: anywhere;
+}
+
+.dermai-empty-state {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #86a09f;
+}
+
+.dermai-empty-state svg {
+  margin-bottom: 12px;
+  color: #77bfb2;
+}
+
+.dermai-empty-state strong {
+  font-size: 13px;
+  color: #416469;
+}
+
+.dermai-empty-state p {
+  font-size: 11px;
+}
+
+.dermai-history-list {
+  display: grid;
+  gap: 12px;
+}
+
+.dermai-history-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #e6efed;
+  padding: 10px;
+  border-radius: 12px;
+  min-width: 0;
+}
+
+.dermai-history-item img {
+  width: 57px;
+  height: 57px;
+  border-radius: 9px;
+  object-fit: cover;
+  background: #edf6f3;
+}
+
+.dermai-history-item > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.dermai-history-item strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.dermai-history-item small {
+  font-size: 10px;
+  color: var(--da-muted);
+}
+
+.dermai-history-status {
+  font-size: 10px;
+  color: #0d8c7e;
+}
+
+.derm-ai-role-welcome {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.derm-ai-role-welcome h2 {
+  font-size: 20px;
+  color: var(--da-dark);
+  margin: 2px 0 8px;
+}
+
+.derm-ai-role-welcome p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--da-muted);
+  margin: 0;
+}
+
+.dermai-role-dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+@media (max-width: 850px) {
+  .dermai-hero {
+    grid-template-columns: 1fr;
+    padding-top: 48px;
+  }
+
+  .dermai-hero-art {
+    min-height: 320px;
+  }
+
+  .dermai-auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dermai-auth-aside {
+    padding: 24px;
+  }
+
+  .dermai-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dermai-topbar {
+    padding: 0 18px;
+  }
+
+  .dermai-main {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 580px) {
+  .dermai-topbar {
+    min-height: 72px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .dermai-brand {
+    font-size: 20px;
+  }
+
+  .dermai-brand-icon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .dermai-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dermai-nav-actions {
+    margin-left: auto;
+  }
+
+  .dermai-nav-actions .dermai-button {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .dermai-user-chip {
+    display: none;
+  }
+
+  .dermai-main {
+    padding: 0 15px;
+  }
+
+  .dermai-hero {
+    padding: 38px 0;
+    gap: 20px;
+  }
+
+  .dermai-hero h1 {
+    font-size: 39px;
+    letter-spacing: -1.4px;
+  }
+
+  .dermai-hero-copy > p {
+    font-size: 14px;
+  }
+
+  .dermai-hero-art {
+    min-height: 290px;
+  }
+
+  .dermai-art-orbit {
+    width: 280px;
+    height: 280px;
+  }
+
+  .orbit-two {
+    width: 225px;
+    height: 225px;
+  }
+
+  .dermai-scan-card {
+    width: 285px;
+    padding: 13px;
+  }
+
+  .dermai-skin-placeholder {
+    height: 175px;
+  }
+
+  .dermai-float-card {
+    font-size: 10px;
+    padding: 9px;
+  }
+
+  .float-top {
+    right: -2px;
+    top: 22px;
+  }
+
+  .float-bottom {
+    left: -2px;
+    bottom: 20px;
+  }
+
+  .dermai-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dermai-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .dermai-footer button {
+    margin-left: 0;
+  }
+
+  .dermai-auth-layout {
+    padding: 25px 0 40px;
+  }
+
+  .dermai-form-panel,
+  .dermai-login-card {
+    padding: 21px;
+  }
+
+  .dermai-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .derm-ai-wide {
+    grid-column: auto;
+  }
+
+  .dermai-stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dermai-stat-card {
+    padding: 16px;
+  }
+
+  .dermai-dashboard-heading h1 {
+    font-size: 29px;
+  }
+
+  .dermai-panel {
+    padding: 17px;
+  }
+
+  .dermai-upload-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .dermai-role-dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .dermai-content-page {
+    padding: 50px 0;
+  }
+}
+
+/* ===== DermAI Crop Workspace Layout Fix ===== */
+
+.dermai-image-preview:has(.dermai-cropper-container) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  overflow: visible;
+  gap: 16px;
+}
+
+.dermai-cropper-container {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 420px;
+  min-height: 420px;
+  flex: 0 0 420px;
+  overflow: hidden;
+  background: #172a30;
+  border-radius: 14px;
+  margin: 0;
+}
+
+.dermai-cropper-container > div {
+  max-width: 100%;
+}
+
+.dermai-crop-controls {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  height: auto;
+  flex: 0 0 auto;
+  gap: 14px;
+  margin: 0;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #dcebe8;
+  border-radius: 12px;
+}
+
+.dermai-crop-controls input[type="range"] {
+  width: 100%;
+  margin: 0;
+}
+
+.dermai-crop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+
+.dermai-crop-actions button {
+  flex: 1 1 130px;
+  min-height: 44px;
+  white-space: normal;
+}
+
+@media (max-width: 580px) {
+  .dermai-cropper-container {
+    height: 280px;
+    min-height: 280px;
+    flex-basis: 280px;
+  }
+
+  .dermai-crop-controls {
+    padding: 12px;
+  }
+
+  .dermai-crop-actions {
+    flex-direction: column;
+  }
+
+  .dermai-crop-actions button {
+    width: 100%;
+    flex: 0 0 auto;
+  }
+}
+/* ===== DermAI Explainable AI Layout Fix ===== */
+
+.dermai-info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  gap: 14px;
+}
+
+.dermai-info-card h4,
+.dermai-info-card p {
+  width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+.dermai-info-card img {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  object-fit: contain;
+  margin: 10px auto;
+  border-radius: 10px;
+}
