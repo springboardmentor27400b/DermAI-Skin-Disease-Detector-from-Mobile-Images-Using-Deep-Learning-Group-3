@@ -34,5 +34,7 @@ Milestone 4 finalizes clinical workflow completeness, reporting, notifications, 
 
 ## 2. Verification Summary
 
-- Executed `verify_milestone4.py` (`6/6 PASSED`): multi-run prediction comparison, protected JSON/CSV report RBAC (`403` unassigned vs `200` assigned), all 4 notification events + mark-read/unread filtering, `/health` & `/admin/system-health` telemetry, and audit trail logging (`CASE_REPORT_GENERATED`, `CLINICAL_REVIEW_SUBMITTED`).
-- Executed `npm run build` in `frontend/` (`0` errors, Vite production bundle clean).
+- Automated suite (`verify_milestone4.py`): **6/6 PASSED** (multi-run prediction comparison, protected JSON/CSV report RBAC `403` unassigned vs `200` assigned, all 4 notification events + mark-read/unread filtering, `/health` & `/admin/system-health` telemetry, and audit trail logging `CASE_REPORT_GENERATED`, `CLINICAL_REVIEW_SUBMITTED`).
+- Manual Docker & Browser Confirmation: **3/3** container endpoint checks (`/health` OK, `/docs` 200, frontend 200 -> **103/103** combined with 100 automated checks) and **10/10** browser workflow checks (Login -> Case -> Upload -> IQA -> Lesion Localization [functional] -> AI Predict -> Grad-CAM -> History -> PDF Report -> Notifications).
+- Frontend production build (`npm run build`): clean Vite bundle (`0` errors).
+- Pending items: Public cloud deployment and PostgreSQL migration remain intentionally pending outside local prototype scope.
