@@ -1,0 +1,82 @@
+# Deny everything by default
+**
+
+# Backend application
+!backend/
+backend/**
+!backend/app/
+backend/app/**
+!backend/app/*.py
+!backend/requirements.docker.txt
+!backend/Dockerfile
+
+# Frontend application
+!frontend/
+frontend/**
+!frontend/src/
+!frontend/src/**
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/Dockerfile
+!frontend/nginx.conf
+
+# Non-checkpoint ML evaluation reports & visualization artifacts
+!training/
+training/**
+!training/outputs/
+training/outputs/**
+!training/outputs/evaluation_summary.json
+!training/outputs/test_classification_report.csv
+!training/outputs/model_comparison/
+training/outputs/model_comparison/**
+!training/outputs/model_comparison/*.json
+!training/outputs/model_comparison/*.csv
+!training/outputs/model_comparison/*.png
+!training/outputs/mobilenet_v3_5epoch/
+training/outputs/mobilenet_v3_5epoch/**
+!training/outputs/mobilenet_v3_5epoch/mobilenet_v3_5epoch_curves.png
+!training/outputs/mobilenet_v3_5epoch/mobilenet_v3_5epoch_history.csv
+!training/outputs/swin_t/
+training/outputs/swin_t/**
+!training/outputs/swin_t/swin_t_curves.png
+!training/outputs/swin_t/swin_t_history.csv
+!training/outputs/experiment1/
+training/outputs/experiment1/**
+!training/outputs/experiment1/experiment1_training_curves.png
+
+# Confidential files
+**/.env
+**/.env.*
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+**/*.pem
+**/*.key
+**/*.pth
+**/*.pt
+**/*.onnx
+
+# Patient data and backups
+**/uploads
+**/uploads/**
+**/backup
+**/backup/**
+**/*backup*
+**/*.bak
+
+# Generated files and dependencies
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/.venv*
+**/.pytest_cache
+**/.git
+**/*.log
+
+docker_recovery/

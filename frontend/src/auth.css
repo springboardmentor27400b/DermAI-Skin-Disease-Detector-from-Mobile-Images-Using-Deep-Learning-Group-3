@@ -1,0 +1,405 @@
+/* ============================================================
+   DermAI — Split-Screen Auth Page Styles
+   ============================================================ */
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+/* ---- Left Branding Panel ---------------------------------- */
+.auth-brand {
+  background: linear-gradient(155deg, #093325 0%, #0e4e3b 40%, #05261c 100%);
+  padding: var(--space-12) var(--space-10);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+/* Subtle geometric mesh background */
+.auth-brand::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(ellipse 65% 50% at 20% 25%, rgba(16, 185, 129, 0.22) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 75%, rgba(16, 185, 129, 0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.auth-brand-grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  pointer-events: none;
+}
+
+.auth-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+}
+.auth-brand-logo span {
+  color: var(--color-accent);
+}
+.auth-brand-logo-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+}
+
+.auth-brand-content {
+  position: relative;
+  z-index: 2;
+  margin: var(--space-8) 0;
+}
+
+.auth-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-4);
+}
+.auth-brand-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.auth-brand-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 2.6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin-bottom: var(--space-4);
+  color: #ffffff;
+}
+.auth-brand-headline span {
+  color: var(--color-accent);
+  display: block;
+}
+
+.auth-brand-desc {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.7;
+  max-width: 440px;
+  margin-bottom: var(--space-6);
+}
+
+/* Medical AI Viewfinder Visual */
+.auth-scanner-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  backdrop-filter: blur(12px);
+  margin-bottom: var(--space-8);
+  max-width: 440px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.auth-scanner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: var(--space-4);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.auth-scanner-status {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #34d399;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.auth-scanner-viewfinder {
+  position: relative;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: var(--radius);
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: var(--space-3);
+  border: 1px dashed rgba(52, 211, 153, 0.3);
+}
+
+.auth-scanner-viewfinder::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #34d399, transparent);
+  box-shadow: 0 0 10px #34d399;
+  animation: scanLine 2.8s ease-in-out infinite;
+}
+
+.auth-scanner-target {
+  width: 56px;
+  height: 56px;
+  border: 2px solid rgba(52, 211, 153, 0.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #34d399;
+}
+
+.auth-scanner-telemetry {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+.auth-scanner-telemetry-item {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.auth-scanner-telemetry-item strong {
+  color: #a7f3d0;
+}
+
+/* Feature Highlights */
+.auth-features-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 440px;
+}
+.auth-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.auth-feature-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+.auth-feature-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+.auth-feature-sub {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.45;
+}
+
+.auth-brand-footer {
+  position: relative;
+  z-index: 2;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.5;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: var(--space-4);
+}
+
+/* ---- Right Authentication Card Panel ---------------------- */
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-8);
+  overflow-y: auto;
+}
+
+.auth-card-container {
+  width: 100%;
+  max-width: 460px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8) var(--space-8);
+  box-shadow: var(--shadow-lg);
+  animation: fadeIn 0.3s ease;
+}
+
+.auth-card-header {
+  margin-bottom: var(--space-6);
+  text-align: center;
+}
+.auth-card-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+}
+.auth-card-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-3);
+}
+
+/* Option 2: Google Section */
+.auth-google-wrapper {
+  margin-bottom: var(--space-2);
+}
+
+.auth-google-config-notice {
+  background: var(--color-surface-subtle);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-2);
+}
+.auth-google-config-title {
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.auth-google-config-desc {
+  color: var(--color-text-3);
+  margin-bottom: var(--space-2);
+  line-height: 1.45;
+}
+.auth-google-config-steps {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #334155;
+  margin-top: var(--space-2);
+}
+
+/* Option 1: DermAI Email/Password Section */
+.auth-section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-2);
+  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.auth-tabs {
+  display: flex;
+  background: var(--color-bg);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-5);
+  border: 1px solid var(--color-border);
+}
+.auth-tab {
+  flex: 1;
+  padding: 0.55rem;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-3);
+  border-radius: var(--radius);
+  transition: all var(--transition-fast);
+  text-align: center;
+  cursor: pointer;
+}
+.auth-tab.active {
+  background: var(--color-surface);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Password Strength Indicator */
+.password-strength {
+  margin-top: 0.35rem;
+}
+.password-strength-bar {
+  display: flex;
+  gap: 4px;
+  height: 4px;
+  margin-bottom: 3px;
+}
+.password-strength-bar span {
+  flex: 1;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  transition: background 0.2s ease;
+}
+.password-strength-bar span.filled-weak   { background: #ef4444; }
+.password-strength-bar span.filled-fair   { background: #f59e0b; }
+.password-strength-bar span.filled-good   { background: #10b981; }
+.password-strength-bar span.filled-strong { background: #059669; }
+
+.password-strength-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-3);
+}
+
+/* Responsive adjustments */
+@media (max-width: 980px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+  .auth-brand {
+    padding: var(--space-8) var(--space-6);
+  }
+  .auth-form-side {
+    padding: var(--space-8) var(--space-4);
+  }
+  .auth-scanner-card {
+    max-width: 100%;
+  }
+}

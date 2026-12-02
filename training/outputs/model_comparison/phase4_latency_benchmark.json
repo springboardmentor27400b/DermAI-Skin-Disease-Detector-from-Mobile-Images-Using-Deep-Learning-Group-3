@@ -1,0 +1,78 @@
+{
+    "hardware_conditions": {
+        "platform": "Windows-10-10.0.19045-SP0",
+        "processor": "Intel64 Family 6 Model 78 Stepping 3, GenuineIntel",
+        "cpu_count": 4,
+        "torch_num_threads": 4,
+        "device": "cpu",
+        "sample_image_resolution": "800x600 JPEG"
+    },
+    "single_image_components_ms": {
+        "iqa": {
+            "mean_ms": 64.39,
+            "median_ms": 61.92,
+            "min_ms": 50.32,
+            "max_ms": 86.65,
+            "iterations": 10
+        },
+        "preprocessing": {
+            "mean_ms": 109.64,
+            "median_ms": 86.18,
+            "min_ms": 66.26,
+            "max_ms": 315.82,
+            "iterations": 10
+        },
+        "lesion_localization": {
+            "mean_ms": 711.35,
+            "median_ms": 293.93,
+            "min_ms": 274.28,
+            "max_ms": 2526.93,
+            "iterations": 10
+        },
+        "efficientnet_b0_single_image_inference": {
+            "mean_ms": 113.7,
+            "median_ms": 113.9,
+            "min_ms": 103.87,
+            "max_ms": 119.13,
+            "iterations": 10
+        }
+    },
+    "api_endpoints_ms": {
+        "post_case_image_upload_full_pipeline": {
+            "mean_ms": 490.96,
+            "median_ms": 413.63,
+            "min_ms": 372.6,
+            "max_ms": 676.61,
+            "iterations": 5
+        },
+        "post_predict_efficientnet_b0": {
+            "mean_ms": 146.8,
+            "median_ms": 144.39,
+            "min_ms": 135.41,
+            "max_ms": 168.58,
+            "iterations": 5
+        },
+        "post_ai_gradcam": {
+            "mean_ms": 562.05,
+            "median_ms": 559.49,
+            "min_ms": 543.05,
+            "max_ms": 597.2,
+            "iterations": 5
+        },
+        "get_ml_experiments": {
+            "mean_ms": 17.82,
+            "median_ms": 17.17,
+            "min_ms": 16.45,
+            "max_ms": 21.09,
+            "iterations": 5
+        },
+        "get_ml_artifact_png": {
+            "mean_ms": 17.11,
+            "median_ms": 17.01,
+            "min_ms": 16.23,
+            "max_ms": 17.82,
+            "iterations": 5
+        }
+    },
+    "batch_vs_single_note": "Batch-16 amortized test-set latency was 297.96 ms/img (EfficientNet-B0) and 196.37 ms/img (MobileNet-V3-Large). Single-image synchronous API latency differs from batch-16 throughput due to per-request tensor setup, Pillow decoding, and HTTP overhead."
+}

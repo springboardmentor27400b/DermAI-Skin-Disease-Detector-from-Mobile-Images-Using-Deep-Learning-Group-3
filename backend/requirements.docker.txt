@@ -1,0 +1,31 @@
+
+# FastAPI backend
+fastapi==0.143.2
+uvicorn[standard]==0.54.0
+
+# Database
+SQLAlchemy==2.1.4
+
+# Validation and file uploads
+pydantic[email]==2.14.1
+python-multipart==0.0.32
+
+# Authentication and security
+python-jose[cryptography]==3.5.0
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1
+google-auth==2.62.0
+requests==2.34.2
+
+# Environment configuration
+python-dotenv==1.2.4
+
+# Image processing and AI
+Pillow==12.3.0
+numpy==2.5.2
+scipy==1.18.1
+
+# CPU-only PyTorch
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+torchvision==0.29.1+cpu

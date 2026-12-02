@@ -1,0 +1,58 @@
+{
+  "split_dir": "C:\\Users\\Mr.Arasu Kumar.S\\Downloads\\DermAI_Milestone1\\DermAI_Milestone1\\outputs\\splits",
+  "total_images": 2298,
+  "splits": {
+    "train": {
+      "images": 1640,
+      "unique_patients": 978,
+      "class_counts": {
+        "BCC": 603,
+        "ACK": 521,
+        "NEV": 174,
+        "SEK": 168,
+        "SCC": 137,
+        "MEL": 37
+      }
+    },
+    "val": {
+      "images": 329,
+      "unique_patients": 198,
+      "class_counts": {
+        "BCC": 121,
+        "ACK": 105,
+        "NEV": 35,
+        "SEK": 33,
+        "SCC": 27,
+        "MEL": 8
+      }
+    },
+    "test": {
+      "images": 329,
+      "unique_patients": 197,
+      "class_counts": {
+        "BCC": 121,
+        "ACK": 104,
+        "NEV": 35,
+        "SEK": 34,
+        "SCC": 28,
+        "MEL": 7
+      }
+    }
+  },
+  "overlaps": {
+    "train_vs_val": {
+      "patient_overlap": 0,
+      "image_overlap": 0
+    },
+    "train_vs_test": {
+      "patient_overlap": 0,
+      "image_overlap": 0
+    },
+    "val_vs_test": {
+      "patient_overlap": 0,
+      "image_overlap": 0
+    }
+  },
+  "missing_images_count": 0,
+  "checks_passed": true
+}

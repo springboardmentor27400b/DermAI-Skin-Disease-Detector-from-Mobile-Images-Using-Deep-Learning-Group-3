@@ -1,0 +1,325 @@
+{
+    "checkpoint_hashes_sha256": {
+        "efficientnet_b0_best.pth": "9259c28fab8195b6fcbe5b8186d295fc50adf3376f66945fe55d1f48b6eb9afe",
+        "mobilenet_v3_5epoch_best.pth": "ed9cf9ca06d7e61816026a9839ea980c3a6d00b5eeee8f4ed10cdc0c1b310473",
+        "mobilenet_v3_interrupted_best.pth": "92a3fea9a27a8d756df6bf9540bc833a1766c5f1287f1892d245c62e1ff9ba74"
+    },
+    "splits": {
+        "train_images": 1640,
+        "val_images": 329,
+        "test_images": 329,
+        "classes": [
+            "ACK",
+            "BCC",
+            "MEL",
+            "NEV",
+            "SCC",
+            "SEK"
+        ]
+    },
+    "efficientnet_b0": {
+        "model": "EfficientNet-B0 Baseline",
+        "test_images": 329,
+        "accuracy": 0.720365,
+        "balanced_accuracy": 0.665078,
+        "macro_precision": 0.66175,
+        "macro_recall": 0.665078,
+        "macro_f1": 0.660591,
+        "weighted_f1": 0.719661,
+        "mcc": 0.625156,
+        "roc_auc_ovr_macro": 0.903442,
+        "roc_auc_ovr_weighted": 0.907719,
+        "confusion_matrix": [
+            [
+                86,
+                9,
+                0,
+                1,
+                4,
+                4
+            ],
+            [
+                19,
+                84,
+                1,
+                5,
+                12,
+                0
+            ],
+            [
+                0,
+                0,
+                4,
+                1,
+                0,
+                2
+            ],
+            [
+                2,
+                0,
+                0,
+                29,
+                0,
+                4
+            ],
+            [
+                6,
+                9,
+                0,
+                0,
+                11,
+                2
+            ],
+            [
+                2,
+                1,
+                1,
+                6,
+                1,
+                23
+            ]
+        ],
+        "per_class": [
+            {
+                "class": "ACK",
+                "support": 104,
+                "precision": 0.747826,
+                "recall": 0.826923,
+                "sensitivity": 0.826923,
+                "specificity": 0.871111,
+                "f1_score": 0.785388,
+                "ovr_roc_auc": 0.919231,
+                "tp": 86,
+                "fp": 29,
+                "fn": 18,
+                "tn": 196
+            },
+            {
+                "class": "BCC",
+                "support": 121,
+                "precision": 0.815534,
+                "recall": 0.694215,
+                "sensitivity": 0.694215,
+                "specificity": 0.908654,
+                "f1_score": 0.75,
+                "ovr_roc_auc": 0.907363,
+                "tp": 84,
+                "fp": 19,
+                "fn": 37,
+                "tn": 189
+            },
+            {
+                "class": "MEL",
+                "support": 7,
+                "precision": 0.666667,
+                "recall": 0.571429,
+                "sensitivity": 0.571429,
+                "specificity": 0.993789,
+                "f1_score": 0.615385,
+                "ovr_roc_auc": 0.932564,
+                "tp": 4,
+                "fp": 2,
+                "fn": 3,
+                "tn": 320
+            },
+            {
+                "class": "NEV",
+                "support": 35,
+                "precision": 0.690476,
+                "recall": 0.828571,
+                "sensitivity": 0.828571,
+                "specificity": 0.955782,
+                "f1_score": 0.753247,
+                "ovr_roc_auc": 0.951506,
+                "tp": 29,
+                "fp": 13,
+                "fn": 6,
+                "tn": 281
+            },
+            {
+                "class": "SCC",
+                "support": 28,
+                "precision": 0.392857,
+                "recall": 0.392857,
+                "sensitivity": 0.392857,
+                "specificity": 0.943522,
+                "f1_score": 0.392857,
+                "ovr_roc_auc": 0.78696,
+                "tp": 11,
+                "fp": 17,
+                "fn": 17,
+                "tn": 284
+            },
+            {
+                "class": "SEK",
+                "support": 34,
+                "precision": 0.657143,
+                "recall": 0.676471,
+                "sensitivity": 0.676471,
+                "specificity": 0.959322,
+                "f1_score": 0.666667,
+                "ovr_roc_auc": 0.923031,
+                "tp": 23,
+                "fp": 12,
+                "fn": 11,
+                "tn": 283
+            }
+        ],
+        "roc_curve_file": "efficientnet_b0_roc_curves.png"
+    },
+    "mobilenet_v3": {
+        "model": "MobileNet-V3-Large (5-Epoch)",
+        "test_images": 329,
+        "accuracy": 0.699088,
+        "balanced_accuracy": 0.651625,
+        "macro_precision": 0.621942,
+        "macro_recall": 0.651625,
+        "macro_f1": 0.619276,
+        "weighted_f1": 0.688403,
+        "mcc": 0.592432,
+        "roc_auc_ovr_macro": 0.917889,
+        "roc_auc_ovr_weighted": 0.906455,
+        "confusion_matrix": [
+            [
+                70,
+                21,
+                2,
+                6,
+                3,
+                2
+            ],
+            [
+                8,
+                102,
+                1,
+                3,
+                6,
+                1
+            ],
+            [
+                0,
+                0,
+                6,
+                0,
+                0,
+                1
+            ],
+            [
+                2,
+                2,
+                0,
+                29,
+                0,
+                2
+            ],
+            [
+                4,
+                18,
+                1,
+                0,
+                5,
+                0
+            ],
+            [
+                1,
+                1,
+                1,
+                11,
+                2,
+                18
+            ]
+        ],
+        "per_class": [
+            {
+                "class": "ACK",
+                "support": 104,
+                "precision": 0.823529,
+                "recall": 0.673077,
+                "sensitivity": 0.673077,
+                "specificity": 0.933333,
+                "f1_score": 0.740741,
+                "ovr_roc_auc": 0.914658,
+                "tp": 70,
+                "fp": 15,
+                "fn": 34,
+                "tn": 210
+            },
+            {
+                "class": "BCC",
+                "support": 121,
+                "precision": 0.708333,
+                "recall": 0.842975,
+                "sensitivity": 0.842975,
+                "specificity": 0.798077,
+                "f1_score": 0.769811,
+                "ovr_roc_auc": 0.89429,
+                "tp": 102,
+                "fp": 42,
+                "fn": 19,
+                "tn": 166
+            },
+            {
+                "class": "MEL",
+                "support": 7,
+                "precision": 0.545455,
+                "recall": 0.857143,
+                "sensitivity": 0.857143,
+                "specificity": 0.984472,
+                "f1_score": 0.666667,
+                "ovr_roc_auc": 0.998669,
+                "tp": 6,
+                "fp": 5,
+                "fn": 1,
+                "tn": 317
+            },
+            {
+                "class": "NEV",
+                "support": 35,
+                "precision": 0.591837,
+                "recall": 0.828571,
+                "sensitivity": 0.828571,
+                "specificity": 0.931973,
+                "f1_score": 0.690476,
+                "ovr_roc_auc": 0.965209,
+                "tp": 29,
+                "fp": 20,
+                "fn": 6,
+                "tn": 274
+            },
+            {
+                "class": "SCC",
+                "support": 28,
+                "precision": 0.3125,
+                "recall": 0.178571,
+                "sensitivity": 0.178571,
+                "specificity": 0.963455,
+                "f1_score": 0.227273,
+                "ovr_roc_auc": 0.809385,
+                "tp": 5,
+                "fp": 11,
+                "fn": 23,
+                "tn": 290
+            },
+            {
+                "class": "SEK",
+                "support": 34,
+                "precision": 0.75,
+                "recall": 0.529412,
+                "sensitivity": 0.529412,
+                "specificity": 0.979661,
+                "f1_score": 0.62069,
+                "ovr_roc_auc": 0.925125,
+                "tp": 18,
+                "fp": 6,
+                "fn": 16,
+                "tn": 289
+            }
+        ],
+        "roc_curve_file": "mobilenet_v3_roc_curves.png"
+    },
+    "notes": [
+        "Rare classes in held-out test split: MEL (n=7), SCC (n=28) limit statistical precision of minority-class metrics.",
+        "Unequal training epoch budgets: EfficientNet-B0 trained up to 10 epochs (best epoch 7); MobileNet-V3-Large trained for 5 epochs on CPU (best epoch 3).",
+        "ResNet-50 remains deferred due to local CPU resource constraints."
+    ]
+}

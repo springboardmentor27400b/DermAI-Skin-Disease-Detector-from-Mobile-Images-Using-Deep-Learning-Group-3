@@ -1,0 +1,58 @@
+{
+    "swin_t": {
+        "model": "Swin-T Vision Transformer (Frozen)",
+        "architecture": "Swin-T (Transformer)",
+        "status": "Evaluated",
+        "training_epochs": 21,
+        "best_epoch": 16,
+        "val_images": 329,
+        "val_accuracy": 0.586626,
+        "val_macro_f1": 0.534278,
+        "test_images": 329,
+        "accuracy": 0.610942,
+        "balanced_accuracy": 0.608814,
+        "macro_precision": 0.533887,
+        "macro_recall": 0.608814,
+        "macro_f1": 0.543036,
+        "weighted_f1": 0.627233,
+        "mcc": 0.500957,
+        "roc_auc_ovr_macro": 0.873096,
+        "roc_auc_ovr_weighted": 0.874166,
+        "num_parameters": 27523968,
+        "checkpoint_size_mb": 105.28,
+        "latency_ms_per_image": 425.05,
+        "training_duration_seconds": 1043.52
+    },
+    "ensemble": {
+        "model": "Validation-Weighted Soft Ensemble",
+        "architecture": "EffNet-B0 + MV3 + Swin-T",
+        "status": "Evaluated",
+        "weights": {
+            "efficientnet_b0": 0.3676,
+            "mobilenet_v3": 0.3342,
+            "swin_t": 0.2982
+        },
+        "val_images": 329,
+        "val_accuracy": 0.714286,
+        "val_macro_f1": 0.640313,
+        "test_images": 329,
+        "accuracy": 0.723404,
+        "balanced_accuracy": 0.691519,
+        "macro_precision": 0.680783,
+        "macro_recall": 0.691519,
+        "macro_f1": 0.684446,
+        "weighted_f1": 0.720092,
+        "mcc": 0.624979,
+        "roc_auc_ovr_macro": 0.930287,
+        "roc_auc_ovr_weighted": 0.923966,
+        "num_parameters": 35748920,
+        "checkpoint_size_mb": 137.14,
+        "latency_ms_per_image": 919.374
+    },
+    "hyperparameter_experiments": {
+        "baseline_val_macro_f1": 0.658643,
+        "experiment1_val_macro_f1": 0.601906,
+        "experiment2_val_macro_f1": 0.5212,
+        "experiment3_val_macro_f1": 0.4305
+    }
+}

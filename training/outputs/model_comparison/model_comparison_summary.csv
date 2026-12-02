@@ -1,0 +1,3 @@
+model_key,model,architecture,status,training_epochs,best_epoch,val_images,val_accuracy,val_macro_f1,test_images,accuracy,macro_f1,weighted_f1,num_parameters,checkpoint_size_mb,latency_ms_per_image,training_duration_seconds
+efficientnet_b0,EfficientNet-B0 Baseline,EfficientNet-B0,Evaluated,10,7,329,0.711246,0.658643,329,0.720365,0.660591,0.719661,4015234,15.6,297.956,
+mobilenet_v3,MobileNet-V3-Large (5-Epoch),MobileNet-V3-Large,Evaluated,5,3,329,0.677812,0.598861,329,0.699088,0.619276,0.688403,4209718,16.26,196.368,3599.11

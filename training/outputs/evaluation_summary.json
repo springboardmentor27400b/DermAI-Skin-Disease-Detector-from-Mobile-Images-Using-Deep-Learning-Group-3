@@ -1,0 +1,15 @@
+{
+    "model": "EfficientNet-B0",
+    "test_images": 329,
+    "accuracy": 0.7203647416413373,
+    "macro_f1": 0.6605905510015099,
+    "weighted_f1": 0.7196606706224894,
+    "classes": [
+        "ACK",
+        "BCC",
+        "MEL",
+        "NEV",
+        "SCC",
+        "SEK"
+    ]
+}

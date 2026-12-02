@@ -1,0 +1,60 @@
+
+/* DermAI Clinician Dashboard enhancements */
+
+.clinical-analytics-grid > .metric-card-box {
+  border-radius: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clinical-analytics-grid > .metric-card-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.clinical-analytics-grid h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.metric-card-box table {
+  width: 100%;
+}
+
+.metric-card-box table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.metric-card-box table tbody tr:hover {
+  background-color: rgba(148, 163, 184, 0.08);
+}
+
+.metric-card-box table button {
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.metric-card-box table button:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+  .clinical-analytics-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .clinical-analytics-grid > .metric-card-box {
+    padding: 1rem !important;
+  }
+
+  .metric-card-box table {
+    min-width: 540px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clinical-analytics-grid > .metric-card-box,
+  .metric-card-box table button {
+    transition: none;
+  }
+}

@@ -1,0 +1,142 @@
+DERMAI METADATA & DATASET EDA
+=============================================
+Rows: 2298
+Columns: 26
+Unique image IDs: 2298 (duplicates: 0)
+Unique patient IDs: 1373
+Invalid disease labels: []
+
+PATIENT-LEVEL AGGREGATE STATISTICS
+{
+  "unique_patients": 1373,
+  "total_images": 2298,
+  "avg_images_per_patient": 1.674,
+  "median_images_per_patient": 1.0,
+  "max_images_per_patient": 10,
+  "patients_with_multiple_images": 544,
+  "patients_with_single_image": 829
+}
+
+CLASS IMBALANCE ANALYSIS
+{
+  "majority_class": "BCC",
+  "majority_count": 845,
+  "minority_class": "MEL",
+  "minority_count": 52,
+  "imbalance_ratio": 16.25,
+  "invalid_labels": []
+}
+
+MISSING VALUES
+             column  missing_count  missing_percentage
+  background_mother            822               35.77
+  background_father            818               35.60
+          pesticide            804               34.99
+             gender            804               34.99
+              drink            804               34.99
+              smoke            804               34.99
+skin_cancer_history            804               34.99
+  has_sewage_system            804               34.99
+    has_piped_water            804               34.99
+     cancer_history            804               34.99
+         diameter_1            804               34.99
+         diameter_2            804               34.99
+        fitspatrick            804               34.99
+         patient_id              0                0.00
+                age              0                0.00
+          lesion_id              0                0.00
+             region              0                0.00
+         diagnostic              0                0.00
+               itch              0                0.00
+               grew              0                0.00
+               hurt              0                0.00
+            changed              0                0.00
+              bleed              0                0.00
+          elevation              0                0.00
+             img_id              0                0.00
+            biopsed              0                0.00
+
+DIAGNOSTIC CLASS DISTRIBUTION
+diagnostic  records  percentage
+       BCC      845       36.77
+       ACK      730       31.77
+       NEV      244       10.62
+       SEK      235       10.23
+       SCC      192        8.36
+       MEL       52        2.26
+
+AGE SUMMARY
+count    2298.000000
+mean       60.464752
+std        15.894866
+min         6.000000
+25%        52.000000
+50%        62.000000
+75%        72.000000
+max        94.000000
+
+IMAGE QUALITY & FORMAT SUMMARY
+{
+  "image_dir": "C:\\Users\\Mr.Arasu Kumar.S\\OneDrive\\Documents\\Downloads\\PAD-UFES-20\\images\\extracted",
+  "total_expected_images": 2298,
+  "total_files_found_in_dir": 2298,
+  "readable_images": 2298,
+  "missing_images_count": 0,
+  "corrupted_images_count": 0,
+  "formats": {
+    "PNG": 2298
+  },
+  "color_modes": {
+    "RGB": 858,
+    "RGBA": 1440
+  },
+  "width_min": 147,
+  "width_max": 3474,
+  "width_median": 779.5,
+  "height_min": 147,
+  "height_max": 3476,
+  "height_median": 779.5,
+  "top_resolutions": [
+    {
+      "resolution": "750x750",
+      "count": 75
+    },
+    {
+      "resolution": "640x640",
+      "count": 40
+    },
+    {
+      "resolution": "1242x1242",
+      "count": 17
+    },
+    {
+      "resolution": "1125x1125",
+      "count": 10
+    },
+    {
+      "resolution": "2268x2268",
+      "count": 6
+    },
+    {
+      "resolution": "534x534",
+      "count": 6
+    },
+    {
+      "resolution": "433x433",
+      "count": 6
+    },
+    {
+      "resolution": "542x542",
+      "count": 6
+    },
+    {
+      "resolution": "751x751",
+      "count": 5
+    },
+    {
+      "resolution": "502x502",
+      "count": 5
+    }
+  ],
+  "corrupted_examples": []
+}

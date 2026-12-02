@@ -1,0 +1,43 @@
+
+# Exclude everything by default
+**
+
+# Backend application
+!backend/
+!backend/app/
+!backend/app/*.py
+!backend/requirements.docker.txt
+!backend/Dockerfile
+
+# Frontend application
+!frontend/
+!frontend/src/
+!frontend/src/**
+!frontend/public/
+!frontend/public/**
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/Dockerfile
+!frontend/nginx.conf
+
+# Always exclude confidential and generated files
+**/.env
+**/.env.*
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite3
+**/*.pem
+**/*.key
+**/*.pth
+**/*.pt
+**/uploads
+**/backup
+**/node_modules
+**/__pycache__
+**/.venv*
+**/.git
+**/*.bak
+**/*backup*

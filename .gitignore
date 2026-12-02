@@ -1,0 +1,65 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Patient images and uploads
+uploads/
+
+# Backups
+backup/
+database_backup*/
+*backup*
+
+# Trained AI models and heavy training artifacts (keep training scripts & aggregate reports/charts trackable)
+*.pth
+*.pt
+*.onnx
+*.npz
+splits/
+**/test_predictions*.csv
+training/outputs/archived_interrupted_mobilenet_v3/
+training/outputs/resnet50/
+
+# Python environment
+.venv*/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Frontend dependencies
+node_modules/
+dist/
+
+# Logs
+*.log
+
+# Editor files
+.vscode/
+.idea/
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+/docker_recovery/
+
+# Local testing and recovery files
+/backend/test_skin.jpg
+/backend/test_skin.png
+/backend/gradcam_output.png
+/Dockerfile.context-audit
+/docker-compose.recovery.yml
+/docker-compose.dataset.yml
+/recover_dermai.py

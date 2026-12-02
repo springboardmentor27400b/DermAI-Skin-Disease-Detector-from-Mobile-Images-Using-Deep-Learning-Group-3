@@ -1,0 +1,88 @@
+{
+  "total_rows": 2298,
+  "total_columns": 26,
+  "unique_image_ids": 2298,
+  "duplicate_image_ids": 0,
+  "invalid_disease_labels": [],
+  "patient_level_stats": {
+    "unique_patients": 1373,
+    "total_images": 2298,
+    "avg_images_per_patient": 1.674,
+    "median_images_per_patient": 1.0,
+    "max_images_per_patient": 10,
+    "patients_with_multiple_images": 544,
+    "patients_with_single_image": 829
+  },
+  "class_imbalance": {
+    "majority_class": "BCC",
+    "majority_count": 845,
+    "minority_class": "MEL",
+    "minority_count": 52,
+    "imbalance_ratio": 16.25,
+    "invalid_labels": []
+  },
+  "image_quality": {
+    "image_dir": "C:\\Users\\Mr.Arasu Kumar.S\\OneDrive\\Documents\\Downloads\\PAD-UFES-20\\images\\extracted",
+    "total_expected_images": 2298,
+    "total_files_found_in_dir": 2298,
+    "readable_images": 2298,
+    "missing_images_count": 0,
+    "corrupted_images_count": 0,
+    "formats": {
+      "PNG": 2298
+    },
+    "color_modes": {
+      "RGB": 858,
+      "RGBA": 1440
+    },
+    "width_min": 147,
+    "width_max": 3474,
+    "width_median": 779.5,
+    "height_min": 147,
+    "height_max": 3476,
+    "height_median": 779.5,
+    "top_resolutions": [
+      {
+        "resolution": "750x750",
+        "count": 75
+      },
+      {
+        "resolution": "640x640",
+        "count": 40
+      },
+      {
+        "resolution": "1242x1242",
+        "count": 17
+      },
+      {
+        "resolution": "1125x1125",
+        "count": 10
+      },
+      {
+        "resolution": "2268x2268",
+        "count": 6
+      },
+      {
+        "resolution": "534x534",
+        "count": 6
+      },
+      {
+        "resolution": "433x433",
+        "count": 6
+      },
+      {
+        "resolution": "542x542",
+        "count": 6
+      },
+      {
+        "resolution": "751x751",
+        "count": 5
+      },
+      {
+        "resolution": "502x502",
+        "count": 5
+      }
+    ],
+    "corrupted_examples": []
+  }
+}

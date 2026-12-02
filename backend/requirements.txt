@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic[email]
+python-multipart
+python-jose[cryptography]
+# passlib with bcrypt — pin bcrypt<4.1 to avoid the passlib compatibility warning
+passlib[bcrypt]
+bcrypt==4.0.1
+Pillow
+python-dotenv
+# Google OAuth token verification (optional — needed for /auth/google endpoint)
+google-auth
