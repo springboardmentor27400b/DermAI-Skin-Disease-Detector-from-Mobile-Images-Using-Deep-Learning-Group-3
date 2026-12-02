@@ -2,7 +2,9 @@
 
 > **Medical Safety Disclaimer:** DermAI is a **research, screening, and clinical decision-support prototype**. It is **not** an autonomous medical diagnosis system and does not replace qualified dermatological evaluation. Always consult a licensed healthcare professional for any skin concern.
 
----
+---DEPLOYMENT ---------
+https://dermai-weld.vercel.app/
+---USE THIS  LINK TO  CHECK MY PROJECT------------------------------------- 
 
 ## Overview
 
