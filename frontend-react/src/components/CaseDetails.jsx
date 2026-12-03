@@ -74,6 +74,86 @@ export function buildOverrideQuery(overrideGate, overrideReason) {
   return `&override_quality_gate=true&override_reason=${encodeURIComponent(cleanReason)}`
 }
 
+function normalizeOptionalClinicalValue(value) {
+  if (typeof value !== 'string') return ''
+  const trimmed = value.trim()
+  if (!trimmed || trimmed.toLowerCase() === 'none') return ''
+  return trimmed
+}
+
+function parseClinicianReportNotes(rawNotes) {
+  if (typeof rawNotes !== 'string') {
+    return { findings: '', impression: '' }
+  }
+  const trimmed = rawNotes.trim()
+  if (!trimmed) {
+    return { findings: '', impression: '' }
+  }
+
+  const findingsMarker = 'Clinical Findings:'
+  const impressionMarkers = [
+    'Clinical Impression & Evaluation Notes:',
+    'Clinical Impression:',
+  ]
+
+  const findingsIdx = trimmed.indexOf(findingsMarker)
+  let impressionIdx = -1
+  let matchedImpressionMarker = ''
+  for (const marker of impressionMarkers) {
+    const idx = trimmed.indexOf(marker)
+    if (idx !== -1 && (impressionIdx === -1 || idx < impressionIdx)) {
+      impressionIdx = idx
+      matchedImpressionMarker = marker
+    }
+  }
+
+  if (findingsIdx !== -1) {
+    const findingsStart = findingsIdx + findingsMarker.length
+    if (impressionIdx !== -1 && impressionIdx > findingsIdx) {
+      const findings = trimmed.slice(findingsStart, impressionIdx).trim()
+      const impression = trimmed.slice(impressionIdx + matchedImpressionMarker.length).trim()
+      return { findings, impression }
+    }
+    const findings = trimmed.slice(findingsStart).trim()
+    const leadingText = findingsIdx > 0 ? trimmed.slice(0, findingsIdx).trim() : ''
+    return { findings, impression: leadingText }
+  }
+
+  if (impressionIdx !== -1) {
+    const leadingText = impressionIdx > 0 ? trimmed.slice(0, impressionIdx).trim() : ''
+    const impressionBody = trimmed.slice(impressionIdx + matchedImpressionMarker.length).trim()
+    const impression = [leadingText, impressionBody].filter(Boolean).join('\n\n')
+    return { findings: '', impression }
+  }
+
+  // Fallback preserves legacy or unstructured clinician notes without dropping content.
+  return { findings: '', impression: trimmed }
+}
+
+function buildClinicianReviewState(caseData) {
+  const { findings, impression } = parseClinicianReportNotes(caseData?.clinician_notes)
+  const followUpDate = normalizeOptionalClinicalValue(caseData?.follow_up_date)
+  const followUpStatus = normalizeOptionalClinicalValue(caseData?.follow_up_status)
+  const hasFollowUpDate = Boolean(followUpDate)
+  const hasFollowUpStatus = Boolean(followUpStatus)
+  const rawAssigned = typeof caseData?.assigned_clinician_name === 'string'
+    ? caseData.assigned_clinician_name.trim()
+    : ''
+  const assignedClinicianName = rawAssigned || 'Unassigned'
+  const hasReport = Boolean(findings || impression || hasFollowUpDate || hasFollowUpStatus)
+
+  return {
+    findings,
+    impression,
+    followUpDate,
+    hasFollowUpDate,
+    followUpStatus,
+    hasFollowUpStatus,
+    assignedClinicianName,
+    hasReport,
+  }
+}
+
 /**
  * mergePredictionState (Module 8 - Phase 8.3C.4)
  * ============================================================================
@@ -3254,26 +3334,51 @@ export default function CaseDetails({
               )}
             </div>
 
-            {/* Clinician Review & Follow-up (if present) */}
-            {(caseData?.clinician_notes || (caseData?.follow_up_date && caseData?.follow_up_date !== 'none')) && (
-              <div className="case-section-block clinician-section-block">
-                <div className="case-section-header">
-                  <h4 className="case-section-heading">Dermatologist Review & Next Steps</h4>
+            {/* Clinician Review & Follow-up */}
+            {(() => {
+              const reviewState = buildClinicianReviewState(caseData)
+              return (
+                <div className="case-section-block clinician-section-block">
+                  <div className="case-section-header">
+                    <h4 className="case-section-heading">Dermatologist Review & Next Steps</h4>
+                    <span className="case-note-meta">
+                      Assigned Clinician: {reviewState.assignedClinicianName}
+                    </span>
+                  </div>
+                  {!reviewState.hasReport ? (
+                    <div className="case-notes-empty">
+                      <span>Awaiting clinician review.</span>
+                    </div>
+                  ) : (
+                    <>
+                      {reviewState.findings && (
+                        <div className="case-notes-card-body clinician-notes">
+                          <span className="followup-label">Clinical Findings</span>
+                          <p>{reviewState.findings}</p>
+                        </div>
+                      )}
+                      {reviewState.impression && (
+                        <div className="case-notes-card-body clinician-notes">
+                          <span className="followup-label">Clinical Impression &amp; Evaluation Notes</span>
+                          <p>{reviewState.impression}</p>
+                        </div>
+                      )}
+                      {(reviewState.hasFollowUpDate || reviewState.hasFollowUpStatus) && (
+                        <div className="followup-info-row">
+                          <span className="followup-label">Follow-up:</span>
+                          {reviewState.hasFollowUpDate && (
+                            <span className="followup-val font-semibold">{reviewState.followUpDate}</span>
+                          )}
+                          {reviewState.hasFollowUpStatus && (
+                            <span className="followup-status-tag">Status: {reviewState.followUpStatus}</span>
+                          )}
+                        </div>
+                      )}
+                    </>
+                  )}
                 </div>
-                {caseData.clinician_notes && (
-                  <div className="case-notes-card-body clinician-notes">
-                    <p>{caseData.clinician_notes}</p>
-                  </div>
-                )}
-                {caseData.follow_up_date && (
-                  <div className="followup-info-row">
-                    <span className="followup-label">Follow-up:</span>
-                    <span className="followup-val font-semibold">{caseData.follow_up_date}</span>
-                    <span className="followup-status-tag">Status: {caseData.follow_up_status || 'scheduled'}</span>
-                  </div>
-                )}
-              </div>
-            )}
+              )
+            })()}
           </div>
         </div>
       )}
