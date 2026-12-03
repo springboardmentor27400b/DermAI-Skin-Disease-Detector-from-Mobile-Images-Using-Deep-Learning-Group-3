@@ -326,6 +326,47 @@ def test_cli_admin_provisioning_and_promotion_prevention(client):
 # Fix 5 — Image Upload Authentication Protection Tests
 # =============================================================================
 
+
+def test_cli_admin_provisioning_rolls_back_when_audit_log_fails(client):
+    """An audit-log insert failure must also roll back the new Admin."""
+    from cli.create_admin import provision_admin
+    from sqlalchemy import event
+
+    get_db_override = client.app.dependency_overrides[get_db]
+    db_gen = get_db_override()
+    db = next(db_gen)
+
+    def reject_audit_insert(mapper, connection, target):
+        raise RuntimeError("Simulated audit log insert failure")
+
+    event.listen(AuditLog, "before_insert", reject_audit_insert)
+
+    try:
+        with pytest.raises(RuntimeError, match="Simulated audit log insert failure"):
+            provision_admin(
+                email="rollback.admin@dermai.org",
+                password="StrongAdminPassword123!",
+                full_name="Rollback Test Administrator",
+                db_session=db,
+            )
+
+        remaining_admin = (
+            db.query(User)
+            .filter(User.email == "rollback.admin@dermai.org")
+            .first()
+        )
+        assert remaining_admin is None, (
+            "Admin record remained after audit-log failure; rollback did not work."
+        )
+
+    finally:
+        event.remove(AuditLog, "before_insert", reject_audit_insert)
+        try:
+            next(db_gen)
+        except StopIteration:
+            pass
+
+
 def test_image_upload_requires_authentication(client):
     """
     Verifies that /api/v1/images/upload requires active authenticated user.

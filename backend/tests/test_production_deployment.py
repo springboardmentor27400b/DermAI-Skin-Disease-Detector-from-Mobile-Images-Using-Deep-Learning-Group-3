@@ -6,11 +6,14 @@ synthetic database errors, and mocked network operations. Zero external cloud
 or real patient database access.
 """
 
+import email
 import io
 import os
 import sys
 import tempfile
 import time
+import urllib.request
+import urllib.response
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -23,7 +26,11 @@ from download_model import (
     EXACT_EXPECTED_BYTES,
     MIN_ALLOWED_BYTES,
     MAX_ALLOWED_BYTES,
+    ROLLBACK_EXPECTED_SHA256,
+    ROLLBACK_EXACT_EXPECTED_BYTES,
+    provision_all_models,
     provision_production_model,
+    provision_rollback_model,
 )
 import predict
 
@@ -69,6 +76,16 @@ def test_https_only_model_url_validation(tmp_path, monkeypatch):
     assert exit_code == 1
 
 
+def _mock_opener(return_value=None, side_effect=None):
+    """Build a mocked OpenerDirector instance whose .open() returns the provided response or side_effect."""
+    opener = MagicMock()
+    if side_effect is not None:
+        opener.open.side_effect = side_effect
+    else:
+        opener.open.return_value = return_value
+    return opener
+
+
 def test_download_size_bounds_validation(tmp_path, monkeypatch):
     """4. Verify downloads outside 40 MB - 55 MB bounds are rejected."""
     monkeypatch.setattr("download_model.MODEL_DIR", tmp_path)
@@ -77,14 +94,14 @@ def test_download_size_bounds_validation(tmp_path, monkeypatch):
     mock_resp.headers = {"Content-Length": "1000"}
     monkeypatch.setenv("MODEL_DOWNLOAD_URL", "https://artifacts.example.com/best_model.pth")
 
-    with patch("urllib.request.urlopen", return_value=mock_resp):
+    with patch("download_model._build_https_opener", return_value=_mock_opener(return_value=mock_resp)):
         exit_code = provision_production_model()
         assert exit_code == 1
 
     # Sub-test 4b: Payload too large (> 55 MB)
     mock_resp_large = MagicMock()
     mock_resp_large.headers = {"Content-Length": "100000000"}
-    with patch("urllib.request.urlopen", return_value=mock_resp_large):
+    with patch("download_model._build_https_opener", return_value=_mock_opener(return_value=mock_resp_large)):
         exit_code = provision_production_model()
         assert exit_code == 1
 
@@ -107,7 +124,7 @@ def test_sha256_mismatch_and_tempfile_cleanup(tmp_path, monkeypatch):
     mock_resp.__enter__ = lambda s: mock_resp
     mock_resp.__exit__ = lambda s, *a: None
 
-    with patch("urllib.request.urlopen", return_value=mock_resp):
+    with patch("download_model._build_https_opener", return_value=_mock_opener(return_value=mock_resp)):
         exit_code = provision_production_model()
         assert exit_code == 1
         # Target model must not be activated
@@ -134,7 +151,7 @@ def test_successful_atomic_model_replacement(tmp_path, monkeypatch):
     mock_resp.__enter__ = lambda s: mock_resp
     mock_resp.__exit__ = lambda s, *a: None
 
-    with patch("urllib.request.urlopen", return_value=mock_resp), \
+    with patch("download_model._build_https_opener", return_value=_mock_opener(return_value=mock_resp)), \
          patch("hashlib.sha256") as mock_hasher_cls, \
          patch("download_model.validate_deployment_preflight", return_value={"preflight_passed": True}):
 
@@ -441,3 +458,540 @@ def test_preflight_passes_with_isolated_mock_checkpoint(tmp_path, monkeypatch):
     assert result["checks"]["sha256_verified"] is True
     assert result["checks"]["classes_verified"] is True
     assert result["checks"]["input_resolution_verified"] is True
+
+
+# -----------------------------------------------------------------------------
+# 16. Optional Rollback Checkpoint Provisioning & Isolation Tests
+# -----------------------------------------------------------------------------
+
+def test_rollback_https_only_url_validation(tmp_path, monkeypatch):
+    """16a. Verify insecure HTTP ROLLBACK_MODEL_DOWNLOAD_URL is strictly rejected."""
+    monkeypatch.setattr("download_model.MODEL_DIR", tmp_path)
+    monkeypatch.setenv("ROLLBACK_MODEL_DOWNLOAD_URL", "http://insecure.example.com/resnet18_weighted.pth")
+    exit_code = provision_rollback_model()
+    assert exit_code == 1
+    assert not (tmp_path / "resnet18_weighted.pth").exists()
+    assert list(tmp_path.glob("*.tmp")) == []
+
+
+def test_rollback_download_size_bounds_and_exact_size_validation(tmp_path, monkeypatch):
+    """16b. Verify rollback download rejects out-of-bounds Content-Length and exact byte mismatches with cleanup."""
+    monkeypatch.setattr("download_model.MODEL_DIR", tmp_path)
+    monkeypatch.setenv("ROLLBACK_MODEL_DOWNLOAD_URL", "https://artifacts.example.com/resnet18_weighted.pth")
+
+    # Sub-test 1: Invalid Content-Length (< MIN_ALLOWED_BYTES) cleans up temp file
+    mock_small_hdr = MagicMock()
+    mock_small_hdr.headers = {"Content-Length": "1024"}
+    mock_small_hdr.__enter__ = lambda s: mock_small_hdr
+    mock_small_hdr.__exit__ = lambda s, *a: None
+
+    with patch("download_model._build_https_opener", return_value=_mock_opener(return_value=mock_small_hdr)):
+        assert provision_rollback_model() == 1
+        assert list(tmp_path.glob("*.tmp")) == []
+
+    # Sub-test 2: Actual streamed payload byte count mismatch cleans up temp file
+    fake_stream = io.BytesIO(b"z" * 128)
+    mock_mismatch = MagicMock()
+    mock_mismatch.headers = {}
+    mock_mismatch.read = fake_stream.read
+    mock_mismatch.__enter__ = lambda s: mock_mismatch
+    mock_mismatch.__exit__ = lambda s, *a: None
+
+    with patch("download_model._build_https_opener", return_value=_mock_opener(return_value=mock_mismatch)):
+        assert provision_rollback_model() == 1
+        assert not (tmp_path / "resnet18_weighted.pth").exists()
+        assert list(tmp_path.glob("*.tmp")) == []
+
+
+def test_rollback_sha256_mismatch_cleans_up_tempfile_and_preserves_production(tmp_path, monkeypatch):
+    """16c. Verify rollback SHA-256 mismatch unlinks temp files and never modifies best_model.pth."""
+    prod_file = tmp_path / "best_model.pth"
+    prod_file.write_bytes(b"prod_checkpoint_intact")
+    rb_file = tmp_path / "resnet18_weighted.pth"
+
+    monkeypatch.setattr("download_model.MODEL_DIR", tmp_path)
+    monkeypatch.setattr("download_model.ROLLBACK_EXACT_EXPECTED_BYTES", 2048)
+    monkeypatch.setattr("download_model.MIN_ALLOWED_BYTES", 512)
+    monkeypatch.setenv("ROLLBACK_MODEL_DOWNLOAD_URL", "https://artifacts.example.com/resnet18_weighted.pth")
+
+    fake_stream = io.BytesIO(b"bad_rollback_payload_" * 100)
+    payload_bytes = fake_stream.getvalue()[:2048]
+    fake_stream = io.BytesIO(payload_bytes)
+    mock_resp = MagicMock()
+    mock_resp.headers = {"Content-Length": str(len(payload_bytes))}
+    mock_resp.read = fake_stream.read
+    mock_resp.__enter__ = lambda s: mock_resp
+    mock_resp.__exit__ = lambda s, *a: None
+
+    with patch("download_model._build_https_opener", return_value=_mock_opener(return_value=mock_resp)):
+        assert provision_rollback_model() == 1
+        assert not rb_file.exists()
+        assert list(tmp_path.glob("*.tmp")) == []
+        assert prod_file.read_bytes() == b"prod_checkpoint_intact"
+
+
+def test_rollback_successful_atomic_provisioning_and_no_secret_logging(tmp_path, monkeypatch, capsys):
+    """16d. Verify valid rollback checkpoint atomic placement, bearer header isolation, and zero secret logs."""
+    prod_file = tmp_path / "best_model.pth"
+    prod_file.write_bytes(b"prod_checkpoint_intact")
+    rb_file = tmp_path / "resnet18_weighted.pth"
+
+    monkeypatch.setattr("download_model.MODEL_DIR", tmp_path)
+    monkeypatch.setattr("download_model.ROLLBACK_EXACT_EXPECTED_BYTES", 65536)
+    monkeypatch.setattr("download_model.MIN_ALLOWED_BYTES", 1000)
+    monkeypatch.setenv(
+        "ROLLBACK_MODEL_DOWNLOAD_URL",
+        "https://artifacts.example.com/private/resnet18_weighted.pth?sig=TOP_SECRET_QUERY_SIG",
+    )
+    monkeypatch.setenv("ROLLBACK_MODEL_STORAGE_TOKEN", "hf_super_secret_rollback_token_value")
+
+    mock_resp = MagicMock()
+    mock_resp.headers = {"Content-Length": "65536"}
+    mock_resp.read = MagicMock(side_effect=[b"r" * 65536, b""])
+    mock_resp.__enter__ = lambda s: mock_resp
+    mock_resp.__exit__ = lambda s, *a: None
+
+    captured_requests = []
+
+    def fake_open(req, timeout=30.0):
+        captured_requests.append(req)
+        return mock_resp
+
+    with patch("download_model._build_https_opener", return_value=_mock_opener(side_effect=fake_open)), \
+         patch("hashlib.sha256") as mock_hasher_cls, \
+         patch("download_model.validate_deployment_preflight", return_value={"preflight_passed": True}):
+
+        mock_hasher = MagicMock()
+        mock_hasher.hexdigest.return_value = ROLLBACK_EXPECTED_SHA256
+        mock_hasher_cls.return_value = mock_hasher
+
+        exit_code = provision_rollback_model()
+        assert exit_code == 0
+        assert rb_file.is_file()
+        assert list(tmp_path.glob("*.tmp")) == []
+        assert prod_file.read_bytes() == b"prod_checkpoint_intact"
+        assert captured_requests[0].headers.get("Authorization") == "Bearer hf_super_secret_rollback_token_value"
+
+    captured = capsys.readouterr()
+    combined_logs = captured.out + captured.err
+    assert "hf_super_secret_rollback_token_value" not in combined_logs
+    assert "TOP_SECRET_QUERY_SIG" not in combined_logs
+
+
+def test_rollback_existing_valid_checkpoint_not_overwritten(tmp_path, monkeypatch):
+    """16e. Existing valid rollback checkpoint is preserved without re-downloading."""
+    rb_file = tmp_path / "resnet18_weighted.pth"
+    rb_file.write_bytes(b"existing_valid_rollback")
+
+    monkeypatch.setattr("download_model.MODEL_DIR", tmp_path)
+    monkeypatch.setattr("download_model.compute_sha256", lambda p: ROLLBACK_EXPECTED_SHA256)
+    monkeypatch.setattr("download_model.ROLLBACK_EXACT_EXPECTED_BYTES", len(b"existing_valid_rollback"))
+    monkeypatch.setattr("download_model.validate_deployment_preflight", lambda v: {"preflight_passed": True})
+    monkeypatch.setenv("ROLLBACK_MODEL_DOWNLOAD_URL", "https://artifacts.example.com/resnet18_weighted.pth")
+
+    mock_opener = _mock_opener(side_effect=AssertionError("Must not download when valid checkpoint exists"))
+    with patch("download_model._build_https_opener", return_value=mock_opener):
+        exit_code = provision_rollback_model()
+        assert exit_code == 0
+        assert rb_file.read_bytes() == b"existing_valid_rollback"
+        assert not mock_opener.open.called
+
+
+def test_optional_rollback_failure_does_not_block_production_startup(monkeypatch, capsys):
+    """16f. Optional rollback provisioning failure logs warning and preserves exit 0 when production succeeds."""
+    monkeypatch.setattr("download_model.provision_production_model", lambda: 0)
+    monkeypatch.setattr("download_model.provision_rollback_model", lambda: 1)
+
+    assert provision_all_models() == 0
+    err_out = capsys.readouterr().err
+    assert "Warning" in err_out
+    assert "Production startup will continue unaffected" in err_out
+
+    # Production failure must still halt startup
+    monkeypatch.setattr("download_model.provision_production_model", lambda: 1)
+    assert provision_all_models() == 1
+
+
+# -----------------------------------------------------------------------------
+# 17. Dedicated HTTPS Redirect Security Tests
+# -----------------------------------------------------------------------------
+
+class _FakeHTTPStream(io.BytesIO):
+    """BytesIO wrapper providing the .msg attribute expected by urllib's HTTPErrorProcessor."""
+
+    def __init__(self, data: bytes, msg: str):
+        super().__init__(data)
+        self.msg = msg
+
+
+def _build_mock_urllib_response(url: str, code: int, raw_headers: str, body: bytes = b""):
+    """Construct a stdlib-compatible addinfourl response for mocked HTTPSHandler.https_open tests."""
+    hdrs = email.message_from_string(raw_headers)
+    msg = "Found" if 300 <= code < 400 else "OK"
+    return urllib.response.addinfourl(_FakeHTTPStream(body, msg), hdrs, url, code=code)
+
+
+def test_https_to_http_redirect_rejected_without_leak(tmp_path, monkeypatch, capsys):
+    """17a. Dedicated opener rejects HTTPS -> HTTP redirects, cleans up temp files, and logs no secrets."""
+    monkeypatch.setattr("download_model.MODEL_DIR", tmp_path)
+    monkeypatch.setenv(
+        "MODEL_DOWNLOAD_URL",
+        "https://huggingface.co/private/best_model.pth?sig=ORIG_SECRET_SIG",
+    )
+    monkeypatch.setenv("MODEL_STORAGE_TOKEN", "hf_redirect_downgrade_secret")
+
+    def fake_https_open(self, req):
+        return _build_mock_urllib_response(
+            req.full_url,
+            302,
+            "Location: http://insecure-mirror.example.net/best_model.pth?sig=REDIRECT_SECRET_SIG\r\n",
+        )
+
+    with patch.object(urllib.request.HTTPSHandler, "https_open", fake_https_open), \
+         patch.object(urllib.request.HTTPHandler, "http_open", side_effect=AssertionError("HTTP transport must not run")):
+        exit_code = provision_production_model()
+        assert exit_code == 1
+        assert not (tmp_path / "best_model.pth").exists()
+        assert list(tmp_path.glob("*.tmp")) == []
+
+    logs = capsys.readouterr()
+    combined = logs.out + logs.err
+    assert "Redirect blocked: insecure target protocol 'http'" in combined
+    assert "REDIRECT_SECRET_SIG" not in combined
+    assert "ORIG_SECRET_SIG" not in combined
+    assert "hf_redirect_downgrade_secret" not in combined
+    assert "insecure-mirror.example.net" not in combined
+
+
+def test_cross_host_https_redirect_strips_authorization_header(tmp_path, monkeypatch, capsys):
+    """17b. Cross-host HTTPS redirect strips Authorization header before contacting third-party storage host."""
+    import hashlib
+
+    payload = b"m" * 4096
+    payload_sha = hashlib.sha256(payload).hexdigest().lower()
+
+    monkeypatch.setattr("download_model.MODEL_DIR", tmp_path)
+    monkeypatch.setattr("download_model.EXACT_EXPECTED_BYTES", len(payload))
+    monkeypatch.setattr("download_model.MIN_ALLOWED_BYTES", 1024)
+    monkeypatch.setattr("download_model.EXPECTED_SHA256", payload_sha)
+    monkeypatch.setenv("MODEL_DOWNLOAD_URL", "https://huggingface.co/org/repo/resolve/main/best_model.pth")
+    monkeypatch.setenv("MODEL_STORAGE_TOKEN", "hf_cross_host_secret_token")
+
+    seen_hops = []
+
+    def fake_https_open(self, req):
+        seen_hops.append((
+            req.full_url,
+            {k.lower(): v for k, v in req.header_items()},
+        ))
+        if len(seen_hops) == 1:
+            return _build_mock_urllib_response(
+                req.full_url,
+                302,
+                "Location: https://cdn-lfs.example.net/objects/abc123?X-Amz-Signature=SIGNED_CDN_QUERY\r\n",
+            )
+        return _build_mock_urllib_response(
+            req.full_url,
+            200,
+            f"Content-Length: {len(payload)}\r\n",
+            body=payload,
+        )
+
+    with patch.object(urllib.request.HTTPSHandler, "https_open", fake_https_open), \
+         patch("download_model.validate_deployment_preflight", return_value={"preflight_passed": True}):
+        exit_code = provision_production_model()
+        assert exit_code == 0
+        assert (tmp_path / "best_model.pth").read_bytes() == payload
+        assert list(tmp_path.glob("*.tmp")) == []
+
+    assert len(seen_hops) == 2
+    assert seen_hops[0][1].get("authorization") == "Bearer hf_cross_host_secret_token"
+    assert "authorization" not in seen_hops[1][1]
+
+    logs = capsys.readouterr()
+    combined = logs.out + logs.err
+    assert "hf_cross_host_secret_token" not in combined
+    assert "SIGNED_CDN_QUERY" not in combined
+
+
+def test_same_host_https_redirect_preserves_authorization_header(tmp_path, monkeypatch, capsys):
+    """17c. Same-origin HTTPS redirect preserves Authorization header cleanly and completes provisioning."""
+    import hashlib
+
+    payload = b"w" * 4096
+    payload_sha = hashlib.sha256(payload).hexdigest().lower()
+
+    monkeypatch.setattr("download_model.MODEL_DIR", tmp_path)
+    monkeypatch.setattr("download_model.ROLLBACK_EXACT_EXPECTED_BYTES", len(payload))
+    monkeypatch.setattr("download_model.MIN_ALLOWED_BYTES", 1024)
+    monkeypatch.setattr("download_model.ROLLBACK_EXPECTED_SHA256", payload_sha)
+    monkeypatch.setenv("ROLLBACK_MODEL_DOWNLOAD_URL", "https://artifacts.example.com/v1/resnet18_weighted.pth")
+    monkeypatch.setenv("ROLLBACK_MODEL_STORAGE_TOKEN", "hf_same_origin_secret_token")
+
+    seen_hops = []
+
+    def fake_https_open(self, req):
+        seen_hops.append((
+            req.full_url,
+            {k.lower(): v for k, v in req.header_items()},
+        ))
+        if len(seen_hops) == 1:
+            return _build_mock_urllib_response(
+                req.full_url,
+                307,
+                "Location: https://ARTIFACTS.EXAMPLE.COM:443/v2/resnet18_weighted.pth?token=SAME_ORIGIN_QUERY\r\n",
+            )
+        return _build_mock_urllib_response(
+            req.full_url,
+            200,
+            f"Content-Length: {len(payload)}\r\n",
+            body=payload,
+        )
+
+    with patch.object(urllib.request.HTTPSHandler, "https_open", fake_https_open), \
+         patch("download_model.validate_deployment_preflight", return_value={"preflight_passed": True}):
+        exit_code = provision_rollback_model()
+        assert exit_code == 0
+        assert (tmp_path / "resnet18_weighted.pth").read_bytes() == payload
+        assert list(tmp_path.glob("*.tmp")) == []
+
+    assert len(seen_hops) == 2
+    assert seen_hops[0][1].get("authorization") == "Bearer hf_same_origin_secret_token"
+    assert seen_hops[1][1].get("authorization") == "Bearer hf_same_origin_secret_token"
+
+    logs = capsys.readouterr()
+    combined = logs.out + logs.err
+    assert "hf_same_origin_secret_token" not in combined
+    assert "SAME_ORIGIN_QUERY" not in combined
+
+
+# -----------------------------------------------------------------------------
+# 18. Checkpoint Preservation on Post-Download Preflight Failure Tests
+# -----------------------------------------------------------------------------
+
+def _setup_mock_checkpoint_stream(payload: bytes):
+    """Build a mocked response streaming the exact payload bytes."""
+    stream = io.BytesIO(payload)
+    mock_resp = MagicMock()
+    mock_resp.headers = {"Content-Length": str(len(payload))}
+    mock_resp.read = stream.read
+    mock_resp.__enter__ = lambda s: mock_resp
+    mock_resp.__exit__ = lambda s, *a: None
+    return mock_resp
+
+
+def test_existing_checkpoint_restored_byte_for_byte_when_preflight_fails(tmp_path, monkeypatch):
+    """18a. Existing checkpoint is restored byte-for-byte when post-download preflight returns failure."""
+    import hashlib
+
+    target_dir = tmp_path / "models"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target_file = target_dir / "best_model.pth"
+    previous_bytes = b"previous_valid_production_checkpoint_bytes"
+    target_file.write_bytes(previous_bytes)
+
+    new_payload = b"newly_downloaded_checkpoint_payload_" * 64
+    new_sha = hashlib.sha256(new_payload).hexdigest().lower()
+
+    monkeypatch.setattr("download_model.MODEL_DIR", target_dir)
+    monkeypatch.setattr("download_model.MODEL_PATH", target_file)
+    monkeypatch.setattr("download_model.EXACT_EXPECTED_BYTES", len(new_payload))
+    monkeypatch.setattr("download_model.MIN_ALLOWED_BYTES", 512)
+    monkeypatch.setattr("download_model.EXPECTED_SHA256", new_sha)
+    monkeypatch.setenv("MODEL_DOWNLOAD_URL", "https://artifacts.example.com/best_model.pth")
+
+    mock_resp = _setup_mock_checkpoint_stream(new_payload)
+    with patch("download_model._build_https_opener", return_value=_mock_opener(return_value=mock_resp)), \
+         patch(
+             "download_model.validate_deployment_preflight",
+             return_value={"preflight_passed": False, "error": "Simulated preflight rejection"},
+         ):
+        exit_code = provision_production_model()
+        assert exit_code == 1
+        assert target_file.is_file()
+        assert target_file.read_bytes() == previous_bytes
+        assert list(target_dir.glob("*.tmp")) == []
+        assert list(target_dir.glob("*.bak")) == []
+
+
+def test_existing_checkpoint_restored_when_preflight_raises_exception(tmp_path, monkeypatch):
+    """18b. Existing checkpoint is restored byte-for-byte if post-download preflight raises an exception."""
+    import hashlib
+
+    target_dir = tmp_path / "models"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    rb_file = target_dir / "resnet18_weighted.pth"
+    previous_bytes = b"previous_valid_rollback_checkpoint_bytes"
+    rb_file.write_bytes(previous_bytes)
+
+    new_payload = b"newly_downloaded_rollback_payload_" * 64
+    new_sha = hashlib.sha256(new_payload).hexdigest().lower()
+
+    monkeypatch.setattr("download_model.MODEL_DIR", target_dir)
+    monkeypatch.setattr("download_model.ROLLBACK_MODEL_PATH", rb_file)
+    monkeypatch.setattr("download_model.ROLLBACK_EXACT_EXPECTED_BYTES", len(new_payload))
+    monkeypatch.setattr("download_model.MIN_ALLOWED_BYTES", 512)
+    monkeypatch.setattr("download_model.ROLLBACK_EXPECTED_SHA256", new_sha)
+    monkeypatch.setenv("ROLLBACK_MODEL_DOWNLOAD_URL", "https://artifacts.example.com/resnet18_weighted.pth")
+
+    mock_resp = _setup_mock_checkpoint_stream(new_payload)
+    with patch("download_model._build_https_opener", return_value=_mock_opener(return_value=mock_resp)), \
+         patch("download_model.validate_deployment_preflight", side_effect=RuntimeError("Registry IO failure")):
+        exit_code = provision_rollback_model()
+        assert exit_code == 1
+        assert rb_file.is_file()
+        assert rb_file.read_bytes() == previous_bytes
+        assert list(target_dir.glob("*.tmp")) == []
+        assert list(target_dir.glob("*.bak")) == []
+
+
+def test_new_checkpoint_removed_on_preflight_failure_when_no_prior_existed(tmp_path, monkeypatch):
+    """18c. Newly downloaded checkpoint is removed when preflight fails and no prior checkpoint existed."""
+    import hashlib
+
+    target_dir = tmp_path / "models"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target_file = target_dir / "best_model.pth"
+    assert not target_file.exists()
+
+    new_payload = b"fresh_download_failing_preflight_" * 64
+    new_sha = hashlib.sha256(new_payload).hexdigest().lower()
+
+    monkeypatch.setattr("download_model.MODEL_DIR", target_dir)
+    monkeypatch.setattr("download_model.MODEL_PATH", target_file)
+    monkeypatch.setattr("download_model.EXACT_EXPECTED_BYTES", len(new_payload))
+    monkeypatch.setattr("download_model.MIN_ALLOWED_BYTES", 512)
+    monkeypatch.setattr("download_model.EXPECTED_SHA256", new_sha)
+    monkeypatch.setenv("MODEL_DOWNLOAD_URL", "https://artifacts.example.com/best_model.pth")
+
+    mock_resp = _setup_mock_checkpoint_stream(new_payload)
+    with patch("download_model._build_https_opener", return_value=_mock_opener(return_value=mock_resp)), \
+         patch(
+             "download_model.validate_deployment_preflight",
+             return_value={"preflight_passed": False, "error": "Classes mismatch"},
+         ):
+        exit_code = provision_production_model()
+        assert exit_code == 1
+        assert not target_file.exists()
+        assert list(target_dir.glob("*.tmp")) == []
+        assert list(target_dir.glob("*.bak")) == []
+
+
+def test_successful_replacement_retains_new_checkpoint_and_cleans_backup(tmp_path, monkeypatch):
+    """18d. Successful provisioning replaces prior file, retains verified checkpoint, and removes backup."""
+    import hashlib
+
+    target_dir = tmp_path / "models"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target_file = target_dir / "best_model.pth"
+    target_file.write_bytes(b"old_stale_checkpoint_bytes")
+
+    new_payload = b"verified_replacement_checkpoint_" * 64
+    new_sha = hashlib.sha256(new_payload).hexdigest().lower()
+
+    monkeypatch.setattr("download_model.MODEL_DIR", target_dir)
+    monkeypatch.setattr("download_model.MODEL_PATH", target_file)
+    monkeypatch.setattr("download_model.EXACT_EXPECTED_BYTES", len(new_payload))
+    monkeypatch.setattr("download_model.MIN_ALLOWED_BYTES", 512)
+    monkeypatch.setattr("download_model.EXPECTED_SHA256", new_sha)
+    monkeypatch.setenv("MODEL_DOWNLOAD_URL", "https://artifacts.example.com/best_model.pth")
+
+    mock_resp = _setup_mock_checkpoint_stream(new_payload)
+    with patch("download_model._build_https_opener", return_value=_mock_opener(return_value=mock_resp)), \
+         patch("download_model.validate_deployment_preflight", return_value={"preflight_passed": True}):
+        exit_code = provision_production_model()
+        assert exit_code == 0
+        assert target_file.is_file()
+        assert target_file.read_bytes() == new_payload
+        assert list(target_dir.glob("*.tmp")) == []
+        assert list(target_dir.glob("*.bak")) == []
+
+
+def test_production_and_rollback_provisioning_remain_independent(tmp_path, monkeypatch):
+    """18e. Rollback preflight failure restores rollback file without affecting production checkpoint."""
+    import hashlib
+
+    target_dir = tmp_path / "models"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    prod_file = target_dir / "best_model.pth"
+    rb_file = target_dir / "resnet18_weighted.pth"
+    prod_bytes = b"verified_active_production_checkpoint"
+    rb_old_bytes = b"previous_valid_rollback_checkpoint"
+    prod_file.write_bytes(prod_bytes)
+    rb_file.write_bytes(rb_old_bytes)
+
+    new_rb_payload = b"new_rollback_download_payload_" * 64
+    new_rb_sha = hashlib.sha256(new_rb_payload).hexdigest().lower()
+
+    monkeypatch.setattr("download_model.MODEL_DIR", target_dir)
+    monkeypatch.setattr("download_model.MODEL_PATH", prod_file)
+    monkeypatch.setattr("download_model.ROLLBACK_MODEL_PATH", rb_file)
+    monkeypatch.setattr("download_model.ROLLBACK_EXACT_EXPECTED_BYTES", len(new_rb_payload))
+    monkeypatch.setattr("download_model.MIN_ALLOWED_BYTES", 512)
+    monkeypatch.setattr("download_model.ROLLBACK_EXPECTED_SHA256", new_rb_sha)
+    monkeypatch.setenv("ROLLBACK_MODEL_DOWNLOAD_URL", "https://artifacts.example.com/resnet18_weighted.pth")
+
+    mock_resp = _setup_mock_checkpoint_stream(new_rb_payload)
+    with patch("download_model._build_https_opener", return_value=_mock_opener(return_value=mock_resp)), \
+         patch(
+             "download_model.validate_deployment_preflight",
+             return_value={"preflight_passed": False, "error": "Rollback preflight failed"},
+         ):
+        exit_code = provision_rollback_model()
+        assert exit_code == 1
+        assert rb_file.read_bytes() == rb_old_bytes
+        assert prod_file.read_bytes() == prod_bytes
+        assert list(target_dir.glob("*.tmp")) == []
+        assert list(target_dir.glob("*.bak")) == []
+
+
+def test_repeated_restoration_failure_preserves_backup_and_reports_fatal(tmp_path, monkeypatch, capsys):
+    """18f. Repeated restoration failure preserves original backup byte-for-byte and reports fatal backup path."""
+    import hashlib
+
+    target_dir = tmp_path / "models"
+    target_dir.mkdir(parents=True, exist_ok=True)
+    target_file = target_dir / "best_model.pth"
+    previous_bytes = b"original_preserved_checkpoint_before_failed_restore"
+    target_file.write_bytes(previous_bytes)
+
+    new_payload = b"unverified_new_download_payload_" * 64
+    new_sha = hashlib.sha256(new_payload).hexdigest().lower()
+
+    monkeypatch.setattr("download_model.MODEL_DIR", target_dir)
+    monkeypatch.setattr("download_model.MODEL_PATH", target_file)
+    monkeypatch.setattr("download_model.EXACT_EXPECTED_BYTES", len(new_payload))
+    monkeypatch.setattr("download_model.MIN_ALLOWED_BYTES", 512)
+    monkeypatch.setattr("download_model.EXPECTED_SHA256", new_sha)
+    monkeypatch.setenv("MODEL_DOWNLOAD_URL", "https://artifacts.example.com/best_model.pth")
+
+    orig_replace = Path.replace
+
+    def fail_backup_restore_replace(self, dst):
+        if "_bak_" in self.name and Path(dst) == target_file:
+            raise OSError("Simulated restoration I/O failure")
+        return orig_replace(self, dst)
+
+    mock_resp = _setup_mock_checkpoint_stream(new_payload)
+    with patch("download_model._build_https_opener", return_value=_mock_opener(return_value=mock_resp)), \
+         patch(
+             "download_model.validate_deployment_preflight",
+             return_value={"preflight_passed": False, "error": "Simulated post-download preflight failure"},
+         ), \
+         patch.object(Path, "replace", fail_backup_restore_replace):
+        exit_code = provision_production_model()
+        assert exit_code == 1
+
+    # Unverified newly activated file must be removed and never mistaken for previous checkpoint
+    assert not target_file.exists()
+
+    # Exact backup file must remain intact and byte-for-byte identical to original checkpoint
+    preserved_backups = list(target_dir.glob(".best_model_bak_*.tmp"))
+    assert len(preserved_backups) == 1
+    assert preserved_backups[0].read_bytes() == previous_bytes
+
+    logs = capsys.readouterr()
+    combined_err = logs.err
+    assert "[FATAL]" in combined_err
+    assert "Failed to restore previous production checkpoint" in combined_err
+    assert str(preserved_backups[0]) in combined_err

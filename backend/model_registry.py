@@ -362,6 +362,13 @@ def validate_deployment_preflight(version: str) -> Dict[str, Any]:
     input_res = model.get("input_resolution", [])
     input_verified = (input_res == [224, 224, 3])
     checks["input_resolution_verified"] = input_verified
+    if not input_verified:
+        return {
+            "preflight_passed": False,
+            "version": version,
+            "checks": checks,
+            "error": "Input resolution compatibility check failed (requires [224, 224, 3])",
+        }
 
     preflight_passed = all([exists, hash_verified, classes_verified, input_verified])
     return {
@@ -393,8 +400,15 @@ def validate_rollback_preflight(target_version: Optional[str] = None) -> Dict[st
     preflight = validate_deployment_preflight(target_version)
     preflight["rollback_target"] = target_version
     preflight["current_production"] = get_production_champion().get("version")
-    preflight["message"] = (
-        f"Rollback dry-run verification passed for target version '{target_version}'. "
-        "Artifact integrity verified."
-    )
+    if preflight.get("preflight_passed"):
+        preflight["message"] = (
+            f"Rollback dry-run verification passed for target version '{target_version}'. "
+            "Artifact integrity verified."
+        )
+    else:
+        error_detail = preflight.get("error") or "Rollback preflight verification checks did not pass."
+        preflight["error"] = error_detail
+        preflight["message"] = (
+            f"Rollback dry-run verification failed for target version '{target_version}': {error_detail}"
+        )
     return preflight

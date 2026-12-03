@@ -69,3 +69,5 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+**/dermai_admin_env/

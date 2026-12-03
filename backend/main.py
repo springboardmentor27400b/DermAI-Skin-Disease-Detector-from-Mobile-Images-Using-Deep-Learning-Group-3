@@ -5081,6 +5081,44 @@ def get_research_dataset_summary(
 # Data Scientist / ML Engineer Endpoints
 # =============================================================================
 
+def _get_catalog_verification_state(version: Optional[str]) -> Dict[str, Any]:
+    """Run read-only checkpoint preflight verification for catalog responses without exposing OS paths."""
+    if not version:
+        return {
+            "checkpoint_verified": False,
+            "checkpoint_exists": False,
+            "sha256_verified": False,
+            "verification_status": "UNVERIFIED",
+        }
+    try:
+        preflight = model_registry.validate_deployment_preflight(version)
+        checks = preflight.get("checks", {})
+        passed = bool(preflight.get("preflight_passed", False))
+        exists = bool(checks.get("checkpoint_exists", False))
+        sha_ok = bool(checks.get("sha256_verified", False))
+        if passed:
+            v_status = "VERIFIED"
+        elif not exists:
+            v_status = "CHECKPOINT_MISSING"
+        elif not sha_ok:
+            v_status = "SHA256_MISMATCH"
+        else:
+            v_status = "UNVERIFIED"
+        return {
+            "checkpoint_verified": passed,
+            "checkpoint_exists": exists,
+            "sha256_verified": sha_ok,
+            "verification_status": v_status,
+        }
+    except Exception:
+        return {
+            "checkpoint_verified": False,
+            "checkpoint_exists": False,
+            "sha256_verified": False,
+            "verification_status": "UNVERIFIED",
+        }
+
+
 @app.get(
     "/api/v1/ml/models",
     tags=["Machine Learning"],
@@ -5092,13 +5130,26 @@ def list_ml_models(
     reg = model_registry.get_registry()
     champion = model_registry.get_production_champion()
     rollback_candidate = model_registry.get_rollback_candidate()
-    rollback_models = [m for m in reg.get("models", []) if not m.get("is_production")]
+
+    champ_ver = champion.get("version", "1.0.0-resnet18-baseline")
+    rb_ver = rollback_candidate.get("version", "0.9.0-weighted-resnet18")
+    champ_state = _get_catalog_verification_state(champ_ver)
+    rb_state = _get_catalog_verification_state(rb_ver)
+
+    enriched_models = [
+        {**m, **_get_catalog_verification_state(m.get("version"))}
+        for m in reg.get("models", [])
+    ]
 
     return {
         "production_champion": {
-            "version": champion.get("version", "1.0.0-resnet18-baseline"),
+            "version": champ_ver,
             "name": champion.get("name", "ResNet-18 Baseline"),
             "status": "active_in_production",
+            "checkpoint_verified": champ_state["checkpoint_verified"],
+            "checkpoint_exists": champ_state["checkpoint_exists"],
+            "sha256_verified": champ_state["sha256_verified"],
+            "verification_status": champ_state["verification_status"],
             "architecture": champion.get("architecture", "ResNet-18"),
             "weights": champion.get("checkpoint_path", "backend/models/best_model.pth"),
             "sha256": champion.get("sha256", "650972cbf6b85861bc83cc5e7cc9a77d84a4a601ea2f5c270ab0986d5ed4b1bb"),
@@ -5120,9 +5171,13 @@ def list_ml_models(
         },
         "rollback_models": [
             {
-                "version": rollback_candidate.get("version", "0.9.0-weighted-resnet18"),
+                "version": rb_ver,
                 "name": rollback_candidate.get("name", "Weighted ResNet-18"),
-                "status": "available_for_rollback",
+                "status": "available_for_rollback" if rb_state["checkpoint_verified"] else "checkpoint_unavailable",
+                "checkpoint_verified": rb_state["checkpoint_verified"],
+                "checkpoint_exists": rb_state["checkpoint_exists"],
+                "sha256_verified": rb_state["sha256_verified"],
+                "verification_status": rb_state["verification_status"],
                 "architecture": rollback_candidate.get("architecture", "ResNet-18"),
                 "weights": rollback_candidate.get("checkpoint_path", "backend/models/resnet18_weighted.pth"),
                 "sha256": rollback_candidate.get("sha256", "f0b72dc59f0e6d710193ebbe22ea9cc179fd91afb2f1aaf6e874e3acc33fe01d"),
@@ -5145,13 +5200,21 @@ def list_ml_models(
                 "name": "ResNet-18 Baseline",
                 "framework": "PyTorch / torchvision (Transfer Learning)",
                 "input_resolution": [224, 224, 3],
-                "status": "Champion Model (Deployed)",
+                "status": (
+                    "Champion Model (Deployed & Verified)"
+                    if champ_state["checkpoint_verified"]
+                    else "Champion Model (Registered / Checkpoint Unverified)"
+                ),
             },
             {
                 "name": "Weighted ResNet-18",
                 "framework": "PyTorch / torchvision (Class-Weighted)",
                 "input_resolution": [224, 224, 3],
-                "status": "Rollback Candidate (Verified)",
+                "status": (
+                    "Rollback Candidate (Verified)"
+                    if rb_state["checkpoint_verified"]
+                    else "Rollback Candidate (Checkpoint Unavailable)"
+                ),
             },
             {
                 "name": "ResNet18-CBAM Attention",
@@ -5172,7 +5235,7 @@ def list_ml_models(
                 "status": "Factory Supported (Not Trained / Not Evaluated)",
             },
         ],
-        "models": reg.get("models", []),
+        "models": enriched_models,
         "training_status": "Production ResNet-18 Baseline active and operational.",
         "input_pipeline": "Verified [224, 224, 3] RGB tensor normalization",
     }

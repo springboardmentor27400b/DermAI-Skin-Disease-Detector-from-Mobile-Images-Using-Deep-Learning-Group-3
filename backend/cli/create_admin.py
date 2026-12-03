@@ -108,8 +108,7 @@ def provision_admin(
             updated_at=utc_now(),
         )
         db.add(new_admin)
-        db.commit()
-        db.refresh(new_admin)
+        db.flush()
 
         audit_entry = AuditLog(
             user_id=new_admin.id,
@@ -120,9 +119,13 @@ def provision_admin(
         )
         db.add(audit_entry)
         db.commit()
+        db.refresh(new_admin)
 
         return new_admin
 
+    except Exception:
+        db.rollback()
+        raise
     finally:
         if close_db_on_exit:
             db.close()

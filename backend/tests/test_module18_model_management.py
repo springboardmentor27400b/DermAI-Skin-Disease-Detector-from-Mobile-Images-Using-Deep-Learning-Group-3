@@ -510,3 +510,101 @@ def test_no_candidate_metrics_leak_into_production_champion(client, data_scienti
     assert champion["macro_f1"] is None
     assert champion["metric_status"] == "NOT_VERIFIED"
 
+
+# =============================================================================
+# Rollback Verification Reporting & Policy Enforcement Tests (Isolated)
+# =============================================================================
+
+def test_rollback_preflight_failure_never_reports_success_message(tmp_path, monkeypatch):
+    """Missing or mismatched rollback checkpoint must report failure and retain error details."""
+    monkeypatch.setattr(model_registry, "BASE_DIR", tmp_path)
+    (tmp_path / "models").mkdir(parents=True, exist_ok=True)
+
+    # Case 1: Missing rollback checkpoint
+    missing_res = model_registry.validate_rollback_preflight("0.9.0-weighted-resnet18")
+    assert missing_res["preflight_passed"] is False
+    assert missing_res["checks"]["checkpoint_exists"] is False
+    assert "passed" not in missing_res["message"].lower()
+    assert "failed" in missing_res["message"].lower()
+    assert missing_res.get("error")
+
+    # Case 2: Wrong SHA-256 hash on rollback checkpoint
+    bad_ckpt = tmp_path / "models" / "resnet18_weighted.pth"
+    bad_ckpt.write_bytes(b"corrupted_rollback_bytes")
+    mismatch_res = model_registry.validate_rollback_preflight("0.9.0-weighted-resnet18")
+    assert mismatch_res["preflight_passed"] is False
+    assert mismatch_res["checks"]["checkpoint_exists"] is True
+    assert mismatch_res["checks"]["sha256_verified"] is False
+    assert "passed" not in mismatch_res["message"].lower()
+    assert "failed" in mismatch_res["message"].lower()
+    assert "sha-256" in mismatch_res.get("error", "").lower()
+
+
+def test_rollback_preflight_and_execution_policy_with_isolated_valid_checkpoint(client, admin_headers, tmp_path, monkeypatch):
+    """Valid isolated rollback checkpoint passes dry-run preflight while actual execution stays blocked (403)."""
+    models_dir = tmp_path / "models"
+    models_dir.mkdir(parents=True, exist_ok=True)
+    rb_ckpt = models_dir / "resnet18_weighted.pth"
+    rb_payload = b"isolated_valid_rollback_checkpoint_bytes"
+    rb_ckpt.write_bytes(rb_payload)
+    rb_hash = model_registry.compute_sha256(rb_ckpt)
+
+    monkeypatch.setattr(model_registry, "BASE_DIR", tmp_path)
+    orig_get_model = model_registry.get_model_by_version
+
+    def mocked_get_model(version):
+        m = orig_get_model(version)
+        if m and m.get("version") == "0.9.0-weighted-resnet18":
+            return {**m, "sha256": rb_hash, "file_size_bytes": len(rb_payload)}
+        return m
+
+    monkeypatch.setattr(model_registry, "get_model_by_version", mocked_get_model)
+
+    preflight = model_registry.validate_rollback_preflight("0.9.0-weighted-resnet18")
+    assert preflight["preflight_passed"] is True
+    assert preflight["checks"]["checkpoint_exists"] is True
+    assert preflight["checks"]["sha256_verified"] is True
+    assert "passed" in preflight["message"].lower()
+
+    resp = client.post(
+        "/api/v1/admin/models/rollback",
+        json={"target_version": "0.9.0-weighted-resnet18"},
+        headers=admin_headers,
+    )
+    assert resp.status_code == 403
+    body = resp.json()
+    assert body["preflight_passed"] is True
+    assert body["current_production"] == "1.0.0-resnet18-baseline"
+
+
+def test_api_ml_models_reports_actual_checkpoint_verification_status(client, data_scientist_headers, tmp_path, monkeypatch):
+    """GET /api/v1/ml/models must report real checkpoint verification status rather than hardcoded Verified."""
+    models_dir = tmp_path / "models"
+    models_dir.mkdir(parents=True, exist_ok=True)
+    monkeypatch.setattr(model_registry, "BASE_DIR", tmp_path)
+
+    # 1. Missing checkpoints -> not labeled available/verified
+    resp_missing = client.get("/api/v1/ml/models", headers=data_scientist_headers)
+    assert resp_missing.status_code == 200
+    data_missing = resp_missing.json()
+    rb_entry = data_missing["rollback_models"][0]
+    assert rb_entry["checkpoint_verified"] is False
+    assert rb_entry["checkpoint_exists"] is False
+    assert rb_entry["status"] == "checkpoint_unavailable"
+    assert rb_entry["verification_status"] == "CHECKPOINT_MISSING"
+    weighted_arch = next(a for a in data_missing["candidate_architectures"] if a["name"] == "Weighted ResNet-18")
+    assert "Verified" not in weighted_arch["status"]
+    assert str(tmp_path) not in resp_missing.text
+
+    # 2. Wrong SHA-256 on rollback checkpoint -> SHA256_MISMATCH
+    rb_ckpt = models_dir / "resnet18_weighted.pth"
+    rb_ckpt.write_bytes(b"wrong_hash_payload")
+    resp_bad = client.get("/api/v1/ml/models", headers=data_scientist_headers)
+    assert resp_bad.status_code == 200
+    rb_bad = resp_bad.json()["rollback_models"][0]
+    assert rb_bad["checkpoint_verified"] is False
+    assert rb_bad["checkpoint_exists"] is True
+    assert rb_bad["sha256_verified"] is False
+    assert rb_bad["verification_status"] == "SHA256_MISMATCH"
+    assert rb_bad["status"] == "checkpoint_unavailable"
+
