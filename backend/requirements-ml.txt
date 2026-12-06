@@ -1,0 +1,9 @@
+# Install from an activated backend/.venv for training or classifier inference.
+torch>=2.6
+torchvision
+scikit-learn
+pandas
+numpy
+matplotlib
+Pillow
+timm>=1.0,<2

@@ -1,0 +1,12 @@
+.git
+.env
+**/.env
+**/.venv
+**/.venv-ml
+**/node_modules
+**/dist
+backend/eda_outputs
+backend/models
+backend/storage
+dataset
+tmp

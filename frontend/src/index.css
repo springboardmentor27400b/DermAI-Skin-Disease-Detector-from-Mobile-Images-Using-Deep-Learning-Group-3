@@ -1,0 +1,15 @@
+html,
+body,
+#root {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+  width: 100%;
+}
+
+#root {
+  max-width: none;
+  text-align: initial;
+  border: 0;
+  display: block;
+}

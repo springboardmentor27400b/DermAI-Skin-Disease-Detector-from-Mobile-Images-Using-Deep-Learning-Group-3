@@ -1,0 +1,27 @@
+{
+  "resolution": {
+    "severity": "Low",
+    "why_it_matters": "Fine image detail may be lost.",
+    "suggested_action": "Move closer while keeping the image in focus, or use a higher-resolution camera."
+  },
+  "brightness": {
+    "severity": "High",
+    "why_it_matters": "Very dark or bright pixels can hide skin texture and color.",
+    "suggested_action": "Use even, diffuse lighting; avoid direct flash and shadows."
+  },
+  "glare": {
+    "severity": "Medium",
+    "why_it_matters": "Bright reflections can obscure surface detail.",
+    "suggested_action": "Turn off direct flash and change the camera angle or lighting."
+  },
+  "contrast": {
+    "severity": "Medium",
+    "why_it_matters": "Low tonal variation can make image details harder to distinguish.",
+    "suggested_action": "Use even lighting and reposition the camera to reduce shadows and reflections."
+  },
+  "blur": {
+    "severity": "High",
+    "why_it_matters": "Out-of-focus or motion-blurred images lose fine detail.",
+    "suggested_action": "Hold the phone steady and tap the lesion center on screen to autofocus before taking the photo."
+  }
+}

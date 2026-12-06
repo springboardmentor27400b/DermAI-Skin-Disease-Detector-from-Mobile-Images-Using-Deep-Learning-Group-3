@@ -1,0 +1,100 @@
+# Python bytecode, tooling caches, and test artifacts
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+**/.pytest-temp/
+**/.pytest-*/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+htmlcov/
+
+# Python virtual environments
+.venv/
+**/.venv/
+.venv-ml/
+**/.venv-ml/
+venv/
+**/venv/
+ENV/
+**/ENV/
+
+# Local environment files. Keep safe templates in the repository.
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+!production.env.example
+!**/production.env.example
+
+# JavaScript dependencies and frontend build output
+node_modules/
+**/node_modules/
+/frontend/dist/
+
+# Local training data and raw image folders
+/dataset/
+/datasets/
+/data/raw/
+**/data/raw/
+/raw_images/
+**/raw_images/
+/raw_training_images/
+**/raw_training_images/
+**/training_images/
+**/train_images/
+
+# Model checkpoint binaries
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# Local databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.bak
+*.backup
+*.dump
+backups/
+**/backups/
+
+# Uploaded media and generated report output
+/uploads/
+**/uploads/
+/media/uploads/
+backend/storage/
+backend/eda_outputs/
+backend/generated_reports/
+**/generated_reports/
+/reports/generated/
+
+# Local model storage and caches
+backend/models/
+backend/.torch-cache/
+
+# Temporary logs, local QA data, and scratch artifacts
+*.log
+/logs/
+**/logs/
+/tmp/
+backend/tmp/
+/temp/
+/qa-artifacts/
+**/.qa/
+/frontend.zip
+/dataset_diff.txt
+/prepare_splits_diff.txt
+/tests_diff.txt
+/isic_zip_test_errors.txt
+/app_section.txt

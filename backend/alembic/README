@@ -1,0 +1,8 @@
+DermAI database migrations
+
+Run Alembic from the backend directory with DATABASE_URL set. Revision
+`ec2bcf1e5e0b` is the initial legacy schema baseline. Revision `b708f4b50d40`
+adds workflow, follow-up, notification, and model-registry tables. On an
+unversioned existing database, `migrate.py` validates schema metadata before
+stamping the baseline and applying additive changes; it rejects column/type or
+index drift before migration execution.

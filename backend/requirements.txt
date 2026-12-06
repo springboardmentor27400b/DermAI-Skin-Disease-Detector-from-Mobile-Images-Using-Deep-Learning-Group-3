@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+python-multipart
+Pillow
+SQLAlchemy
+alembic>=1.13,<2
+psycopg[binary]
+pydantic-settings
+pwdlib[argon2]
+PyJWT
+email-validator
+pytest
+httpx
+
+reportlab>=5.1,<6
+pypdf>=5,<7
