@@ -29,3 +29,4 @@ infra/
 .chart-data-*/
 .vscode/
 .github/
+!backend/models/mobilenet_v3_large.pt

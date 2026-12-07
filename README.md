@@ -67,9 +67,9 @@ The Compose file stores PostgreSQL data in `pgdata` and uploaded images in `uplo
 
 ## Deploy on Render
 
-The root `render.yaml` defines one free Docker web service that serves the API, legacy UI, and React uploader. In Render, create a Blueprint from this repository and select the `Prasanna` branch. The Blueprint uses SQLite under `/tmp`, stores uploads under `/tmp/uploads`, and omits a separate database and persistent disk to stay on the free plan. It sets `WITH_TORCH=0` because the source repository does not contain model checkpoints.
+The root `render.yaml` defines one free Docker web service that serves the API, legacy UI, and React uploader. In Render, create a Blueprint from this repository and select the `Prasanna` branch. The Blueprint uses SQLite under `/tmp`, stores uploads under `/tmp/uploads`, and omits a separate database and persistent disk to stay on the free plan. The image includes the MobileNetV3-Large checkpoint and enables CPU PyTorch inference; the larger ensemble is not included in this free deployment.
 
-This configuration is for demos only. Render's free web services can spin down after inactivity and have an ephemeral filesystem, so local accounts, cases, and uploaded images are lost when the service restarts, redeploys, or spins down. Free services are not suitable for production or real patient data. Image analysis remains unavailable until compatible checkpoints are supplied and PyTorch is enabled; the API returns HTTP 503 for analysis without a checkpoint. See [Render's free plan limitations](https://render.com/docs/free) before using the deployment.
+This configuration is for demos only. Render's free web services can spin down after inactivity and have an ephemeral filesystem, so local accounts, cases, and uploaded images are lost when the service restarts, redeploys, or spins down. Free services are not suitable for production or real patient data. The single-model deployment may exceed the free service's memory limit; if it does, use a larger service plan or leave analysis disabled. The model is for screening research only, not diagnosis. See [Render's free plan limitations](https://render.com/docs/free) before using the deployment.
 
 ## Native mobile app
 

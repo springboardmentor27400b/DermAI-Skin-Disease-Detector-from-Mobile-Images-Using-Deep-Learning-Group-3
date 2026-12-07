@@ -17,7 +17,7 @@ services:
       - key: PORT
         value: "10000"
       - key: WITH_TORCH
-        value: "0"
+        value: "1"
       - key: TOKEN_MINUTES
         value: "60"
       - key: MAX_UPLOAD_MB
