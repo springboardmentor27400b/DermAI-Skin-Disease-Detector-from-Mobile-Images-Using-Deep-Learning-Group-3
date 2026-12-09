@@ -206,6 +206,10 @@ export async function getAdminDashboard() {
   return (await request("/dashboard/admin")).json();
 }
 
+export async function getRoleDashboard() {
+  return (await request("/dashboard/role-summary")).json();
+}
+
 export async function getPatientDashboard() {
   return (await request("/dashboard/me")).json();
 }

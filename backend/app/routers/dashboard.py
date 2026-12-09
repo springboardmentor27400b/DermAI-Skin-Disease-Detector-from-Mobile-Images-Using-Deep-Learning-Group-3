@@ -94,6 +94,24 @@ def admin(u: User = Depends(require("admin", "ml_engineer", "researcher")), db: 
                        "simulated": predictor.demo}}
 
 
+@router.get("/dashboard/role-summary")
+def role_summary(u: User = Depends(require("ml_engineer", "researcher")), db: Session = Depends(get_db)):
+    """Aggregate-only dashboard data for engineering and research workspaces."""
+    usage = db.query(Analysis.model_version, func.count()).filter(Analysis.status == "completed").group_by(Analysis.model_version).all()
+    avg_ms = db.query(func.avg(Analysis.latency_ms)).filter(Analysis.status == "completed").scalar()
+    prediction_stats = {label: 0 for label in CLASSES}
+    for label, count in (db.query(Analysis.pred_class, func.count()).filter(Analysis.status == "completed")
+                         .group_by(Analysis.pred_class).all()):
+        if label in prediction_stats:
+            prediction_stats[label] = count
+    return {"total_analyses": db.query(Analysis).count(),
+            "model_usage": {model: count for model, count in usage}, "prediction_stats": prediction_stats,
+            "avg_latency_ms": round(avg_ms) if avg_ms else None,
+            "health": {"api": "ok", "database": "ok", "model": predictor.version,
+                       "inference": "simulated" if predictor.demo else "available" if predictor.model is not None else "unavailable",
+                       "simulated": predictor.demo}}
+
+
 @router.get("/notifications")
 def notes(u: User = Depends(current_user), db: Session = Depends(get_db)):
     now = dt.datetime.now(dt.timezone.utc)

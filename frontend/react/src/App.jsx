@@ -6,6 +6,7 @@ import { AdminDashboard } from "./pages/AdminDashboard.jsx";
 import { CaseDetailPage, CasesPage } from "./pages/CasesPage.jsx";
 import { ModelsPage } from "./pages/ModelsPage.jsx";
 import { OverviewDashboard } from "./pages/OverviewDashboard.jsx";
+import { RoleDashboard } from "./pages/RoleDashboard.jsx";
 import { UploadPage } from "./pages/UploadPage.jsx";
 import { AssistantWidget } from "./components/AssistantWidget.jsx";
 
@@ -148,7 +149,7 @@ export function App() {
     setSidebarCollapsed(false);
     setAuthError("");
     navigate(profile?.role === "admin" ? "/admin"
-      : ["ml_engineer", "researcher"].includes(profile?.role) ? "/models" : "/dashboard");
+      : "/dashboard");
   }
 
   function toggleWorkspaceNav() {
@@ -158,7 +159,7 @@ export function App() {
   const workspaceNavExpanded = window.matchMedia("(max-width: 900px)").matches ? menuOpen : !sidebarCollapsed;
 
   const roleLabel = ({ patient: "Patient", clinician: "Dermatologist", researcher: "Medical Researcher", ml_engineer: "ML Engineer", admin: "Administrator" })[user?.role] || "DermAI Member";
-  const workspaceHome = user?.role === "admin" ? "/admin" : ["patient", "clinician"].includes(user?.role) ? "/dashboard" : "/models";
+  const workspaceHome = user?.role === "admin" ? "/admin" : "/dashboard";
   const sidebarNote = ["patient", "clinician"].includes(user?.role)
     ? ["Private skin health workspace", "Your images stay in your account. Analysis runs only when you request it."]
     : ["Aggregate platform workspace", "Review platform activity and model information without viewing patient images."];
@@ -168,10 +169,12 @@ export function App() {
     ["/dashboard", "Dashboard", "⌂", "dashboard"], ["/cases", "Patient Cases", "▱", "cases"], ["/upload", "New Analysis", "◎", "upload"], ["/profile", "Profile", "♙", "profile"],
   ] : user?.role === "admin" ? [
     ["/admin", "Dashboard", "⌂", "admin"], ["/models", "Model Registry", "▤", "models"], ["/profile", "Profile", "♙", "profile"],
+  ] : ["ml_engineer", "researcher"].includes(user?.role) ? [
+    ["/dashboard", "Dashboard", "⌂", "dashboard"], ["/models", "Model Registry", "▤", "models"], ["/profile", "Profile", "♙", "profile"],
   ] : [
     ["/models", "Model Registry", "▤", "models"], ["/profile", "Profile", "♙", "profile"],
   ];
-  const pageTitle = route.page === "dashboard" ? (user?.role === "clinician" ? "Dermatologist Dashboard" : "Patient Dashboard")
+  const pageTitle = route.page === "dashboard" ? ({ clinician: "Dermatologist Dashboard", ml_engineer: "ML Engineer Dashboard", researcher: "Researcher Dashboard" }[user?.role] || "Patient Dashboard")
     : route.page === "admin" ? "Administrator Dashboard"
       : route.page === "models" ? "Model Registry"
         : route.page === "cases" || route.page === "case" ? "Patient Cases"
@@ -221,7 +224,7 @@ export function App() {
               : route.page === "admin"
                 ? user?.role === "admin" ? <AdminDashboard user={user} /> : user ? <div className="panel admin-access-denied" role="alert"><h1>Administrator access required</h1><p>This account does not have administrator permissions.</p></div> : <AuthPage mode="login" onSignedIn={handleSignedIn} onNavigate={navigate} />
               : route.page === "dashboard"
-                ? user && ["patient", "clinician"].includes(user.role) ? <OverviewDashboard role={user.role} onNavigate={navigate} /> : user ? <div className="panel admin-access-denied" role="alert"><h1>Dashboard access required</h1><p>This dashboard is available to patient and clinician accounts.</p></div> : <AuthPage mode="login" onSignedIn={handleSignedIn} onNavigate={navigate} />
+                ? user && ["patient", "clinician"].includes(user.role) ? <OverviewDashboard role={user.role} onNavigate={navigate} /> : user && ["ml_engineer", "researcher"].includes(user.role) ? <RoleDashboard role={user.role} onNavigate={navigate} /> : user?.role === "admin" ? <AdminDashboard user={user} /> : user ? <div className="panel admin-access-denied" role="alert"><h1>Dashboard access required</h1><p>Sign in with an account assigned to a dashboard role.</p></div> : <AuthPage mode="login" onSignedIn={handleSignedIn} onNavigate={navigate} />
               : route.page === "models"
                 ? user && ["admin", "ml_engineer", "researcher"].includes(user.role) ? <ModelsPage user={user} /> : user ? <div className="panel admin-access-denied" role="alert"><h1>Model registry access required</h1><p>This account cannot view model versions.</p></div> : <AuthPage mode="login" onSignedIn={handleSignedIn} onNavigate={navigate} />
               : route.page === "profile"
