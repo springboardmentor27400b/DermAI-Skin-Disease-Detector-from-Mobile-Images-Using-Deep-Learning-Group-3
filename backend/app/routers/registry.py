@@ -12,7 +12,7 @@ from ..models import AuditLog, ModelVersion, User
 from ..services.inference import Predictor, predictor
 
 router = APIRouter(prefix="/models", tags=["model-management"])
-DEFAULT_RECOMMENDED_MODEL_VERSION = "pad-ufes20-ensemble-v1"
+DEFAULT_RECOMMENDED_MODEL_VERSION = "pad-ufes20-compact-ensemble-v1"
 
 
 def checkpoint_path(path: str | Path) -> Path:
@@ -102,6 +102,10 @@ def select_default_model(models):
 def init_models(db: Session):
     """Register checkpoints in MODEL_DIR; without a usable checkpoint, inference remains unavailable."""
     root = Path(settings.model_dir).expanduser().resolve()
+    default_before = db.query(ModelVersion).filter_by(version=DEFAULT_RECOMMENDED_MODEL_VERSION).first()
+    default_was_available = bool(
+        default_before and default_before.path and checkpoint_path(default_before.path).is_file()
+    )
     files = [*root.glob("*.pt"), *root.glob("*.ensemble.json")]
     for f in sorted(files):
         if f.name.endswith(".ensemble.json"):
@@ -131,9 +135,17 @@ def init_models(db: Session):
     active = db.query(ModelVersion).filter_by(active=True).first()
     trained = [m for m in db.query(ModelVersion).all()
                if m.path and checkpoint_path(m.path).is_file()]
+    recommended = next((m for m in trained if m.version == DEFAULT_RECOMMENDED_MODEL_VERSION), None)
     # Preserve a valid administrator-selected model. For a missing/invalid active
     # entry, choose a compatible cohort and rank it on validation macro-F1 only.
-    if trained and (not active or not active.path or not checkpoint_path(active.path).is_file()):
+    # When the compact ensemble first becomes available on the existing Render
+    # service, replace its old single-MobileNet default once. After that, ordinary
+    # admin activations survive restarts because the ensemble file is already present.
+    if (recommended is not None and not default_was_available
+            and active is not None and active.version == "mobilenet_v3_large"):
+        db.query(ModelVersion).update({"active": False})
+        recommended.active = True
+    elif trained and (not active or not active.path or not checkpoint_path(active.path).is_file()):
         best = select_default_model(trained)
         db.query(ModelVersion).update({"active": False})
         best.active = True

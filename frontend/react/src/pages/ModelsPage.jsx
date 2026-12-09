@@ -120,6 +120,7 @@ export function ModelsPage({ user }) {
       return <article className="panel model-card" key={model.id}>
         <div className="model-card-heading"><div><span className="step-label">{model.arch || "Architecture unavailable"}</span><h2>{model.version}</h2></div><span className={`model-status ${model.active ? "is-active" : ""}`}>{model.active ? "Active" : "Registered"}</span></div>
         <dl className="model-details"><div><dt>Dataset</dt><dd>{model.dataset_version || "Not recorded"}</dd></div><div><dt>Registered</dt><dd>{dateLabel(model.created)}</dd></div><div><dt>Validation macro F1</dt><dd>{metric(model.metrics?.best_validation?.macro_f1 ?? model.metrics?.validation?.macro_f1 ?? model.metrics?.training?.best_val_macro_f1)}</dd></div></dl>
+        {model.metrics?.metrics_note && <p className="model-card-note">{model.metrics.metrics_note}</p>}
         <div className="model-actions">
           {canManage && <button className="button button-outline button-small" type="button" disabled={loadingEvaluation === model.id} onClick={() => showEvaluation(model.id)}>{loadingEvaluation === model.id ? "Loading…" : evaluation ? "Refresh evaluation" : "View evaluation"}</button>}
           {canManage && !model.active && <button className="button button-primary button-small" type="button" disabled={activating === model.id} onClick={() => activate(model)}>{activating === model.id ? "Activating…" : "Activate / roll back"}</button>}

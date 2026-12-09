@@ -1,0 +1,48 @@
+{
+  "type": "soft_voting_ensemble",
+  "version": "pad-ufes20-compact-ensemble-v1",
+  "arch": "soft_voting_ensemble",
+  "dataset_version": "PAD-UFES-20 v1",
+  "classes": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SCC",
+    "SEK"
+  ],
+  "input_size": 224,
+  "confidence_temperature": 1.0,
+  "members": [
+    {
+      "path": "efficientnet_b0_extended.pt",
+      "weight": 0.5,
+      "temperature": 1.0
+    },
+    {
+      "path": "mobilenet_v3_large.pt",
+      "weight": 0.5,
+      "temperature": 1.0
+    }
+  ],
+  "config": {
+    "dataset_metadata_sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+    "split_sha256": "027c651342d401f08caea4856f93edabcd8d7e1d9460493014fcc4228005ba04",
+    "split_rows": {
+      "train": 1378,
+      "validation": 460,
+      "test": 460
+    },
+    "classes": [
+      "ACK",
+      "BCC",
+      "MEL",
+      "NEV",
+      "SCC",
+      "SEK"
+    ],
+    "dataset": "PAD-UFES-20"
+  },
+  "selection_policy": "Equal-weight soft voting with an explicit uncalibrated temperature",
+  "metrics_note": "This compact ensemble has not been separately evaluated or calibrated. Member metrics are internal PAD-UFES-20 results only; they are not external clinical validation or diagnostic evidence."
+}

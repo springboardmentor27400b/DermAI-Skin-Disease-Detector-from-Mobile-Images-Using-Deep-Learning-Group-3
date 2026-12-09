@@ -30,3 +30,6 @@ infra/
 .vscode/
 .github/
 !backend/models/mobilenet_v3_large.pt
+!backend/models/efficientnet_b0_extended.pt
+!backend/models/densenet121.pt
+!backend/models/vit_tiny.pt

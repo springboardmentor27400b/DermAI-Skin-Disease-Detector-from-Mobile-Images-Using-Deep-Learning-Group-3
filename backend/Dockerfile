@@ -26,7 +26,16 @@ RUN set -eux; \
     esac
 RUN pip install --no-cache-dir 'psycopg[binary]>=3.2'
 COPY backend/app ./app
-COPY backend/models/mobilenet_v3_large.pt backend/models/mobilenet_v3_large.metrics.json ./models/
+COPY backend/models/mobilenet_v3_large.pt \
+    backend/models/mobilenet_v3_large.metrics.json \
+    backend/models/efficientnet_b0_extended.pt \
+    backend/models/efficientnet_b0_extended.metrics.json \
+    backend/models/densenet121.pt \
+    backend/models/densenet121.metrics.json \
+    backend/models/vit_tiny.pt \
+    backend/models/vit_tiny.metrics.json \
+    backend/models/pad_ufes20_compact_ensemble.ensemble.json \
+    ./models/
 COPY frontend/ ./frontend/
 COPY --from=frontend-build /src/frontend/react/dist ./frontend/react/dist
 RUN useradd --create-home --shell /usr/sbin/nologin app \
