@@ -1,6 +1,7 @@
 {
   "arch": "resnet50_multiscale_fusion",
   "version": "pad-ufes20-resnet50_multiscale_fusion",
+  "metrics_note": "Internal PAD-UFES-20 patient-grouped held-out test metrics; reporting only, not external clinical validation or diagnostic evidence.",
   "classes": [
     "ACK",
     "BCC",

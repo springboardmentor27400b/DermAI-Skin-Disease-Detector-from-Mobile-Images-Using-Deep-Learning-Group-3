@@ -1,6 +1,7 @@
 {
   "arch": "resnet50",
   "version": "pad-ufes20-resnet50-extended-8epoch",
+  "metrics_note": "Internal PAD-UFES-20 patient-grouped held-out test metrics; reporting only, not external clinical validation or diagnostic evidence.",
   "classes": [
     "ACK",
     "BCC",

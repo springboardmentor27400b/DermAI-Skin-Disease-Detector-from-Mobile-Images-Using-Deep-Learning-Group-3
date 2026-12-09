@@ -33,3 +33,5 @@ infra/
 !backend/models/efficientnet_b0_extended.pt
 !backend/models/densenet121.pt
 !backend/models/vit_tiny.pt
+!backend/models/resnet50_extended.pt
+!backend/models/resnet50_multiscale_fusion.pt

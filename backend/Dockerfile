@@ -34,6 +34,10 @@ COPY backend/models/mobilenet_v3_large.pt \
     backend/models/densenet121.metrics.json \
     backend/models/vit_tiny.pt \
     backend/models/vit_tiny.metrics.json \
+    backend/models/resnet50_extended.pt \
+    backend/models/resnet50_extended.metrics.json \
+    backend/models/resnet50_multiscale_fusion.pt \
+    backend/models/resnet50_multiscale_fusion.metrics.json \
     backend/models/pad_ufes20_compact_ensemble.ensemble.json \
     ./models/
 COPY frontend/ ./frontend/
