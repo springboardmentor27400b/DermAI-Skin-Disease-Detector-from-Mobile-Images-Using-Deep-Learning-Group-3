@@ -11,7 +11,7 @@ services:
     autoDeployTrigger: checksPass
     envVars:
       - key: DATABASE_URL
-        value: sqlite:////tmp/dermai.db
+        sync: false
       - key: SECRET_KEY
         generateValue: true
       - key: PORT
