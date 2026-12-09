@@ -1,0 +1,189 @@
+{
+  "dataset_name": "HAM10000",
+  "total_records": 10015,
+  "unique_lesions": 7470,
+  "lesions_with_multi_images": 1956,
+  "max_images_per_lesion": 6,
+  "class_breakdown": [
+    {
+      "code": "nv",
+      "name": "Melanocytic Nevi",
+      "category": "Benign",
+      "count": 6705,
+      "percentage": 66.95
+    },
+    {
+      "code": "mel",
+      "name": "Melanoma",
+      "category": "Malignant",
+      "count": 1113,
+      "percentage": 11.11
+    },
+    {
+      "code": "bkl",
+      "name": "Benign Keratosis-like Lesions",
+      "category": "Benign",
+      "count": 1099,
+      "percentage": 10.97
+    },
+    {
+      "code": "bcc",
+      "name": "Basal Cell Carcinoma",
+      "category": "Malignant",
+      "count": 514,
+      "percentage": 5.13
+    },
+    {
+      "code": "akiec",
+      "name": "Actinic Keratoses & Bowen's Disease",
+      "category": "Pre-cancerous",
+      "count": 327,
+      "percentage": 3.27
+    },
+    {
+      "code": "vasc",
+      "name": "Vascular Lesions",
+      "category": "Benign",
+      "count": 142,
+      "percentage": 1.42
+    },
+    {
+      "code": "df",
+      "name": "Dermatofibroma",
+      "category": "Benign",
+      "count": 115,
+      "percentage": 1.15
+    }
+  ],
+  "age_statistics": {
+    "count": 9958,
+    "missing": 57,
+    "mean": 51.86,
+    "std": 16.97,
+    "median": 50.0,
+    "min": 0.0,
+    "max": 85.0,
+    "q25": 40.0,
+    "q75": 65.0
+  },
+  "sex_distribution": {
+    "male": 5406,
+    "female": 4552,
+    "unknown": 57
+  },
+  "anatomical_localization": {
+    "back": 2192,
+    "lower extremity": 2077,
+    "trunk": 1404,
+    "upper extremity": 1118,
+    "abdomen": 1022,
+    "face": 745,
+    "chest": 407,
+    "foot": 319,
+    "unknown": 234,
+    "neck": 168,
+    "scalp": 128,
+    "hand": 90,
+    "ear": 56,
+    "genital": 48,
+    "acral": 7
+  },
+  "ground_truth_verification": {
+    "histo": 5340,
+    "follow_up": 3704,
+    "consensus": 902,
+    "confocal": 69
+  },
+  "local_images_status": {
+    "directory_exists": true,
+    "total_files": 70,
+    "readable_count": 70,
+    "corrupt_count": 0,
+    "color_modes": {
+      "RGB": 70
+    },
+    "sample_dimensions": [
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      },
+      {
+        "width": 600,
+        "height": 450
+      }
+    ],
+    "mean_aspect_ratio": 1.3329999999999997
+  }
+}

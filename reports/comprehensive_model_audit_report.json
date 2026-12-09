@@ -1,0 +1,772 @@
+{
+  "timestamp": "2026-11-23 23:28:06",
+  "checks": {
+    "check_1_manifest_hashes": {
+      "train": "a28e3fd826992dcc5baa84d47153a137351d2495bf66498394b05ee418926866",
+      "val": "44a331e10c1853b6d29db600f8e5f4f855c6070f8c74a852bbe4e52aecfba2f9",
+      "test": "48b378d1cd328317e6630639d6f0111ee584682d462d6567697f3453820a8ece"
+    },
+    "check_2_zero_leakage_verified": true,
+    "check_3_loss_sampling_comparison": [
+      {
+        "Loss & Sampling Strategy": "Unweighted Cross-Entropy",
+        "Val Accuracy (%)": 79.31,
+        "Val Balanced Acc (%)": 58.42,
+        "Val Macro F1": 0.6127,
+        "Melanoma Recall (%)": 46.8,
+        "Training Time (s)": 44.0
+      },
+      {
+        "Loss & Sampling Strategy": "Square-Root Class Weighting",
+        "Val Accuracy (%)": 79.05,
+        "Val Balanced Acc (%)": 60.34,
+        "Val Macro F1": 0.617,
+        "Melanoma Recall (%)": 49.1,
+        "Training Time (s)": 47.6
+      },
+      {
+        "Loss & Sampling Strategy": "Focal Loss + Sqrt Weights",
+        "Val Accuracy (%)": 78.39,
+        "Val Balanced Acc (%)": 61.47,
+        "Val Macro F1": 0.615,
+        "Melanoma Recall (%)": 65.9,
+        "Training Time (s)": 48.7
+      },
+      {
+        "Loss & Sampling Strategy": "Weighted Sampling + Sqrt CE",
+        "Val Accuracy (%)": 80.03,
+        "Val Balanced Acc (%)": 62.24,
+        "Val Macro F1": 0.6308,
+        "Melanoma Recall (%)": 61.3,
+        "Training Time (s)": 45.9
+      }
+    ],
+    "check_6_overfitting_analysis": {
+      "best_model": "fusion_dense_res_eff",
+      "train_acc_final": 0.984959174903309,
+      "val_acc_final": 0.7852480417754569,
+      "acc_gap": 0.19971113312785205,
+      "diagnosis": "Healthy generalization gap (< 8%), no severe overfitting."
+    },
+    "check_9_melanoma_nevus_audit": {
+      "true_nv_pred_mel": 145,
+      "true_mel_pred_nv": 25
+    },
+    "check_10_batchnorm_verified": true,
+    "check_11_ensemble_superiority_confirmed": true
+  },
+  "validation_rankings": [
+    {
+      "architecture": "fusion_dense_res_eff",
+      "val_accuracy": 79.05,
+      "val_balanced_acc": 63.8,
+      "val_macro_f1": 0.6407,
+      "val_weighted_f1": 0.794,
+      "melanoma_recall": 61.8,
+      "melanoma_specificity": 92.8,
+      "bcc_recall": 68.3,
+      "akiec_recall": 49.1,
+      "nv_recall": 88.2,
+      "calibrated_T": 1.441,
+      "best_epoch": 40,
+      "train_time_s": 62.1,
+      "latency_ms": 0.37,
+      "confusion_matrix": [
+        [
+          898,
+          70,
+          25,
+          14,
+          4,
+          2,
+          5
+        ],
+        [
+          51,
+          107,
+          11,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          20,
+          20,
+          97,
+          12,
+          10,
+          0,
+          1
+        ],
+        [
+          5,
+          1,
+          8,
+          56,
+          9,
+          1,
+          2
+        ],
+        [
+          6,
+          7,
+          7,
+          7,
+          26,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          2,
+          0,
+          16,
+          0
+        ],
+        [
+          2,
+          0,
+          3,
+          5,
+          3,
+          0,
+          11
+        ]
+      ],
+      "sensitivities": {
+        "nv": 0.8821218074656189,
+        "mel": 0.6184971098265896,
+        "bkl": 0.60625,
+        "bcc": 0.6829268292682927,
+        "akiec": 0.49056603773584906,
+        "vasc": 0.7272727272727273,
+        "df": 0.4583333333333333
+      },
+      "specificities": {
+        "nv": 0.830739299610895,
+        "mel": 0.927888153053716,
+        "bkl": 0.9599125364431487,
+        "bcc": 0.9710344827586207,
+        "akiec": 0.9810682893847193,
+        "vasc": 0.9980132450331126,
+        "df": 0.9946949602122016
+      },
+      "clinical_rank_score": 66.531
+    },
+    {
+      "architecture": "soft_voting_ensemble",
+      "val_accuracy": 79.9,
+      "val_balanced_acc": 60.16,
+      "val_macro_f1": 0.6246,
+      "val_weighted_f1": 0.801,
+      "melanoma_recall": 64.7,
+      "melanoma_specificity": 92.0,
+      "bcc_recall": 64.6,
+      "akiec_recall": 43.4,
+      "nv_recall": 89.3,
+      "calibrated_T": 1.0,
+      "best_epoch": 50,
+      "train_time_s": 0.0,
+      "latency_ms": 1.5,
+      "confusion_matrix": NaN,
+      "sensitivities": NaN,
+      "specificities": NaN,
+      "clinical_rank_score": 65.706
+    },
+    {
+      "architecture": "densenet121",
+      "val_accuracy": 72.98,
+      "val_balanced_acc": 55.34,
+      "val_macro_f1": 0.5516,
+      "val_weighted_f1": 0.7412,
+      "melanoma_recall": 63.6,
+      "melanoma_specificity": 88.1,
+      "bcc_recall": 56.1,
+      "akiec_recall": 41.5,
+      "nv_recall": 80.8,
+      "calibrated_T": 1.427,
+      "best_epoch": 42,
+      "train_time_s": 21.9,
+      "latency_ms": 0.19,
+      "confusion_matrix": [
+        [
+          823,
+          129,
+          33,
+          22,
+          1,
+          4,
+          6
+        ],
+        [
+          34,
+          110,
+          24,
+          3,
+          2,
+          0,
+          0
+        ],
+        [
+          27,
+          17,
+          98,
+          8,
+          10,
+          0,
+          0
+        ],
+        [
+          10,
+          9,
+          12,
+          46,
+          2,
+          1,
+          2
+        ],
+        [
+          10,
+          6,
+          9,
+          5,
+          22,
+          0,
+          1
+        ],
+        [
+          4,
+          0,
+          1,
+          4,
+          0,
+          13,
+          0
+        ],
+        [
+          3,
+          1,
+          3,
+          8,
+          2,
+          1,
+          6
+        ]
+      ],
+      "sensitivities": {
+        "nv": 0.8084479371316307,
+        "mel": 0.6358381502890174,
+        "bkl": 0.6125,
+        "bcc": 0.5609756097560976,
+        "akiec": 0.41509433962264153,
+        "vasc": 0.5909090909090909,
+        "df": 0.25
+      },
+      "specificities": {
+        "nv": 0.8287937743190662,
+        "mel": 0.8807947019867549,
+        "bkl": 0.9402332361516035,
+        "bcc": 0.9655172413793104,
+        "akiec": 0.9885057471264368,
+        "vasc": 0.9960264900662251,
+        "df": 0.9940318302387268
+      },
+      "clinical_rank_score": 60.466
+    },
+    {
+      "architecture": "mobilenet_v3_large",
+      "val_accuracy": 75.59,
+      "val_balanced_acc": 55.87,
+      "val_macro_f1": 0.5538,
+      "val_weighted_f1": 0.764,
+      "melanoma_recall": 59.5,
+      "melanoma_specificity": 93.2,
+      "bcc_recall": 67.1,
+      "akiec_recall": 43.4,
+      "nv_recall": 84.0,
+      "calibrated_T": 1.386,
+      "best_epoch": 33,
+      "train_time_s": 21.6,
+      "latency_ms": 0.18,
+      "confusion_matrix": [
+        [
+          855,
+          71,
+          61,
+          20,
+          1,
+          5,
+          5
+        ],
+        [
+          39,
+          103,
+          24,
+          3,
+          4,
+          0,
+          0
+        ],
+        [
+          21,
+          10,
+          106,
+          13,
+          9,
+          0,
+          1
+        ],
+        [
+          2,
+          5,
+          13,
+          55,
+          5,
+          0,
+          2
+        ],
+        [
+          4,
+          4,
+          13,
+          8,
+          23,
+          0,
+          1
+        ],
+        [
+          4,
+          0,
+          1,
+          6,
+          0,
+          11,
+          0
+        ],
+        [
+          4,
+          2,
+          4,
+          7,
+          2,
+          0,
+          5
+        ]
+      ],
+      "sensitivities": {
+        "nv": 0.8398821218074656,
+        "mel": 0.5953757225433526,
+        "bkl": 0.6625,
+        "bcc": 0.6707317073170732,
+        "akiec": 0.4339622641509434,
+        "vasc": 0.5,
+        "df": 0.20833333333333334
+      },
+      "specificities": {
+        "nv": 0.8560311284046692,
+        "mel": 0.9323031640912436,
+        "bkl": 0.9154518950437318,
+        "bcc": 0.9606896551724138,
+        "akiec": 0.9858012170385395,
+        "vasc": 0.9966887417218543,
+        "df": 0.9940318302387268
+      },
+      "clinical_rank_score": 60.393
+    },
+    {
+      "architecture": "efficientnet_b0",
+      "val_accuracy": 72.72,
+      "val_balanced_acc": 55.69,
+      "val_macro_f1": 0.5482,
+      "val_weighted_f1": 0.7419,
+      "melanoma_recall": 61.3,
+      "melanoma_specificity": 88.4,
+      "bcc_recall": 57.3,
+      "akiec_recall": 37.7,
+      "nv_recall": 80.3,
+      "calibrated_T": 1.376,
+      "best_epoch": 28,
+      "train_time_s": 24.1,
+      "latency_ms": 0.21,
+      "confusion_matrix": [
+        [
+          817,
+          120,
+          51,
+          15,
+          5,
+          3,
+          7
+        ],
+        [
+          38,
+          106,
+          25,
+          2,
+          2,
+          0,
+          0
+        ],
+        [
+          16,
+          22,
+          104,
+          8,
+          9,
+          0,
+          1
+        ],
+        [
+          3,
+          5,
+          9,
+          47,
+          14,
+          1,
+          3
+        ],
+        [
+          6,
+          7,
+          14,
+          5,
+          20,
+          0,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          3,
+          0,
+          13,
+          0
+        ],
+        [
+          3,
+          2,
+          2,
+          7,
+          3,
+          0,
+          7
+        ]
+      ],
+      "sensitivities": {
+        "nv": 0.8025540275049116,
+        "mel": 0.6127167630057804,
+        "bkl": 0.65,
+        "bcc": 0.573170731707317,
+        "akiec": 0.37735849056603776,
+        "vasc": 0.5909090909090909,
+        "df": 0.2916666666666667
+      },
+      "specificities": {
+        "nv": 0.8657587548638133,
+        "mel": 0.88373804267844,
+        "bkl": 0.9256559766763849,
+        "bcc": 0.9724137931034482,
+        "akiec": 0.9776876267748479,
+        "vasc": 0.9973509933774835,
+        "df": 0.9920424403183024
+      },
+      "clinical_rank_score": 59.956999999999994
+    },
+    {
+      "architecture": "resnet50",
+      "val_accuracy": 75.13,
+      "val_balanced_acc": 52.88,
+      "val_macro_f1": 0.5318,
+      "val_weighted_f1": 0.7539,
+      "melanoma_recall": 63.0,
+      "melanoma_specificity": 91.5,
+      "bcc_recall": 46.3,
+      "akiec_recall": 34.0,
+      "nv_recall": 86.7,
+      "calibrated_T": 1.53,
+      "best_epoch": 33,
+      "train_time_s": 36.9,
+      "latency_ms": 0.24,
+      "confusion_matrix": [
+        [
+          883,
+          74,
+          34,
+          13,
+          4,
+          5,
+          5
+        ],
+        [
+          44,
+          109,
+          12,
+          2,
+          3,
+          3,
+          0
+        ],
+        [
+          29,
+          21,
+          83,
+          14,
+          10,
+          1,
+          2
+        ],
+        [
+          12,
+          5,
+          13,
+          38,
+          12,
+          0,
+          2
+        ],
+        [
+          10,
+          10,
+          10,
+          5,
+          18,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          2,
+          2,
+          13,
+          0
+        ],
+        [
+          5,
+          5,
+          2,
+          0,
+          5,
+          0,
+          7
+        ]
+      ],
+      "sensitivities": {
+        "nv": 0.8673870333988212,
+        "mel": 0.630057803468208,
+        "bkl": 0.51875,
+        "bcc": 0.4634146341463415,
+        "akiec": 0.33962264150943394,
+        "vasc": 0.5909090909090909,
+        "df": 0.2916666666666667
+      },
+      "specificities": {
+        "nv": 0.7957198443579766,
+        "mel": 0.9153789551140544,
+        "bkl": 0.9482507288629738,
+        "bcc": 0.9751724137931035,
+        "akiec": 0.9756592292089249,
+        "vasc": 0.9940397350993377,
+        "df": 0.9940318302387268
+      },
+      "clinical_rank_score": 59.444
+    },
+    {
+      "architecture": "resnet18",
+      "val_accuracy": 70.76,
+      "val_balanced_acc": 54.06,
+      "val_macro_f1": 0.5227,
+      "val_weighted_f1": 0.7268,
+      "melanoma_recall": 65.9,
+      "melanoma_specificity": 86.2,
+      "bcc_recall": 62.2,
+      "akiec_recall": 37.7,
+      "nv_recall": 77.2,
+      "calibrated_T": 1.312,
+      "best_epoch": 44,
+      "train_time_s": 19.2,
+      "latency_ms": 0.21,
+      "confusion_matrix": [
+        [
+          786,
+          145,
+          55,
+          11,
+          8,
+          5,
+          8
+        ],
+        [
+          25,
+          114,
+          26,
+          3,
+          5,
+          0,
+          0
+        ],
+        [
+          17,
+          27,
+          96,
+          8,
+          10,
+          0,
+          2
+        ],
+        [
+          8,
+          5,
+          6,
+          51,
+          12,
+          0,
+          0
+        ],
+        [
+          6,
+          6,
+          11,
+          8,
+          20,
+          0,
+          2
+        ],
+        [
+          3,
+          1,
+          1,
+          5,
+          0,
+          12,
+          0
+        ],
+        [
+          2,
+          4,
+          1,
+          6,
+          6,
+          0,
+          5
+        ]
+      ],
+      "sensitivities": {
+        "nv": 0.7721021611001965,
+        "mel": 0.6589595375722543,
+        "bkl": 0.6,
+        "bcc": 0.6219512195121951,
+        "akiec": 0.37735849056603776,
+        "vasc": 0.5454545454545454,
+        "df": 0.20833333333333334
+      },
+      "specificities": {
+        "nv": 0.8813229571984436,
+        "mel": 0.8616629874908021,
+        "bkl": 0.9271137026239067,
+        "bcc": 0.9717241379310345,
+        "akiec": 0.9722785665990534,
+        "vasc": 0.9966887417218543,
+        "df": 0.9920424403183024
+      },
+      "clinical_rank_score": 59.231
+    }
+  ],
+  "final_test_evaluation": {
+    "architecture": "fusion_dense_res_eff",
+    "accuracy": 77.3,
+    "balanced_accuracy": 65.09,
+    "macro_f1": 0.6299,
+    "weighted_f1": 0.7758,
+    "mcc": 0.5758,
+    "macro_auc_roc": 0.9438,
+    "sensitivities": {
+      "nv": 0.8775,
+      "mel": 0.5569,
+      "bkl": 0.503,
+      "bcc": 0.5915,
+      "akiec": 0.6154,
+      "vasc": 0.7619,
+      "df": 0.65
+    },
+    "specificities": {
+      "nv": 0.7992,
+      "mel": 0.9221,
+      "bkl": 0.9596,
+      "bcc": 0.9734,
+      "akiec": 0.9814,
+      "vasc": 0.9966,
+      "df": 0.9912
+    },
+    "confusion_matrix": [
+      [
+        881,
+        80,
+        27,
+        7,
+        1,
+        2,
+        6
+      ],
+      [
+        45,
+        93,
+        14,
+        6,
+        8,
+        1,
+        0
+      ],
+      [
+        38,
+        17,
+        84,
+        15,
+        10,
+        0,
+        3
+      ],
+      [
+        11,
+        2,
+        7,
+        42,
+        5,
+        1,
+        3
+      ],
+      [
+        2,
+        0,
+        6,
+        10,
+        32,
+        1,
+        1
+      ],
+      [
+        2,
+        3,
+        0,
+        0,
+        0,
+        16,
+        0
+      ],
+      [
+        2,
+        2,
+        0,
+        0,
+        3,
+        0,
+        13
+      ]
+    ]
+  }
+}

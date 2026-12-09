@@ -1,0 +1,159 @@
+{
+  "dataset_counts": {
+    "raw_images": 10015,
+    "processed_images_224": 10015,
+    "metadata_csv": true
+  },
+  "splits": {
+    "test_manifest.csv": {
+      "total_lines": 1503,
+      "header": "lesion_id,image_id,dx,dx_type,age,sex,localization,dataset"
+    },
+    "train_manifest.csv": {
+      "total_lines": 6982,
+      "header": "lesion_id,image_id,dx,dx_type,age,sex,localization,dataset"
+    },
+    "val_manifest.csv": {
+      "total_lines": 1533,
+      "header": "lesion_id,image_id,dx,dx_type,age,sex,localization,dataset"
+    }
+  },
+  "checkpoints": [
+    {
+      "rel_path": "models\\best_model.pth",
+      "size_mb": 42.72
+    },
+    {
+      "rel_path": "models\\mobilenet_v3_small_derm.pth",
+      "size_mb": 5.95
+    },
+    {
+      "rel_path": "models\\resnet18_derm.pth",
+      "size_mb": 42.72
+    },
+    {
+      "rel_path": "models\\baseline_backup\\best_model.pth",
+      "size_mb": 42.72
+    },
+    {
+      "rel_path": "models\\baseline_backup\\mobilenet_v3_small_derm.pth",
+      "size_mb": 5.95
+    },
+    {
+      "rel_path": "models\\baseline_backup\\resnet18_derm.pth",
+      "size_mb": 42.72
+    },
+    {
+      "rel_path": "models\\experiments\\exp_comparative_20261103_063710_mobilenet_v3_small_best_val.pth",
+      "size_mb": 5.96
+    },
+    {
+      "rel_path": "models\\experiments\\exp_comparative_20261103_063710_resnet18_best_val.pth",
+      "size_mb": 42.73
+    },
+    {
+      "rel_path": "models\\experiments\\exp_comparative_20261109_162407_mobilenet_v3_small_best_val.pth",
+      "size_mb": 5.96
+    },
+    {
+      "rel_path": "models\\experiments\\exp_comparative_20261109_162407_resnet18_best_val.pth",
+      "size_mb": 42.73
+    }
+  ],
+  "reports": [
+    "reports\\eda_summary.json",
+    "reports\\experiments\\exp_comparative_20261109_162407\\EXPERIMENT_REPORT.md",
+    "reports\\experiments\\exp_comparative_20261109_162407\\experiment_summary.json"
+  ],
+  "backend_files": [
+    "backend\\__init__.py",
+    "backend\\app\\auth.py",
+    "backend\\app\\database.py",
+    "backend\\app\\init_db.py",
+    "backend\\app\\main.py",
+    "backend\\app\\models.py",
+    "backend\\app\\mongo_db.py",
+    "backend\\app\\schemas.py",
+    "backend\\app\\__init__.py",
+    "backend\\app\\ml\\dataset.py",
+    "backend\\app\\ml\\dataset_pipeline.py",
+    "backend\\app\\ml\\download_ham10000.py",
+    "backend\\app\\ml\\eda.py",
+    "backend\\app\\ml\\evaluate.py",
+    "backend\\app\\ml\\image_quality.py",
+    "backend\\app\\ml\\inference.py",
+    "backend\\app\\ml\\localization.py",
+    "backend\\app\\ml\\preprocessing.py",
+    "backend\\app\\ml\\run_experiment.py",
+    "backend\\app\\ml\\split.py",
+    "backend\\app\\ml\\train.py",
+    "backend\\app\\ml\\train_full_models.py",
+    "backend\\app\\ml\\train_full_models_optimized.py",
+    "backend\\app\\ml\\train_model.py",
+    "backend\\app\\ml\\verify_experimental_inference.py",
+    "backend\\app\\ml\\__init__.py",
+    "backend\\app\\routes\\admin_routes.py",
+    "backend\\app\\routes\\auth_routes.py",
+    "backend\\app\\routes\\cases.py",
+    "backend\\app\\routes\\database_routes.py",
+    "backend\\app\\routes\\dataset_routes.py",
+    "backend\\app\\routes\\model_routes.py",
+    "backend\\app\\routes\\patient_routes.py",
+    "backend\\app\\routes\\__init__.py",
+    "backend\\tests\\test_api.py",
+    "backend\\tests\\test_api_prediction.py",
+    "backend\\tests\\test_auth.py",
+    "backend\\tests\\test_dataset_pipeline.py",
+    "backend\\tests\\test_experimental_inference.py",
+    "backend\\tests\\test_full_m1_m2_verification.py",
+    "backend\\tests\\test_image_upload_regression.py",
+    "backend\\tests\\test_patient_isolation_and_admin.py",
+    "backend\\tests\\test_preprocessing.py",
+    "backend\\tests\\test_training_pipeline.py",
+    "backend\\tests\\verify_live_upload.py"
+  ],
+  "frontend_files": [
+    "frontend\\src\\api.ts",
+    "frontend\\src\\App.tsx",
+    "frontend\\src\\index.css",
+    "frontend\\src\\main.tsx",
+    "frontend\\src\\components\\AdminDashboard.tsx",
+    "frontend\\src\\components\\AdminSection.tsx",
+    "frontend\\src\\components\\AnalysisSection.tsx",
+    "frontend\\src\\components\\AuthModal.tsx",
+    "frontend\\src\\components\\CaseHistorySection.tsx",
+    "frontend\\src\\components\\DashboardSection.tsx",
+    "frontend\\src\\components\\DatabaseSection.tsx",
+    "frontend\\src\\components\\LandingSection.tsx",
+    "frontend\\src\\components\\ModelCenterSection.tsx",
+    "frontend\\src\\components\\Navbar.tsx",
+    "frontend\\src\\components\\PatientsSection.tsx",
+    "frontend\\src\\components\\ProfileSection.tsx",
+    "frontend\\src\\components\\ReportsSection.tsx",
+    "frontend\\src\\components\\ResultsSection.tsx",
+    "frontend\\src\\components\\Sidebar.tsx",
+    "frontend\\src\\components\\ThreeBackground.tsx",
+    "frontend\\src\\components\\TopHeader.tsx",
+    "frontend\\src\\components\\UploadSection.tsx"
+  ],
+  "docker": {
+    "Dockerfile": false,
+    "docker-compose.yml": false,
+    "frontend_Dockerfile": false,
+    "backend_Dockerfile": false
+  },
+  "features_found": {
+    "gradcam": [],
+    "pdf": [],
+    "vit_transformer": [],
+    "ensemble": []
+  },
+  "installed_key_packages": [
+    "torch",
+    "torchvision",
+    "cv2",
+    "PIL",
+    "fastapi",
+    "pymongo"
+  ]
+}

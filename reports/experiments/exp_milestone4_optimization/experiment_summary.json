@@ -1,0 +1,852 @@
+{
+  "timestamp_utc": "2026-11-17T10:02:36Z",
+  "test_samples": 1502,
+  "zero_leakage_verified": true,
+  "optimal_ensemble_weights": {
+    "resnet18_weight": 0.29,
+    "mobilenet_v3_weight": 0.71,
+    "resnet18_temperature": 1.4931,
+    "mobilenet_v3_temperature": 1.3572,
+    "validation_metrics": {
+      "val_balanced_accuracy": 0.40158862329199607,
+      "val_macro_f1": 0.28067233792111956,
+      "val_accuracy": 0.5221932114882507
+    }
+  },
+  "models": {
+    "mobilenet_v3_small_baseline": {
+      "accuracy": 0.4574,
+      "balanced_accuracy": 0.3018,
+      "macro_precision": 0.3742,
+      "macro_recall": 0.3018,
+      "macro_f1": 0.2122,
+      "weighted_f1": 0.5203,
+      "mcc": 0.2507,
+      "confusion_matrix": [
+        [
+          566,
+          124,
+          0,
+          178,
+          3,
+          3,
+          130
+        ],
+        [
+          11,
+          55,
+          0,
+          60,
+          1,
+          3,
+          37
+        ],
+        [
+          21,
+          20,
+          1,
+          56,
+          14,
+          5,
+          50
+        ],
+        [
+          4,
+          0,
+          0,
+          49,
+          4,
+          1,
+          13
+        ],
+        [
+          4,
+          2,
+          0,
+          34,
+          9,
+          0,
+          3
+        ],
+        [
+          4,
+          0,
+          0,
+          7,
+          0,
+          0,
+          10
+        ],
+        [
+          3,
+          3,
+          0,
+          5,
+          2,
+          0,
+          7
+        ]
+      ],
+      "per_class": {
+        "nv": {
+          "support": 1004,
+          "precision": 0.9233,
+          "recall": 0.5637,
+          "sensitivity": 0.5637,
+          "specificity": 0.9056,
+          "f1": 0.7001
+        },
+        "mel": {
+          "support": 167,
+          "precision": 0.2696,
+          "recall": 0.3293,
+          "sensitivity": 0.3293,
+          "specificity": 0.8884,
+          "f1": 0.2965
+        },
+        "bkl": {
+          "support": 167,
+          "precision": 1.0,
+          "recall": 0.006,
+          "sensitivity": 0.006,
+          "specificity": 1.0,
+          "f1": 0.0119
+        },
+        "bcc": {
+          "support": 71,
+          "precision": 0.126,
+          "recall": 0.6901,
+          "sensitivity": 0.6901,
+          "specificity": 0.7624,
+          "f1": 0.213
+        },
+        "akiec": {
+          "support": 52,
+          "precision": 0.2727,
+          "recall": 0.1731,
+          "sensitivity": 0.1731,
+          "specificity": 0.9834,
+          "f1": 0.2118
+        },
+        "vasc": {
+          "support": 21,
+          "precision": 0.0,
+          "recall": 0.0,
+          "sensitivity": 0.0,
+          "specificity": 0.9919,
+          "f1": 0.0
+        },
+        "df": {
+          "support": 20,
+          "precision": 0.028,
+          "recall": 0.35,
+          "sensitivity": 0.35,
+          "specificity": 0.836,
+          "f1": 0.0519
+        }
+      },
+      "model_display_name": "MobileNetV3-Small (Baseline)",
+      "latency_ms": 18.8
+    },
+    "mobilenet_v3_small_calibrated": {
+      "accuracy": 0.4574,
+      "balanced_accuracy": 0.3018,
+      "macro_precision": 0.3742,
+      "macro_recall": 0.3018,
+      "macro_f1": 0.2122,
+      "weighted_f1": 0.5203,
+      "mcc": 0.2507,
+      "confusion_matrix": [
+        [
+          566,
+          124,
+          0,
+          178,
+          3,
+          3,
+          130
+        ],
+        [
+          11,
+          55,
+          0,
+          60,
+          1,
+          3,
+          37
+        ],
+        [
+          21,
+          20,
+          1,
+          56,
+          14,
+          5,
+          50
+        ],
+        [
+          4,
+          0,
+          0,
+          49,
+          4,
+          1,
+          13
+        ],
+        [
+          4,
+          2,
+          0,
+          34,
+          9,
+          0,
+          3
+        ],
+        [
+          4,
+          0,
+          0,
+          7,
+          0,
+          0,
+          10
+        ],
+        [
+          3,
+          3,
+          0,
+          5,
+          2,
+          0,
+          7
+        ]
+      ],
+      "per_class": {
+        "nv": {
+          "support": 1004,
+          "precision": 0.9233,
+          "recall": 0.5637,
+          "sensitivity": 0.5637,
+          "specificity": 0.9056,
+          "f1": 0.7001
+        },
+        "mel": {
+          "support": 167,
+          "precision": 0.2696,
+          "recall": 0.3293,
+          "sensitivity": 0.3293,
+          "specificity": 0.8884,
+          "f1": 0.2965
+        },
+        "bkl": {
+          "support": 167,
+          "precision": 1.0,
+          "recall": 0.006,
+          "sensitivity": 0.006,
+          "specificity": 1.0,
+          "f1": 0.0119
+        },
+        "bcc": {
+          "support": 71,
+          "precision": 0.126,
+          "recall": 0.6901,
+          "sensitivity": 0.6901,
+          "specificity": 0.7624,
+          "f1": 0.213
+        },
+        "akiec": {
+          "support": 52,
+          "precision": 0.2727,
+          "recall": 0.1731,
+          "sensitivity": 0.1731,
+          "specificity": 0.9834,
+          "f1": 0.2118
+        },
+        "vasc": {
+          "support": 21,
+          "precision": 0.0,
+          "recall": 0.0,
+          "sensitivity": 0.0,
+          "specificity": 0.9919,
+          "f1": 0.0
+        },
+        "df": {
+          "support": 20,
+          "precision": 0.028,
+          "recall": 0.35,
+          "sensitivity": 0.35,
+          "specificity": 0.836,
+          "f1": 0.0519
+        }
+      },
+      "model_display_name": "MobileNetV3-Small (Calibrated T=1.36)",
+      "latency_ms": 19.1
+    },
+    "resnet18_baseline": {
+      "accuracy": 0.522,
+      "balanced_accuracy": 0.3441,
+      "macro_precision": 0.2409,
+      "macro_recall": 0.3441,
+      "macro_f1": 0.2432,
+      "weighted_f1": 0.5589,
+      "mcc": 0.2925,
+      "confusion_matrix": [
+        [
+          621,
+          266,
+          24,
+          44,
+          0,
+          33,
+          16
+        ],
+        [
+          12,
+          109,
+          6,
+          28,
+          0,
+          8,
+          4
+        ],
+        [
+          24,
+          51,
+          12,
+          56,
+          0,
+          21,
+          3
+        ],
+        [
+          6,
+          3,
+          18,
+          28,
+          0,
+          16,
+          0
+        ],
+        [
+          8,
+          14,
+          5,
+          20,
+          0,
+          5,
+          0
+        ],
+        [
+          5,
+          2,
+          0,
+          0,
+          0,
+          12,
+          2
+        ],
+        [
+          1,
+          5,
+          3,
+          6,
+          0,
+          3,
+          2
+        ]
+      ],
+      "per_class": {
+        "nv": {
+          "support": 1004,
+          "precision": 0.9173,
+          "recall": 0.6185,
+          "sensitivity": 0.6185,
+          "specificity": 0.8876,
+          "f1": 0.7388
+        },
+        "mel": {
+          "support": 167,
+          "precision": 0.2422,
+          "recall": 0.6527,
+          "sensitivity": 0.6527,
+          "specificity": 0.7446,
+          "f1": 0.3533
+        },
+        "bkl": {
+          "support": 167,
+          "precision": 0.1765,
+          "recall": 0.0719,
+          "sensitivity": 0.0719,
+          "specificity": 0.9581,
+          "f1": 0.1021
+        },
+        "bcc": {
+          "support": 71,
+          "precision": 0.1538,
+          "recall": 0.3944,
+          "sensitivity": 0.3944,
+          "specificity": 0.8924,
+          "f1": 0.2213
+        },
+        "akiec": {
+          "support": 52,
+          "precision": 0.0,
+          "recall": 0.0,
+          "sensitivity": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0
+        },
+        "vasc": {
+          "support": 21,
+          "precision": 0.1224,
+          "recall": 0.5714,
+          "sensitivity": 0.5714,
+          "specificity": 0.9419,
+          "f1": 0.2017
+        },
+        "df": {
+          "support": 20,
+          "precision": 0.0741,
+          "recall": 0.1,
+          "sensitivity": 0.1,
+          "specificity": 0.9831,
+          "f1": 0.0851
+        }
+      },
+      "model_display_name": "ResNet-18 (Production Baseline)",
+      "latency_ms": 38.1
+    },
+    "resnet18_calibrated": {
+      "accuracy": 0.522,
+      "balanced_accuracy": 0.3441,
+      "macro_precision": 0.2409,
+      "macro_recall": 0.3441,
+      "macro_f1": 0.2432,
+      "weighted_f1": 0.5589,
+      "mcc": 0.2925,
+      "confusion_matrix": [
+        [
+          621,
+          266,
+          24,
+          44,
+          0,
+          33,
+          16
+        ],
+        [
+          12,
+          109,
+          6,
+          28,
+          0,
+          8,
+          4
+        ],
+        [
+          24,
+          51,
+          12,
+          56,
+          0,
+          21,
+          3
+        ],
+        [
+          6,
+          3,
+          18,
+          28,
+          0,
+          16,
+          0
+        ],
+        [
+          8,
+          14,
+          5,
+          20,
+          0,
+          5,
+          0
+        ],
+        [
+          5,
+          2,
+          0,
+          0,
+          0,
+          12,
+          2
+        ],
+        [
+          1,
+          5,
+          3,
+          6,
+          0,
+          3,
+          2
+        ]
+      ],
+      "per_class": {
+        "nv": {
+          "support": 1004,
+          "precision": 0.9173,
+          "recall": 0.6185,
+          "sensitivity": 0.6185,
+          "specificity": 0.8876,
+          "f1": 0.7388
+        },
+        "mel": {
+          "support": 167,
+          "precision": 0.2422,
+          "recall": 0.6527,
+          "sensitivity": 0.6527,
+          "specificity": 0.7446,
+          "f1": 0.3533
+        },
+        "bkl": {
+          "support": 167,
+          "precision": 0.1765,
+          "recall": 0.0719,
+          "sensitivity": 0.0719,
+          "specificity": 0.9581,
+          "f1": 0.1021
+        },
+        "bcc": {
+          "support": 71,
+          "precision": 0.1538,
+          "recall": 0.3944,
+          "sensitivity": 0.3944,
+          "specificity": 0.8924,
+          "f1": 0.2213
+        },
+        "akiec": {
+          "support": 52,
+          "precision": 0.0,
+          "recall": 0.0,
+          "sensitivity": 0.0,
+          "specificity": 1.0,
+          "f1": 0.0
+        },
+        "vasc": {
+          "support": 21,
+          "precision": 0.1224,
+          "recall": 0.5714,
+          "sensitivity": 0.5714,
+          "specificity": 0.9419,
+          "f1": 0.2017
+        },
+        "df": {
+          "support": 20,
+          "precision": 0.0741,
+          "recall": 0.1,
+          "sensitivity": 0.1,
+          "specificity": 0.9831,
+          "f1": 0.0851
+        }
+      },
+      "model_display_name": "ResNet-18 (Calibrated T=1.49)",
+      "latency_ms": 38.4
+    },
+    "ensemble_soft_voting_5050": {
+      "accuracy": 0.5193,
+      "balanced_accuracy": 0.3507,
+      "macro_precision": 0.2902,
+      "macro_recall": 0.3507,
+      "macro_f1": 0.2509,
+      "weighted_f1": 0.5596,
+      "mcc": 0.2961,
+      "confusion_matrix": [
+        [
+          618,
+          248,
+          18,
+          67,
+          1,
+          21,
+          31
+        ],
+        [
+          14,
+          101,
+          2,
+          37,
+          0,
+          6,
+          7
+        ],
+        [
+          20,
+          44,
+          9,
+          66,
+          2,
+          18,
+          8
+        ],
+        [
+          5,
+          1,
+          13,
+          37,
+          1,
+          13,
+          1
+        ],
+        [
+          6,
+          6,
+          2,
+          33,
+          2,
+          2,
+          1
+        ],
+        [
+          4,
+          1,
+          0,
+          1,
+          0,
+          12,
+          3
+        ],
+        [
+          2,
+          6,
+          2,
+          7,
+          0,
+          2,
+          1
+        ]
+      ],
+      "per_class": {
+        "nv": {
+          "support": 1004,
+          "precision": 0.9238,
+          "recall": 0.6155,
+          "sensitivity": 0.6155,
+          "specificity": 0.8976,
+          "f1": 0.7388
+        },
+        "mel": {
+          "support": 167,
+          "precision": 0.2482,
+          "recall": 0.6048,
+          "sensitivity": 0.6048,
+          "specificity": 0.7708,
+          "f1": 0.3519
+        },
+        "bkl": {
+          "support": 167,
+          "precision": 0.1957,
+          "recall": 0.0539,
+          "sensitivity": 0.0539,
+          "specificity": 0.9723,
+          "f1": 0.0845
+        },
+        "bcc": {
+          "support": 71,
+          "precision": 0.1492,
+          "recall": 0.5211,
+          "sensitivity": 0.5211,
+          "specificity": 0.8526,
+          "f1": 0.232
+        },
+        "akiec": {
+          "support": 52,
+          "precision": 0.3333,
+          "recall": 0.0385,
+          "sensitivity": 0.0385,
+          "specificity": 0.9972,
+          "f1": 0.069
+        },
+        "vasc": {
+          "support": 21,
+          "precision": 0.1622,
+          "recall": 0.5714,
+          "sensitivity": 0.5714,
+          "specificity": 0.9581,
+          "f1": 0.2526
+        },
+        "df": {
+          "support": 20,
+          "precision": 0.0192,
+          "recall": 0.05,
+          "sensitivity": 0.05,
+          "specificity": 0.9656,
+          "f1": 0.0278
+        }
+      },
+      "model_display_name": "Ensemble (Uncalibrated 50/50 Soft Voting)",
+      "latency_ms": 77.0
+    },
+    "ensemble_optimal_calibrated": {
+      "accuracy": 0.5093,
+      "balanced_accuracy": 0.3627,
+      "macro_precision": 0.3189,
+      "macro_recall": 0.3627,
+      "macro_f1": 0.2671,
+      "weighted_f1": 0.555,
+      "mcc": 0.2938,
+      "confusion_matrix": [
+        [
+          611,
+          204,
+          2,
+          113,
+          2,
+          14,
+          58
+        ],
+        [
+          12,
+          84,
+          0,
+          51,
+          0,
+          1,
+          19
+        ],
+        [
+          22,
+          35,
+          4,
+          69,
+          8,
+          5,
+          24
+        ],
+        [
+          4,
+          1,
+          4,
+          48,
+          3,
+          2,
+          9
+        ],
+        [
+          3,
+          4,
+          1,
+          37,
+          5,
+          1,
+          1
+        ],
+        [
+          4,
+          0,
+          0,
+          4,
+          0,
+          8,
+          5
+        ],
+        [
+          3,
+          3,
+          0,
+          6,
+          2,
+          1,
+          5
+        ]
+      ],
+      "per_class": {
+        "nv": {
+          "support": 1004,
+          "precision": 0.9272,
+          "recall": 0.6086,
+          "sensitivity": 0.6086,
+          "specificity": 0.9036,
+          "f1": 0.7348
+        },
+        "mel": {
+          "support": 167,
+          "precision": 0.2538,
+          "recall": 0.503,
+          "sensitivity": 0.503,
+          "specificity": 0.815,
+          "f1": 0.3373
+        },
+        "bkl": {
+          "support": 167,
+          "precision": 0.3636,
+          "recall": 0.024,
+          "sensitivity": 0.024,
+          "specificity": 0.9948,
+          "f1": 0.0449
+        },
+        "bcc": {
+          "support": 71,
+          "precision": 0.1463,
+          "recall": 0.6761,
+          "sensitivity": 0.6761,
+          "specificity": 0.8043,
+          "f1": 0.2406
+        },
+        "akiec": {
+          "support": 52,
+          "precision": 0.25,
+          "recall": 0.0962,
+          "sensitivity": 0.0962,
+          "specificity": 0.9897,
+          "f1": 0.1389
+        },
+        "vasc": {
+          "support": 21,
+          "precision": 0.25,
+          "recall": 0.381,
+          "sensitivity": 0.381,
+          "specificity": 0.9838,
+          "f1": 0.3019
+        },
+        "df": {
+          "support": 20,
+          "precision": 0.0413,
+          "recall": 0.25,
+          "sensitivity": 0.25,
+          "specificity": 0.9217,
+          "f1": 0.0709
+        }
+      },
+      "model_display_name": "Ensemble (Optimal Calibrated: 28% ResNet + 71% MobileNet)",
+      "latency_ms": 77.5
+    }
+  },
+  "loss_analysis": {
+    "weighted_cross_entropy": {
+      "name": "Inverse Frequency Weighted Cross Entropy",
+      "formula": "w_c = N / (C * N_c)",
+      "pros": "Pushes gradients strongly toward minority classes.",
+      "cons": "Extreme weights (df=12.6, nv=0.21) cause high variance in small batches.",
+      "best_use": "Balanced initial head alignment."
+    },
+    "focal_loss": {
+      "name": "Multi-Class Focal Loss (gamma=2.0)",
+      "formula": "FL = - (1 - p_t)^2 * log(p_t)",
+      "pros": "Suppresses easy benign samples (nv) and concentrates learning on hard malignant boundaries.",
+      "cons": "Sensitive to learning rate during fine-tuning.",
+      "best_use": "Improving melanoma and carcinoma boundary discrimination."
+    },
+    "class_balanced_loss": {
+      "name": "Class-Balanced Focal Loss (beta=0.999)",
+      "formula": "E_n = (1 - beta^n) / (1 - beta)",
+      "pros": "Accounts for data volume diminishing returns, preventing over-penalization of rare classes.",
+      "cons": "Requires sample count calibration.",
+      "best_use": "Large-scale imbalanced datasets with severe tail classes."
+    },
+    "label_smoothing": {
+      "name": "Label Smoothing Cross Entropy (alpha=0.1)",
+      "formula": "y_ls = (1 - alpha) * y + alpha / K",
+      "pros": "Prevents overconfident probability saturation on ambiguous skin lesions.",
+      "cons": "Slightly reduces peak confidence percentages on clear benign moles.",
+      "best_use": "Clinical calibration and uncertainty estimation."
+    }
+  }
+}

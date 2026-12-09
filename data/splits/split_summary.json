@@ -1,0 +1,60 @@
+{
+  "random_seed": 42,
+  "planned_ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "lesion_counts": {
+    "train": 5229,
+    "val": 1120,
+    "test": 1121,
+    "total": 7470
+  },
+  "image_counts": {
+    "train": 6981,
+    "val": 1532,
+    "test": 1502,
+    "total": 10015
+  },
+  "actual_image_percentages": {
+    "train": 69.71,
+    "val": 15.3,
+    "test": 15.0
+  },
+  "class_distributions": {
+    "train": {
+      "nv": 4683,
+      "mel": 773,
+      "bkl": 772,
+      "bcc": 361,
+      "akiec": 222,
+      "vasc": 99,
+      "df": 71
+    },
+    "val": {
+      "nv": 1018,
+      "mel": 173,
+      "bkl": 160,
+      "bcc": 82,
+      "akiec": 53,
+      "df": 24,
+      "vasc": 22
+    },
+    "test": {
+      "nv": 1004,
+      "bkl": 167,
+      "mel": 167,
+      "bcc": 71,
+      "akiec": 52,
+      "vasc": 21,
+      "df": 20
+    }
+  },
+  "leakage_check_passed": true,
+  "manifest_paths": {
+    "train": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\data\\splits\\train_manifest.csv",
+    "val": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\data\\splits\\val_manifest.csv",
+    "test": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\data\\splits\\test_manifest.csv"
+  }
+}

@@ -1,0 +1,724 @@
+{
+  "experiment_id": "exp_comparative_20261109_162407",
+  "timestamp_utc": "2026-11-09T16:24:35.744832+00:00",
+  "hardware": "CPU (Intel / AMD x86_64)",
+  "dataset_summary": {
+    "total_images_in_metadata": 10015,
+    "images_available_locally": 82,
+    "train_images": 44,
+    "val_images": 20,
+    "test_images": 18,
+    "zero_leakage_verified": true
+  },
+  "training_configuration": {
+    "phase1_epochs": 5,
+    "phase2_epochs": 7,
+    "batch_size": 8,
+    "early_stopping_patience": 4,
+    "optimizer": "AdamW",
+    "phase1_lr": 0.001,
+    "phase2_backbone_lr": 1e-05,
+    "phase2_head_lr": 0.0001,
+    "weight_decay": 0.01,
+    "loss_function": "Class-Weighted CrossEntropyLoss",
+    "batchnorm_running_stats": "Frozen in all phases (evaluation mode)"
+  },
+  "best_performing_model": "mobilenet_v3_small",
+  "comparison": {
+    "resnet18": {
+      "checkpoint": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\models\\experiments\\exp_comparative_20261109_162407_resnet18_best_val.pth",
+      "duration_seconds": 18.72,
+      "train_accuracy": 0.7045,
+      "val_accuracy": 0.25,
+      "val_balanced_accuracy": 0.2857,
+      "val_macro_f1": 0.2294,
+      "test_accuracy": 0.2222,
+      "test_balanced_accuracy": 0.2143,
+      "test_macro_f1": 0.1725,
+      "test_mcc": 0.0929
+    },
+    "mobilenet_v3_small": {
+      "checkpoint": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\models\\experiments\\exp_comparative_20261109_162407_mobilenet_v3_small_best_val.pth",
+      "duration_seconds": 8.95,
+      "train_accuracy": 0.8864,
+      "val_accuracy": 0.45,
+      "val_balanced_accuracy": 0.4643,
+      "val_macro_f1": 0.371,
+      "test_accuracy": 0.2222,
+      "test_balanced_accuracy": 0.3095,
+      "test_macro_f1": 0.2476,
+      "test_mcc": 0.1057
+    }
+  },
+  "checkpoint_integrity_verified": true,
+  "results": {
+    "resnet18": {
+      "architecture": "resnet18",
+      "run_id": "exp_comparative_20261109_162407",
+      "checkpoint_path": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\models\\experiments\\exp_comparative_20261109_162407_resnet18_best_val.pth",
+      "total_epochs": 9,
+      "best_val_epoch": 5,
+      "best_val_loss": 1.8287,
+      "history": {
+        "train_loss": [
+          2.2777,
+          2.06,
+          1.89,
+          1.8146,
+          1.5879,
+          1.5243,
+          1.3031,
+          1.2344,
+          1.1961
+        ],
+        "val_loss": [
+          2.0427,
+          1.999,
+          1.9258,
+          1.8838,
+          1.8287,
+          1.8601,
+          1.8636,
+          1.8401,
+          1.83
+        ],
+        "train_acc": [
+          0.0909,
+          0.1591,
+          0.25,
+          0.2273,
+          0.4773,
+          0.4318,
+          0.6136,
+          0.6591,
+          0.7045
+        ],
+        "val_acc": [
+          0.1,
+          0.35,
+          0.25,
+          0.2,
+          0.25,
+          0.3,
+          0.2,
+          0.35,
+          0.35
+        ],
+        "phase": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "train_metrics": {
+        "final_train_loss": 1.1961,
+        "final_train_acc": 0.7045,
+        "best_train_acc": 0.7045
+      },
+      "validation_metrics": {
+        "val_loss": 1.8287,
+        "val_accuracy": 0.25,
+        "val_balanced_accuracy": 0.2857,
+        "val_macro_precision": 0.1952,
+        "val_macro_recall": 0.2857,
+        "val_macro_f1": 0.2294,
+        "val_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        "val_classification_report": {
+          "nv": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "mel": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1-score": 0.4,
+            "support": 2.0
+          },
+          "bkl": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "bcc": {
+            "precision": 0.25,
+            "recall": 0.5,
+            "f1-score": 0.3333333333333333,
+            "support": 2.0
+          },
+          "akiec": {
+            "precision": 0.2,
+            "recall": 0.25,
+            "f1-score": 0.2222222222222222,
+            "support": 4.0
+          },
+          "vasc": {
+            "precision": 0.25,
+            "recall": 0.25,
+            "f1-score": 0.25,
+            "support": 4.0
+          },
+          "df": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1-score": 0.4,
+            "support": 2.0
+          },
+          "accuracy": 0.25,
+          "macro avg": {
+            "precision": 0.1952380952380952,
+            "recall": 0.2857142857142857,
+            "f1-score": 0.22936507936507938,
+            "support": 20.0
+          },
+          "weighted avg": {
+            "precision": 0.18166666666666667,
+            "recall": 0.25,
+            "f1-score": 0.20777777777777778,
+            "support": 20.0
+          }
+        },
+        "curve_chart_path": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\reports\\experiments\\exp_comparative_20261109_162407\\resnet18_curves.png",
+        "confusion_matrix_path": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\reports\\experiments\\exp_comparative_20261109_162407\\resnet18_val_confusion_matrix.png"
+      },
+      "test_metrics": {
+        "test_accuracy": 0.2222,
+        "test_balanced_accuracy": 0.2143,
+        "test_macro_precision": 0.1714,
+        "test_macro_recall": 0.2143,
+        "test_macro_f1": 0.1725,
+        "test_mcc": 0.0929,
+        "test_confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        ],
+        "test_classification_report": {
+          "nv": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+          },
+          "mel": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "bkl": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "bcc": {
+            "precision": 0.5,
+            "recall": 0.3333333333333333,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "akiec": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1-score": 0.5,
+            "support": 2.0
+          },
+          "vasc": {
+            "precision": 0.2,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.3076923076923077,
+            "support": 3.0
+          },
+          "df": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "accuracy": 0.2222222222222222,
+          "macro avg": {
+            "precision": 0.17142857142857143,
+            "recall": 0.21428571428571427,
+            "f1-score": 0.17252747252747255,
+            "support": 18.0
+          },
+          "weighted avg": {
+            "precision": 0.17222222222222222,
+            "recall": 0.2222222222222222,
+            "f1-score": 0.17350427350427353,
+            "support": 18.0
+          }
+        },
+        "test_confusion_matrix_path": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\reports\\experiments\\exp_comparative_20261109_162407\\resnet18_test_confusion_matrix.png"
+      },
+      "duration_seconds": 18.72
+    },
+    "mobilenet_v3_small": {
+      "architecture": "mobilenet_v3_small",
+      "run_id": "exp_comparative_20261109_162407",
+      "checkpoint_path": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\models\\experiments\\exp_comparative_20261109_162407_mobilenet_v3_small_best_val.pth",
+      "total_epochs": 9,
+      "best_val_epoch": 5,
+      "best_val_loss": 1.6167,
+      "history": {
+        "train_loss": [
+          2.0896,
+          1.3663,
+          0.9102,
+          0.7448,
+          0.5921,
+          0.5191,
+          0.3794,
+          0.375,
+          0.3326
+        ],
+        "val_loss": [
+          1.7303,
+          1.6466,
+          1.6167,
+          1.673,
+          1.776,
+          1.7054,
+          1.6818,
+          1.698,
+          1.6974
+        ],
+        "train_acc": [
+          0.1818,
+          0.5909,
+          0.8182,
+          0.8636,
+          0.8636,
+          0.9318,
+          0.9318,
+          0.9318,
+          0.8864
+        ],
+        "val_acc": [
+          0.4,
+          0.25,
+          0.35,
+          0.4,
+          0.45,
+          0.45,
+          0.4,
+          0.4,
+          0.35
+        ],
+        "phase": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "train_metrics": {
+        "final_train_loss": 0.3326,
+        "final_train_acc": 0.8864,
+        "best_train_acc": 0.9318
+      },
+      "validation_metrics": {
+        "val_loss": 1.6167,
+        "val_accuracy": 0.45,
+        "val_balanced_accuracy": 0.4643,
+        "val_macro_precision": 0.3952,
+        "val_macro_recall": 0.4643,
+        "val_macro_f1": 0.371,
+        "val_confusion_matrix": [
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        ],
+        "val_classification_report": {
+          "nv": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 3.0
+          },
+          "mel": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 2.0
+          },
+          "bkl": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "bcc": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "akiec": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1-score": 0.4,
+            "support": 4.0
+          },
+          "vasc": {
+            "precision": 0.4,
+            "recall": 0.5,
+            "f1-score": 0.4444444444444444,
+            "support": 4.0
+          },
+          "df": {
+            "precision": 0.2,
+            "recall": 0.5,
+            "f1-score": 0.2857142857142857,
+            "support": 2.0
+          },
+          "accuracy": 0.45,
+          "macro avg": {
+            "precision": 0.3952380952380952,
+            "recall": 0.4642857142857143,
+            "f1-score": 0.37097505668934233,
+            "support": 20.0
+          },
+          "weighted avg": {
+            "precision": 0.4416666666666667,
+            "recall": 0.45,
+            "f1-score": 0.37746031746031744,
+            "support": 20.0
+          }
+        },
+        "curve_chart_path": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\reports\\experiments\\exp_comparative_20261109_162407\\mobilenet_v3_small_curves.png",
+        "confusion_matrix_path": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\reports\\experiments\\exp_comparative_20261109_162407\\mobilenet_v3_small_val_confusion_matrix.png"
+      },
+      "test_metrics": {
+        "test_accuracy": 0.2222,
+        "test_balanced_accuracy": 0.3095,
+        "test_macro_precision": 0.2551,
+        "test_macro_recall": 0.3095,
+        "test_macro_f1": 0.2476,
+        "test_mcc": 0.1057,
+        "test_confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ]
+        ],
+        "test_classification_report": {
+          "nv": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 1.0
+          },
+          "mel": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "bkl": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "bcc": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 3.0
+          },
+          "akiec": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 2.0
+          },
+          "vasc": {
+            "precision": 0.2857142857142857,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.4,
+            "support": 3.0
+          },
+          "df": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+          },
+          "accuracy": 0.2222222222222222,
+          "macro avg": {
+            "precision": 0.25510204081632654,
+            "recall": 0.3095238095238095,
+            "f1-score": 0.24761904761904763,
+            "support": 18.0
+          },
+          "weighted avg": {
+            "precision": 0.1865079365079365,
+            "recall": 0.2222222222222222,
+            "f1-score": 0.17777777777777778,
+            "support": 18.0
+          }
+        },
+        "test_confusion_matrix_path": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\reports\\experiments\\exp_comparative_20261109_162407\\mobilenet_v3_small_test_confusion_matrix.png"
+      },
+      "duration_seconds": 8.95
+    }
+  }
+}

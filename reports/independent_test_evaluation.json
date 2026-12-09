@@ -1,0 +1,506 @@
+{
+  "timestamp": "2026-11-16T17:43:32Z",
+  "test_samples_count": 1502,
+  "zero_leakage_verified": true,
+  "class_order": [
+    "nv",
+    "mel",
+    "bkl",
+    "bcc",
+    "akiec",
+    "vasc",
+    "df"
+  ],
+  "models": {
+    "mobilenet_v3_small": {
+      "architecture": "mobilenet_v3_small",
+      "checkpoint": "models\\mobilenet_v3_small_derm.pth",
+      "accuracy": 0.4574,
+      "balanced_accuracy": 0.3018,
+      "macro_precision": 0.3742,
+      "macro_recall": 0.3018,
+      "macro_f1": 0.2122,
+      "weighted_f1": 0.5203,
+      "mcc": 0.2507,
+      "avg_latency_ms": 18.812,
+      "confusion_matrix": [
+        [
+          566,
+          124,
+          0,
+          178,
+          3,
+          3,
+          130
+        ],
+        [
+          11,
+          55,
+          0,
+          60,
+          1,
+          3,
+          37
+        ],
+        [
+          21,
+          20,
+          1,
+          56,
+          14,
+          5,
+          50
+        ],
+        [
+          4,
+          0,
+          0,
+          49,
+          4,
+          1,
+          13
+        ],
+        [
+          4,
+          2,
+          0,
+          34,
+          9,
+          0,
+          3
+        ],
+        [
+          4,
+          0,
+          0,
+          7,
+          0,
+          0,
+          10
+        ],
+        [
+          3,
+          3,
+          0,
+          5,
+          2,
+          0,
+          7
+        ]
+      ],
+      "per_class": {
+        "nv": {
+          "precision": 0.9233,
+          "recall": 0.5637,
+          "f1": 0.7001,
+          "support": 1004
+        },
+        "mel": {
+          "precision": 0.2696,
+          "recall": 0.3293,
+          "f1": 0.2965,
+          "support": 167
+        },
+        "bkl": {
+          "precision": 1.0,
+          "recall": 0.006,
+          "f1": 0.0119,
+          "support": 167
+        },
+        "bcc": {
+          "precision": 0.126,
+          "recall": 0.6901,
+          "f1": 0.213,
+          "support": 71
+        },
+        "akiec": {
+          "precision": 0.2727,
+          "recall": 0.1731,
+          "f1": 0.2118,
+          "support": 52
+        },
+        "vasc": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 21
+        },
+        "df": {
+          "precision": 0.028,
+          "recall": 0.35,
+          "f1": 0.0519,
+          "support": 20
+        }
+      }
+    },
+    "resnet18": {
+      "architecture": "resnet18",
+      "checkpoint": "models\\resnet18_derm.pth",
+      "accuracy": 0.522,
+      "balanced_accuracy": 0.3441,
+      "macro_precision": 0.2409,
+      "macro_recall": 0.3441,
+      "macro_f1": 0.2432,
+      "weighted_f1": 0.5589,
+      "mcc": 0.2925,
+      "avg_latency_ms": 58.213,
+      "confusion_matrix": [
+        [
+          621,
+          266,
+          24,
+          44,
+          0,
+          33,
+          16
+        ],
+        [
+          12,
+          109,
+          6,
+          28,
+          0,
+          8,
+          4
+        ],
+        [
+          24,
+          51,
+          12,
+          56,
+          0,
+          21,
+          3
+        ],
+        [
+          6,
+          3,
+          18,
+          28,
+          0,
+          16,
+          0
+        ],
+        [
+          8,
+          14,
+          5,
+          20,
+          0,
+          5,
+          0
+        ],
+        [
+          5,
+          2,
+          0,
+          0,
+          0,
+          12,
+          2
+        ],
+        [
+          1,
+          5,
+          3,
+          6,
+          0,
+          3,
+          2
+        ]
+      ],
+      "per_class": {
+        "nv": {
+          "precision": 0.9173,
+          "recall": 0.6185,
+          "f1": 0.7388,
+          "support": 1004
+        },
+        "mel": {
+          "precision": 0.2422,
+          "recall": 0.6527,
+          "f1": 0.3533,
+          "support": 167
+        },
+        "bkl": {
+          "precision": 0.1765,
+          "recall": 0.0719,
+          "f1": 0.1021,
+          "support": 167
+        },
+        "bcc": {
+          "precision": 0.1538,
+          "recall": 0.3944,
+          "f1": 0.2213,
+          "support": 71
+        },
+        "akiec": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 52
+        },
+        "vasc": {
+          "precision": 0.1224,
+          "recall": 0.5714,
+          "f1": 0.2017,
+          "support": 21
+        },
+        "df": {
+          "precision": 0.0741,
+          "recall": 0.1,
+          "f1": 0.0851,
+          "support": 20
+        }
+      }
+    },
+    "best_model_production": {
+      "architecture": "resnet18",
+      "checkpoint": "models\\best_model.pth",
+      "accuracy": 0.522,
+      "balanced_accuracy": 0.3441,
+      "macro_precision": 0.2409,
+      "macro_recall": 0.3441,
+      "macro_f1": 0.2432,
+      "weighted_f1": 0.5589,
+      "mcc": 0.2925,
+      "avg_latency_ms": 38.091,
+      "confusion_matrix": [
+        [
+          621,
+          266,
+          24,
+          44,
+          0,
+          33,
+          16
+        ],
+        [
+          12,
+          109,
+          6,
+          28,
+          0,
+          8,
+          4
+        ],
+        [
+          24,
+          51,
+          12,
+          56,
+          0,
+          21,
+          3
+        ],
+        [
+          6,
+          3,
+          18,
+          28,
+          0,
+          16,
+          0
+        ],
+        [
+          8,
+          14,
+          5,
+          20,
+          0,
+          5,
+          0
+        ],
+        [
+          5,
+          2,
+          0,
+          0,
+          0,
+          12,
+          2
+        ],
+        [
+          1,
+          5,
+          3,
+          6,
+          0,
+          3,
+          2
+        ]
+      ],
+      "per_class": {
+        "nv": {
+          "precision": 0.9173,
+          "recall": 0.6185,
+          "f1": 0.7388,
+          "support": 1004
+        },
+        "mel": {
+          "precision": 0.2422,
+          "recall": 0.6527,
+          "f1": 0.3533,
+          "support": 167
+        },
+        "bkl": {
+          "precision": 0.1765,
+          "recall": 0.0719,
+          "f1": 0.1021,
+          "support": 167
+        },
+        "bcc": {
+          "precision": 0.1538,
+          "recall": 0.3944,
+          "f1": 0.2213,
+          "support": 71
+        },
+        "akiec": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 52
+        },
+        "vasc": {
+          "precision": 0.1224,
+          "recall": 0.5714,
+          "f1": 0.2017,
+          "support": 21
+        },
+        "df": {
+          "precision": 0.0741,
+          "recall": 0.1,
+          "f1": 0.0851,
+          "support": 20
+        }
+      }
+    },
+    "ensemble_soft_voting": {
+      "architecture": "Ensemble (MobileNetV3 + ResNet18)",
+      "strategy": "Soft Voting / Probability Averaging (50/50)",
+      "accuracy": 0.5193,
+      "balanced_accuracy": 0.3507,
+      "macro_precision": 0.2902,
+      "macro_recall": 0.3507,
+      "macro_f1": 0.2509,
+      "weighted_f1": 0.5596,
+      "mcc": 0.2961,
+      "avg_latency_ms": 77.025,
+      "confusion_matrix": [
+        [
+          618,
+          248,
+          18,
+          67,
+          1,
+          21,
+          31
+        ],
+        [
+          14,
+          101,
+          2,
+          37,
+          0,
+          6,
+          7
+        ],
+        [
+          20,
+          44,
+          9,
+          66,
+          2,
+          18,
+          8
+        ],
+        [
+          5,
+          1,
+          13,
+          37,
+          1,
+          13,
+          1
+        ],
+        [
+          6,
+          6,
+          2,
+          33,
+          2,
+          2,
+          1
+        ],
+        [
+          4,
+          1,
+          0,
+          1,
+          0,
+          12,
+          3
+        ],
+        [
+          2,
+          6,
+          2,
+          7,
+          0,
+          2,
+          1
+        ]
+      ],
+      "per_class": {
+        "nv": {
+          "precision": 0.9238,
+          "recall": 0.6155,
+          "f1": 0.7388,
+          "support": 1004
+        },
+        "mel": {
+          "precision": 0.2482,
+          "recall": 0.6048,
+          "f1": 0.3519,
+          "support": 167
+        },
+        "bkl": {
+          "precision": 0.1957,
+          "recall": 0.0539,
+          "f1": 0.0845,
+          "support": 167
+        },
+        "bcc": {
+          "precision": 0.1492,
+          "recall": 0.5211,
+          "f1": 0.232,
+          "support": 71
+        },
+        "akiec": {
+          "precision": 0.3333,
+          "recall": 0.0385,
+          "f1": 0.069,
+          "support": 52
+        },
+        "vasc": {
+          "precision": 0.1622,
+          "recall": 0.5714,
+          "f1": 0.2526,
+          "support": 21
+        },
+        "df": {
+          "precision": 0.0192,
+          "recall": 0.05,
+          "f1": 0.0278,
+          "support": 20
+        }
+      }
+    }
+  },
+  "scientific_analysis": {
+    "target_accuracy": 0.9,
+    "achieved_test_accuracy": 0.522,
+    "target_achieved": false,
+    "explanation": "In dermatological multi-class classification on the authentic HAM10000 dataset (7 classes), achieving 90%+ unweighted accuracy without data leakage is a frequent pitfall in literature where models simply predict the majority class (nv: 67% of data) or where identical lesions from the same patient are split across train and test sets (causing artificial memorization). With genuine lesion-level zero leakage (0% overlap in lesion_id) and class-weighted loss to force the model to learn rare malignant classes (mel, bcc, akiec), genuine balanced accuracy and macro F1 are the scientifically sound metrics. Reaching 90% balanced accuracy across all 7 classes on CPU-trained transfer learning without extensive high-resolution dermoscopic pretraining (e.g. ISIC 2024 grand challenge) is not realistically supported by lightweight CNNs on 224x224. DermAI reports genuine, verifiable metrics."
+  }
+}

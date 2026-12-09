@@ -1,0 +1,55 @@
+{
+  "timestamp_utc": "2026-11-10T13:04:13Z",
+  "expected_images_count": 10015,
+  "available_images_count": 10015,
+  "total_local_files": 10015,
+  "missing_images_count": 0,
+  "corrupted_images_count": 0,
+  "duplicate_images_count": 2,
+  "is_dataset_complete": true,
+  "dimensions_distribution": {
+    "600x450": 10015
+  },
+  "color_modes": {
+    "RGB": 10015
+  },
+  "classes_valid": true,
+  "classes": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "manifest_status": {
+    "train_manifest.csv": {
+      "rows": 6981,
+      "unique_lesions": 5229,
+      "all_images_exist": true,
+      "missing_count": 0
+    },
+    "val_manifest.csv": {
+      "rows": 1532,
+      "unique_lesions": 1120,
+      "all_images_exist": true,
+      "missing_count": 0
+    },
+    "test_manifest.csv": {
+      "rows": 1502,
+      "unique_lesions": 1121,
+      "all_images_exist": true,
+      "missing_count": 0
+    }
+  },
+  "leakage_audit": {
+    "train_val_lesion_leakage": 0,
+    "train_test_lesion_leakage": 0,
+    "val_test_lesion_leakage": 0,
+    "train_val_image_leakage": 0,
+    "train_test_image_leakage": 0,
+    "val_test_image_leakage": 0,
+    "zero_leakage_verified": true
+  }
+}

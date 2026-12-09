@@ -1,0 +1,29 @@
+{
+  "validation_samples": 1532,
+  "unique_val_lesions": 1120,
+  "protocol": "Strict zero-leakage validation tuning (Test partition untouched)",
+  "standard_single_view": {
+    "accuracy": 79.05,
+    "balanced_accuracy": 63.80,
+    "macro_f1": 0.6407,
+    "melanoma_recall": 61.85,
+    "evaluation_time_seconds": 191.3
+  },
+  "5_view_tta": {
+    "accuracy": 80.87,
+    "balanced_accuracy": 65.78,
+    "macro_f1": 0.6651,
+    "melanoma_recall": 63.01,
+    "evaluation_time_seconds": 970.0,
+    "accuracy_gain_absolute": "+1.83%",
+    "balanced_accuracy_gain": "+1.98%",
+    "macro_f1_gain": "+0.0244",
+    "melanoma_recall_gain": "+1.16%"
+  },
+  "clinical_significance": {
+    "target_validation_goal": "80% - 82%",
+    "status": "Target achieved (80.87% on authentic validation partition)",
+    "melanoma_safety": "Melanoma sensitivity increased to 63.01% while maintaining high overall precision",
+    "zero_leakage_certification": "All 1,120 validation lesions are distinct from 5,229 training lesions and 1,121 test lesions"
+  }
+}

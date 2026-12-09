@@ -1,0 +1,527 @@
+{
+  "status": "success",
+  "run_id": "exp_comparative_20261103_063710",
+  "architectures_compared": [
+    "mobilenet_v3_small",
+    "resnet18"
+  ],
+  "promoted_to_production": false,
+  "results": {
+    "mobilenet_v3_small": {
+      "model_name": "DermAI-MOBILENET_V3_SMALL",
+      "architecture": "mobilenet_v3_small",
+      "version": "2.0-experimental-exp_comparative_20261103_063710",
+      "run_id": "exp_comparative_20261103_063710",
+      "duration_seconds": 52.71,
+      "experiment_checkpoint": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\models\\experiments\\exp_comparative_20261103_063710_mobilenet_v3_small_best_val.pth",
+      "training_summary": {
+        "architecture": "mobilenet_v3_small",
+        "run_id": "exp_comparative_20261103_063710",
+        "total_epochs_trained": 5,
+        "best_val_loss": 1.8286,
+        "best_val_epoch": 5,
+        "history": {
+          "train_loss": [
+            2.0671,
+            1.3158,
+            1.0652,
+            1.0153,
+            0.8822
+          ],
+          "val_loss": [
+            2.0516,
+            1.896,
+            1.8707,
+            1.8413,
+            1.8286
+          ],
+          "train_acc": [
+            0.2045,
+            0.5909,
+            0.75,
+            0.7273,
+            0.8182
+          ],
+          "val_acc": [
+            0.1,
+            0.2,
+            0.2,
+            0.25,
+            0.3
+          ],
+          "phase": [
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "experiment_checkpoint": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\models\\experiments\\exp_comparative_20261103_063710_mobilenet_v3_small_best_val.pth"
+      },
+      "validation_metrics": {
+        "val_accuracy": 0.3,
+        "val_balanced_accuracy": 0.3095,
+        "val_macro_f1": 0.2741,
+        "val_confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "test_accuracy": 0.2222,
+      "balanced_accuracy": 0.2857,
+      "macro_precision": 0.1818,
+      "macro_recall": 0.2857,
+      "macro_f1": 0.2041,
+      "mcc": 0.076,
+      "confusion_matrix": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0
+        ]
+      ],
+      "class_labels": [
+        "nv",
+        "mel",
+        "bkl",
+        "bcc",
+        "akiec",
+        "vasc",
+        "df"
+      ],
+      "per_class_report": {
+        "nv": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "mel": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "bkl": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "bcc": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "akiec": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "vasc": {
+          "precision": 0.2727,
+          "recall": 1.0,
+          "f1": 0.4286,
+          "support": 3
+        },
+        "df": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        }
+      },
+      "evaluated_at": "2026-11-03 06:38:06.572684+00:00"
+    },
+    "resnet18": {
+      "model_name": "DermAI-RESNET18",
+      "architecture": "resnet18",
+      "version": "2.0-experimental-exp_comparative_20261103_063710",
+      "run_id": "exp_comparative_20261103_063710",
+      "duration_seconds": 105.87,
+      "experiment_checkpoint": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\models\\experiments\\exp_comparative_20261103_063710_resnet18_best_val.pth",
+      "training_summary": {
+        "architecture": "resnet18",
+        "run_id": "exp_comparative_20261103_063710",
+        "total_epochs_trained": 5,
+        "best_val_loss": 1.6883,
+        "best_val_epoch": 5,
+        "history": {
+          "train_loss": [
+            2.2287,
+            1.7856,
+            1.7735,
+            1.524,
+            1.4381
+          ],
+          "val_loss": [
+            1.8883,
+            1.8932,
+            1.8242,
+            1.7626,
+            1.6883
+          ],
+          "train_acc": [
+            0.1364,
+            0.3182,
+            0.3864,
+            0.5682,
+            0.5909
+          ],
+          "val_acc": [
+            0.3,
+            0.2,
+            0.35,
+            0.3,
+            0.4
+          ],
+          "phase": [
+            1,
+            1,
+            2,
+            2,
+            2
+          ]
+        },
+        "experiment_checkpoint": "C:\\Users\\BHARGAVI\\OneDrive\\Desktop\\PROJECTS\\DermAI\\models\\experiments\\exp_comparative_20261103_063710_resnet18_best_val.pth"
+      },
+      "validation_metrics": {
+        "val_accuracy": 0.4,
+        "val_balanced_accuracy": 0.4167,
+        "val_macro_f1": 0.3691,
+        "val_confusion_matrix": [
+          [
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "test_accuracy": 0.2778,
+      "balanced_accuracy": 0.2619,
+      "macro_precision": 0.1694,
+      "macro_recall": 0.2619,
+      "macro_f1": 0.2,
+      "mcc": 0.1579,
+      "confusion_matrix": [
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "class_labels": [
+        "nv",
+        "mel",
+        "bkl",
+        "bcc",
+        "akiec",
+        "vasc",
+        "df"
+      ],
+      "per_class_report": {
+        "nv": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 1
+        },
+        "mel": {
+          "precision": 0.4,
+          "recall": 0.6667,
+          "f1": 0.5,
+          "support": 3
+        },
+        "bkl": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 4
+        },
+        "bcc": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 3
+        },
+        "akiec": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "support": 2
+        },
+        "vasc": {
+          "precision": 0.2857,
+          "recall": 0.6667,
+          "f1": 0.4,
+          "support": 3
+        },
+        "df": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        }
+      },
+      "evaluated_at": "2026-11-03 06:40:03.591309+00:00"
+    }
+  },
+  "post_integrity": {
+    "all_valid": true,
+    "checkpoints": {
+      "best_model.pth": {
+        "valid": true,
+        "size_bytes": 44798347,
+        "sha256": "81fdd968cfb734a30a916cf780ea31e85d51e95cf90e5f1a76f68f8ec71005bd"
+      },
+      "mobilenet_v3_small_derm.pth": {
+        "valid": true,
+        "size_bytes": 6234743,
+        "sha256": "5c30a1123227b046f7a86ec9f83f48dfa48fe11311e8346be3a5b4b50c1716d9"
+      },
+      "resnet18_derm.pth": {
+        "valid": true,
+        "size_bytes": 44798731,
+        "sha256": "5933c7cf8e6291bad7e1940eff4f15cb77bc0e55584e733ff623c410842a32e6"
+      }
+    }
+  }
+}

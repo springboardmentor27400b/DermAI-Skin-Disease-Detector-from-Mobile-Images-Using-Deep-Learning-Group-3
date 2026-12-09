@@ -1,0 +1,326 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme='dark'],
+[data-theme='light'] {
+  /* Unified DermAI Healthcare Dark System: Deep Charcoal, Forest Green, Muted Emerald, Warm Ivory, Subtle Gold */
+  --bg-obsidian: #0e1211;
+  --bg-charcoal: #141a18;
+  --bg-elevated: #1b2320;
+  --bg-card: #141a18;
+  --bg-surface-subtle: #19211e;
+  --bg-glass: rgba(14, 18, 17, 0.94);
+
+  --brand-forest: #15352d;
+  --brand-emerald: #2e856b;
+  --brand-emerald-bright: #4ba88e;
+  --brand-ivory: #f2ede2;
+  --brand-gold: #c7a86c;
+
+  --text-primary: #f2ede2;
+  --text-secondary: #c5bfb2;
+  --text-muted: #8e8b82;
+
+  --accent-primary: #4ba88e;
+  --accent-gold: #c7a86c;
+  --danger: #c86d62;
+  --color-malignant: #c86d62;
+  --color-precancer: #c7a86c;
+  --color-benign: #4ba88e;
+
+  --border-subtle: rgba(242, 237, 226, 0.11);
+  --border-strong: rgba(242, 237, 226, 0.22);
+
+  /* Unified accent across all workspaces (consistent muted emerald + gold) */
+  --role-accent: #4ba88e;
+  --role-accent-soft: rgba(46, 133, 107, 0.16);
+  --role-accent-border: rgba(75, 168, 142, 0.36);
+}
+
+/* Restrained high-contrast surface styling when user toggles lighter reading contrast */
+[data-theme='light'] {
+  --bg-obsidian: #151b19;
+  --bg-charcoal: #1b2320;
+  --bg-elevated: #222c28;
+  --bg-card: #1b2320;
+  --bg-surface-subtle: #202925;
+  --text-primary: #f5f1e8;
+  --text-secondary: #d4cec2;
+  --text-muted: #9b968a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+.app-root-layout {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg-obsidian);
+}
+
+.content-surface-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.card,
+.derm-panel,
+.card-glass {
+  background-color: var(--bg-charcoal);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.55);
+}
+
+.card,
+.soft-panel {
+  padding: 1.35rem;
+}
+
+.soft-panel {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+}
+
+.derm-surface {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.derm-role-badge {
+  background-color: var(--role-accent-soft);
+  border: 1px solid var(--role-accent-border);
+  color: var(--brand-ivory);
+}
+
+.card-interactive {
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-1px);
+  border-color: var(--role-accent-border);
+}
+
+.btn-primary,
+.btn-glow-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.3rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  background-color: #15352d;
+  color: #f2ede2;
+  border: 1px solid #2e856b;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-glow-primary:hover:not(:disabled) {
+  background-color: #1c473c;
+  border-color: #4ba88e;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.3rem;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  background-color: #1b2320;
+  color: #f2ede2;
+  border: 1px solid var(--border-strong);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: #c7a86c;
+  background-color: #212b27;
+}
+
+.btn-glow-secondary,
+.btn-subtab,
+.btn-glass-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.7rem;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  background-color: #1b2320;
+  color: #f2ede2;
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-glow-secondary:hover:not(:disabled),
+.btn-subtab:hover:not(:disabled) {
+  border-color: var(--role-accent-border);
+  background-color: #202a26;
+}
+
+.btn-subtab-active {
+  background-color: #15352d;
+  color: #f2ede2;
+  border-color: #2e856b;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge-info,
+.badge-lilac,
+.badge-neutral {
+  background-color: #1b2320;
+  color: #c7a86c;
+  border: 1px solid rgba(199, 168, 108, 0.32);
+}
+
+.badge-success {
+  background-color: rgba(46, 133, 107, 0.18);
+  color: #8fd4be;
+  border: 1px solid rgba(75, 168, 142, 0.38);
+}
+
+.badge-warning {
+  background-color: rgba(199, 168, 108, 0.16);
+  color: #dfc48e;
+  border: 1px solid rgba(199, 168, 108, 0.35);
+}
+
+.badge-danger {
+  background-color: rgba(200, 109, 98, 0.18);
+  color: #e8a198;
+  border: 1px solid rgba(200, 109, 98, 0.4);
+}
+
+/* Override legacy white surface utilities inside existing subcomponents cleanly */
+.bg-white,
+.bg-\[\#FFFFFF\],
+.bg-\[\#F7F5EF\],
+.bg-\[\#FBFBF8\] {
+  background-color: var(--bg-charcoal) !important;
+  color: var(--text-primary);
+}
+
+.bg-\[\#EDF3EE\],
+.bg-\[\#EEF2EC\] {
+  background-color: #192420 !important;
+  color: var(--text-primary);
+}
+
+.bg-\[\#FDF2EF\] {
+  background-color: rgba(200, 109, 98, 0.14) !important;
+}
+
+.bg-\[\#FDF7ED\] {
+  background-color: rgba(199, 168, 108, 0.14) !important;
+}
+
+.border-\[\#E7E8E1\],
+.border-\[\#D4DFD3\],
+.border-\[\#A8BBA5\] {
+  border-color: var(--border-subtle) !important;
+}
+
+.text-\[\#28332F\],
+.text-\[\#173F35\],
+.text-\[\#1c221e\] {
+  color: #f2ede2 !important;
+}
+
+.text-\[\#76827C\],
+.text-\[\#616A63\],
+.text-\[\#54615B\],
+.text-\[\#4F5851\] {
+  color: #c5bfb2 !important;
+}
+
+.table-custom {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--text-primary);
+}
+
+.table-custom th {
+  text-align: left;
+  padding: 0.7rem 0.6rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-gold);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.table-custom td {
+  padding: 0.75rem 0.6rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.uiverse-shiny-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.uiverse-sheen {
+  display: none;
+}
+
+.rb-blur-word {
+  display: inline-block;
+}
+
+.rb-gradient-word {
+  color: #c7a86c;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e1211;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27342f;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #354740;
+}
