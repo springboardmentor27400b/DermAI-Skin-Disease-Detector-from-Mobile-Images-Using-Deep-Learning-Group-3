@@ -13,6 +13,10 @@ from ..services.inference import Predictor, predictor
 
 router = APIRouter(prefix="/models", tags=["model-management"])
 DEFAULT_RECOMMENDED_MODEL_VERSION = "pad-ufes20-compact-ensemble-v1"
+PREFERRED_ENSEMBLE_VERSIONS = (
+    "pad-ufes20-ensemble-v1",
+    DEFAULT_RECOMMENDED_MODEL_VERSION,
+)
 
 
 def checkpoint_path(path: str | Path) -> Path:
@@ -76,17 +80,20 @@ def model_cohort_key(metrics: dict, fallback: str) -> str:
 
 
 def select_default_model(models):
-    """Select the reviewed ensemble on clean installs; otherwise rank by validation only."""
+    """Prefer a verified configured ensemble; otherwise rank compatible cohorts by validation."""
     if not models:
         return None
-    preferred = next(
-        (model for model in models
-         if model.version == DEFAULT_RECOMMENDED_MODEL_VERSION
-         and not model_cohort_key(json.loads(model.metrics or "{}"), model.version).startswith("unverified:")),
-        None,
-    )
-    if preferred is not None:
-        return preferred
+    for version in PREFERRED_ENSEMBLE_VERSIONS:
+        preferred = next(
+            (model for model in models
+             if model.version == version
+             and not model_cohort_key(
+                 json.loads(model.metrics or "{}"), model.version
+             ).startswith("unverified:")),
+            None,
+        )
+        if preferred is not None:
+            return preferred
     cohorts = {}
     for model in models:
         metrics = json.loads(model.metrics or "{}")
